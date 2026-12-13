@@ -1,8 +1,12 @@
 {
+  "about-founder-hero": "about-founder-hero.png",
+  "about-silhouette-profile": "about-silhouette-profile.png",
+  "about-studio-portrait": "about-studio-portrait.png",
   "cta-group-lineup": "cta-group-lineup.png",
   "cta-seated-woman": "cta-seated-woman.png",
   "cta-standing-duo": "cta-standing-duo.png",
   "home-approach-motion": "home-approach-motion.png",
   "home-founder-portrait": "home-founder-portrait.png",
-  "home-hero-lineup": "home-hero-lineup.png"
+  "home-hero-lineup": "home-hero-lineup.png",
+  "services-bag-hero": "services-bag-hero.png"
 }
