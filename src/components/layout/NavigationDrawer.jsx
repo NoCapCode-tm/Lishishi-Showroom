@@ -7,7 +7,7 @@ import { LishishiLogoMark, ArrowUpRight } from '../common/ArrowIcon';
 import styles from './NavigationDrawer.module.css';
 
 export function NavigationDrawer({ isOpen, initialTab = 'menu', onClose }) {
-  const { t, locale, locales, toLocalizedPath, switchLocale } = useI18n();
+  const { t, locale, locales, prefix, toLocalizedPath, switchLocale, switchRegionRoute } = useI18n();
   const overlayRef = useRef(null);
   const closeBtnRef = useRef(null);
 
@@ -89,6 +89,34 @@ export function NavigationDrawer({ isOpen, initialTab = 'menu', onClose }) {
     switchLocale(code);
     onClose();
   };
+
+  const handleSelectRegion = (routePrefix) => {
+    switchRegionRoute(routePrefix);
+    onClose();
+  };
+
+  const featuredRegionRoutes = [
+    { label: 'Global', route: '/' },
+    { label: 'United States', route: '/us' },
+    { label: 'Europe Hub', route: '/eu' },
+    { label: 'APAC Hub', route: '/apac' },
+    { label: 'United Kingdom', route: '/uk' },
+    { label: 'UAE (EN)', route: '/ae' },
+    { label: 'UAE (العربية)', route: '/ae/ar' },
+    { label: 'South Korea', route: '/kr' },
+    { label: 'Japan', route: '/jp' },
+    { label: 'China', route: '/cn' },
+    { label: 'Hong Kong', route: '/hk' },
+    { label: 'HK (EN)', route: '/hk/en' },
+    { label: 'Singapore', route: '/sg' },
+    { label: 'SG (中文)', route: '/sg/zh' },
+    { label: 'Australia', route: '/au' },
+    { label: 'France', route: '/fr' },
+    { label: 'Germany', route: '/de' },
+    { label: 'Italy', route: '/it' },
+    { label: 'Switzerland', route: '/ch' },
+    { label: 'Belgium', route: '/be' }
+  ];
 
   return (
     <div
@@ -195,6 +223,27 @@ export function NavigationDrawer({ isOpen, initialTab = 'menu', onClose }) {
                   >
                     <span className={styles.nativeName}>{loc.nativeLabel}</span>
                     <span className={styles.langMeta}>{loc.code.toUpperCase()}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className={styles.localeGroup} data-drawer-item>
+            <p className={styles.colLabel}>REGIONAL ROUTES &amp; HUBS</p>
+            <div className={styles.regionGrid}>
+              {featuredRegionRoutes.map((r) => {
+                const currentRoute = prefix || '/';
+                const isActive = currentRoute === r.route;
+                return (
+                  <button
+                    key={r.route}
+                    type="button"
+                    onClick={() => handleSelectRegion(r.route)}
+                    className={`${styles.regionChip} ${isActive ? styles.localeChipActive : ''}`}
+                  >
+                    <span>{r.label}</span>
+                    <span className={styles.langMeta}>{r.route}</span>
                   </button>
                 );
               })}

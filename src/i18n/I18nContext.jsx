@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_MAP } from './locales';
+import { getRegionalProfile } from './regionalSeo';
 import { translations } from './translations';
 import {
   parseLocalizedPath,
@@ -27,6 +28,11 @@ export function I18nProvider({ children }) {
   const locale = routeInfo.locale || DEFAULT_LOCALE;
   const localeMeta = LOCALE_MAP.get(locale) || LOCALE_MAP.get(DEFAULT_LOCALE);
   const dir = localeMeta?.dir || 'ltr';
+
+  const regionProfile = useMemo(
+    () => getRegionalProfile(routeInfo.regionSlug, locale),
+    [routeInfo.regionSlug, locale]
+  );
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -83,6 +89,7 @@ export function I18nProvider({ children }) {
       dir,
       locales: LOCALES,
       regionSlug: routeInfo.regionSlug,
+      regionProfile,
       prefix: routeInfo.prefix,
       basePath: routeInfo.basePath,
       t,
@@ -95,6 +102,7 @@ export function I18nProvider({ children }) {
       localeMeta,
       dir,
       routeInfo.regionSlug,
+      regionProfile,
       routeInfo.prefix,
       routeInfo.basePath,
       t,

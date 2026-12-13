@@ -20,8 +20,11 @@ export const BASE_PAGE_PATHS = [
 ];
 
 /**
- * Resolves an incoming pathname (e.g. '/kr/services', '/sg/zh-hans/brands/maison-viure', '/about')
- * into { locale, regionSlug, basePath, prefix }.
+ * Resolves incoming pathname into { locale, regionSlug, prefix, basePath }.
+ * Supports:
+ * - Global / Unmatched: / and /about
+ * - Single-language market: /us, /kr, /eu, /apac, /uk, /ae, /ch, /be
+ * - Bilingual/multilingual market: /ae/ar, /hk/en, /sg/zh, /be/nl, /ch/fr, /ch/it
  */
 export function parseLocalizedPath(pathname) {
   const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
@@ -48,25 +51,25 @@ export function parseLocalizedPath(pathname) {
       return {
         locale: twoSegEntry.locale,
         regionSlug: twoSegEntry.country,
-        prefix: `/${twoSegKey}`,
+        prefix: twoSegEntry.route,
         basePath: rest ? `/${rest}` : '/'
       };
     }
   }
 
-  // Match single-segment country or language route: /{country} or /{lang}
+  // Match single-segment country or hub route: /{country} | /apac | /eu
   const oneSegEntry = ROUTE_PREFIX_MAP.get(first);
   if (oneSegEntry) {
     const rest = segments.slice(1).join('/');
     return {
       locale: oneSegEntry.locale,
       regionSlug: oneSegEntry.country,
-      prefix: `/${first}`,
+      prefix: oneSegEntry.route,
       basePath: rest ? `/${rest}` : '/'
     };
   }
 
-  // Match direct locale code if not already a country key (e.g. /ko, /ja, /zh-hans, /zh-hant, /ar, /vi)
+  // Fallback for direct locale slug (e.g. /ko, /ar)
   const matchedLocale = LOCALE_CODE_SET.get(first);
   if (matchedLocale) {
     const rest = segments.slice(1).join('/');
@@ -78,7 +81,6 @@ export function parseLocalizedPath(pathname) {
     };
   }
 
-  // Default global English path (/about, /brands/maison-viure, etc.)
   return {
     locale: DEFAULT_LOCALE,
     regionSlug: 'global',
@@ -87,9 +89,6 @@ export function parseLocalizedPath(pathname) {
   };
 }
 
-/**
- * Builds an internal path preserving the current prefix (e.g. '/kr' or '') or targeting a specific route prefix.
- */
 export function buildPathWithPrefix(basePath, prefix = '') {
   const cleanBase = basePath.startsWith('/') ? basePath : `/${basePath}`;
   if (!prefix || prefix === '/') {

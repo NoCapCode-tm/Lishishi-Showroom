@@ -87,11 +87,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .bottomMeta,
-.bottomCenterBtn {
+.bottomLocation {
   font-size: 9.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -99,9 +99,15 @@
   transition: color var(--transition-fast);
 }
 
-.bottomMeta:hover,
-.bottomCenterBtn:hover {
+.bottomMeta:hover {
   color: rgba(255, 255, 255, 0.85);
+}
+
+.bottomCenter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
 }
 
 @media (max-width: 900px) {

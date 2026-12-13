@@ -2,12 +2,21 @@ import { BASE_DOMAIN } from '../i18n/locales';
 import { SERVICES } from '../data/services';
 import { BRANDS } from '../data/brands';
 
-export function buildOrganizationSchema() {
+export function buildOrganizationSchema(regionProfile) {
+  const areaServed = regionProfile?.areaServed || [
+    'South Korea', 'Japan', 'China', 'Hong Kong', 'Taiwan',
+    'Singapore', 'Thailand', 'Indonesia', 'Vietnam', 'Philippines',
+    'Malaysia', 'Australia', 'New Zealand', 'India'
+  ];
+
   return {
     '@type': 'Organization',
     '@id': `${BASE_DOMAIN}/#organization`,
     name: 'Lishishi Showroom',
-    alternateName: 'LISHISHI SHOWROOM · SEOUL',
+    alternateName:
+      regionProfile && regionProfile.regionSlug !== 'global'
+        ? `Lishishi Showroom · ${regionProfile.countryLabel}`
+        : 'LISHISHI SHOWROOM · SEOUL',
     url: BASE_DOMAIN,
     email: 'ashlee.yoon@lishishishowroom.com',
     description:
@@ -17,22 +26,7 @@ export function buildOrganizationSchema() {
       addressLocality: 'Seoul',
       addressCountry: 'KR'
     },
-    areaServed: [
-      'South Korea',
-      'Japan',
-      'China',
-      'Hong Kong',
-      'Taiwan',
-      'Singapore',
-      'Thailand',
-      'Indonesia',
-      'Vietnam',
-      'Philippines',
-      'Malaysia',
-      'Australia',
-      'New Zealand',
-      'India'
-    ],
+    areaServed,
     knowsAbout: [
       'Luxury Fashion Wholesale',
       'APAC Market Entry Strategy',
@@ -44,12 +38,15 @@ export function buildOrganizationSchema() {
   };
 }
 
-export function buildWebsiteSchema(locale) {
+export function buildWebsiteSchema(locale, regionProfile) {
   return {
     '@type': 'WebSite',
     '@id': `${BASE_DOMAIN}/#website`,
     url: BASE_DOMAIN,
-    name: 'Lishishi Showroom',
+    name:
+      regionProfile && regionProfile.regionSlug !== 'global'
+        ? `${regionProfile.countryLabel} | Lishishi Showroom`
+        : 'Lishishi Showroom',
     inLanguage: locale,
     publisher: {
       '@id': `${BASE_DOMAIN}/#organization`
@@ -75,6 +72,7 @@ export function buildWebPageSchema({
   title,
   description,
   locale,
+  regionProfile,
   pageType = 'WebPage',
   sections = []
 }) {
@@ -85,6 +83,22 @@ export function buildWebPageSchema({
     name: title,
     description,
     inLanguage: locale,
+    spatialCoverage: regionProfile
+      ? {
+          '@type': 'Place',
+          name: regionProfile.spatialCoverage
+        }
+      : undefined,
+    audience:
+      regionProfile && regionProfile.regionSlug !== 'global'
+        ? {
+            '@type': 'Audience',
+            geographicArea: {
+              '@type': 'Place',
+              name: regionProfile.countryLabel
+            }
+          }
+        : undefined,
     isPartOf: {
       '@id': `${BASE_DOMAIN}/#website`
     },
@@ -107,11 +121,14 @@ export function buildWebPageSchema({
   };
 }
 
-export function buildServicesSchema(canonicalUrl) {
+export function buildServicesSchema(canonicalUrl, regionProfile) {
   return {
     '@type': 'OfferCatalog',
     '@id': `${canonicalUrl}#services-catalog`,
-    name: 'Lishishi Showroom APAC Capabilities',
+    name:
+      regionProfile && regionProfile.regionSlug !== 'global'
+        ? `Lishishi Showroom Services — ${regionProfile.countryLabel}`
+        : 'Lishishi Showroom APAC Capabilities',
     itemListElement: SERVICES.map((svc, idx) => ({
       '@type': 'Offer',
       position: idx + 1,
@@ -122,7 +139,7 @@ export function buildServicesSchema(canonicalUrl) {
         provider: {
           '@id': `${BASE_DOMAIN}/#organization`
         },
-        areaServed: 'Asia-Pacific'
+        areaServed: regionProfile?.areaServed || 'Asia-Pacific'
       }
     }))
   };

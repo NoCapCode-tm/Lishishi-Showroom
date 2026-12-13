@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { FooterLanguageSelect } from './FooterLanguageSelect';
 import styles from './Footer.module.css';
 
-export function Footer({ onOpenLanguage }) {
+export function Footer() {
   const { t, toLocalizedPath } = useI18n();
 
   return (
@@ -117,13 +118,10 @@ export function Footer({ onOpenLanguage }) {
             {t('brand.email').toUpperCase()}
           </a>
 
-          <button
-            type="button"
-            onClick={onOpenLanguage}
-            className={styles.bottomCenterBtn}
-          >
-            {t('brand.locationLine')} · {t('nav.languageLabel').toUpperCase()}
-          </button>
+          <div className={styles.bottomCenter}>
+            <span className={styles.bottomLocation}>{t('brand.locationLine')}</span>
+            <FooterLanguageSelect />
+          </div>
 
           <p className={styles.bottomMeta}>{t('brand.copyright')}</p>
         </div>

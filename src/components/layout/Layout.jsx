@@ -41,7 +41,7 @@ export function Layout({ children }) {
         <PageTransition>{children}</PageTransition>
       </main>
 
-      <Footer onOpenLanguage={() => handleOpenDrawer('language')} />
+      <Footer />
     </div>
   );
 }

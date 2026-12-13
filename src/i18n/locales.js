@@ -132,62 +132,60 @@ export const LOCALE_CODE_SET = new Map(
 );
 
 /**
- * Production URL & hreflang Route Map
- * Single-language markets use /{country};
- * Bilingual or multilingual markets add /{country}/{lang} for secondary languages.
- * Global / Unmatched uses / with hreflang="x-default".
+ * Final Production URL & hreflang Route Map
+ * Base domain: https://lishishishowroom.com
+ * Single-language markets use /{country}; bilingual/multilingual markets add /{country}/{lang}.
+ * Rest of APAC (/apac) and Rest of Europe (/eu) are indexable regional hubs omitted from ISO hreflang codes.
  */
 export const REGION_ROUTES = [
+  // Global Fallback
   { region: 'Global / Unmatched', country: 'global', route: '/', locale: 'en', hreflang: 'x-default', isPrimaryForLocale: true },
   { region: 'Global (English)', country: 'global', route: '/', locale: 'en', hreflang: 'en', isPrimaryForLocale: false },
 
-  { region: 'South Korea', country: 'kr', route: '/kr', locale: 'ko', hreflang: 'ko-KR', isPrimaryForLocale: true },
-  { region: 'South Korea (English)', country: 'kr', route: '/kr/en', locale: 'en', hreflang: 'en-KR' },
-
-  { region: 'Japan', country: 'jp', route: '/jp', locale: 'ja', hreflang: 'ja-JP', isPrimaryForLocale: true },
-  { region: 'Japan (English)', country: 'jp', route: '/jp/en', locale: 'en', hreflang: 'en-JP' },
-
-  { region: 'China Mainland', country: 'cn', route: '/cn', locale: 'zh-Hans', hreflang: 'zh-Hans-CN', isPrimaryForLocale: true },
-  { region: 'China Mainland (English)', country: 'cn', route: '/cn/en', locale: 'en', hreflang: 'en-CN' },
-
-  { region: 'Taiwan', country: 'tw', route: '/tw', locale: 'zh-Hant', hreflang: 'zh-Hant-TW', isPrimaryForLocale: true },
-  { region: 'Taiwan (English)', country: 'tw', route: '/tw/en', locale: 'en', hreflang: 'en-TW' },
-
-  { region: 'Hong Kong SAR', country: 'hk', route: '/hk', locale: 'zh-Hant', hreflang: 'zh-Hant-HK' },
-  { region: 'Hong Kong SAR (English)', country: 'hk', route: '/hk/en', locale: 'en', hreflang: 'en-HK' },
-  { region: 'Hong Kong SAR (Simplified Chinese)', country: 'hk', route: '/hk/zh-hans', locale: 'zh-Hans', hreflang: 'zh-Hans-HK' },
-
-  { region: 'Singapore', country: 'sg', route: '/sg', locale: 'en', hreflang: 'en-SG' },
-  { region: 'Singapore (Simplified Chinese)', country: 'sg', route: '/sg/zh-hans', locale: 'zh-Hans', hreflang: 'zh-Hans-SG' },
-
-  { region: 'Indonesia', country: 'id', route: '/id', locale: 'id', hreflang: 'id-ID', isPrimaryForLocale: true },
-  { region: 'Indonesia (English)', country: 'id', route: '/id/en', locale: 'en', hreflang: 'en-ID' },
-
-  { region: 'Thailand', country: 'th', route: '/th', locale: 'th', hreflang: 'th-TH', isPrimaryForLocale: true },
-  { region: 'Thailand (English)', country: 'th', route: '/th/en', locale: 'en', hreflang: 'en-TH' },
-
-  { region: 'Vietnam', country: 'vn', route: '/vn', locale: 'vi', hreflang: 'vi-VN', isPrimaryForLocale: true },
-  { region: 'Vietnam (English)', country: 'vn', route: '/vn/en', locale: 'en', hreflang: 'en-VN' },
-
+  // Priority Special Markets (US, UAE, Australia)
+  { region: 'United States', country: 'us', route: '/us', locale: 'en', hreflang: 'en-US' },
+  { region: 'United Arab Emirates', country: 'ae', route: '/ae', locale: 'en', hreflang: 'en-AE' },
+  { region: 'United Arab Emirates (Arabic)', country: 'ae', route: '/ae/ar', locale: 'ar', hreflang: 'ar-AE', isPrimaryForLocale: true },
   { region: 'Australia', country: 'au', route: '/au', locale: 'en', hreflang: 'en-AU' },
+
+  // APAC Dedicated Routes
+  { region: 'South Korea', country: 'kr', route: '/kr', locale: 'ko', hreflang: 'ko-KR', isPrimaryForLocale: true },
+  { region: 'Japan', country: 'jp', route: '/jp', locale: 'ja', hreflang: 'ja-JP', isPrimaryForLocale: true },
+  { region: 'China (Mainland)', country: 'cn', route: '/cn', locale: 'zh-Hans', hreflang: 'zh-Hans-CN', isPrimaryForLocale: true },
+  { region: 'Hong Kong', country: 'hk', route: '/hk', locale: 'zh-Hant', hreflang: 'zh-Hant-HK' },
+  { region: 'Hong Kong (English)', country: 'hk', route: '/hk/en', locale: 'en', hreflang: 'en-HK' },
+  { region: 'Taiwan', country: 'tw', route: '/tw', locale: 'zh-Hant', hreflang: 'zh-Hant-TW', isPrimaryForLocale: true },
+  { region: 'Singapore', country: 'sg', route: '/sg', locale: 'en', hreflang: 'en-SG' },
+  { region: 'Singapore (Chinese)', country: 'sg', route: '/sg/zh', locale: 'zh-Hans', hreflang: 'zh-Hans-SG' },
   { region: 'New Zealand', country: 'nz', route: '/nz', locale: 'en', hreflang: 'en-NZ' },
-  { region: 'India', country: 'in', route: '/in', locale: 'en', hreflang: 'en-IN' },
+  { region: 'Indonesia', country: 'id', route: '/id', locale: 'id', hreflang: 'id-ID', isPrimaryForLocale: true },
+  { region: 'Thailand', country: 'th', route: '/th', locale: 'th', hreflang: 'th-TH', isPrimaryForLocale: true },
+  { region: 'Vietnam', country: 'vn', route: '/vn', locale: 'vi', hreflang: 'vi-VN', isPrimaryForLocale: true },
   { region: 'Malaysia', country: 'my', route: '/my', locale: 'en', hreflang: 'en-MY' },
   { region: 'Philippines', country: 'ph', route: '/ph', locale: 'en', hreflang: 'en-PH' },
+  { region: 'India', country: 'in', route: '/in', locale: 'en', hreflang: 'en-IN' },
+  { region: 'Rest of APAC Hub', country: 'apac', route: '/apac', locale: 'en', hreflang: null },
 
-  { region: 'United Arab Emirates', country: 'ae', route: '/ae', locale: 'ar', hreflang: 'ar-AE', isPrimaryForLocale: true },
-  { region: 'United Arab Emirates (English)', country: 'ae', route: '/ae/en', locale: 'en', hreflang: 'en-AE' },
-  { region: 'Saudi Arabia', country: 'sa', route: '/sa', locale: 'ar', hreflang: 'ar-SA' },
-
+  // Europe Dedicated Routes
+  { region: 'United Kingdom', country: 'uk', route: '/uk', locale: 'en', hreflang: 'en-GB' },
+  { region: 'Ireland', country: 'ie', route: '/ie', locale: 'en', hreflang: 'en-IE' },
   { region: 'France', country: 'fr', route: '/fr', locale: 'fr', hreflang: 'fr-FR', isPrimaryForLocale: true },
   { region: 'Germany', country: 'de', route: '/de', locale: 'de', hreflang: 'de-DE', isPrimaryForLocale: true },
   { region: 'Italy', country: 'it', route: '/it', locale: 'it', hreflang: 'it-IT', isPrimaryForLocale: true },
   { region: 'Spain', country: 'es', route: '/es', locale: 'es', hreflang: 'es-ES', isPrimaryForLocale: true },
   { region: 'Netherlands', country: 'nl', route: '/nl', locale: 'nl', hreflang: 'nl-NL', isPrimaryForLocale: true },
+  { region: 'Belgium', country: 'be', route: '/be', locale: 'fr', hreflang: 'fr-BE' },
+  { region: 'Belgium (Dutch)', country: 'be', route: '/be/nl', locale: 'nl', hreflang: 'nl-BE' },
+  { region: 'Switzerland', country: 'ch', route: '/ch', locale: 'de', hreflang: 'de-CH' },
+  { region: 'Switzerland (French)', country: 'ch', route: '/ch/fr', locale: 'fr', hreflang: 'fr-CH' },
+  { region: 'Switzerland (Italian)', country: 'ch', route: '/ch/it', locale: 'it', hreflang: 'it-CH' },
+  { region: 'Austria', country: 'at', route: '/at', locale: 'de', hreflang: 'de-AT' },
   { region: 'Portugal', country: 'pt', route: '/pt', locale: 'pt', hreflang: 'pt-PT', isPrimaryForLocale: true },
-  { region: 'United States', country: 'us', route: '/us', locale: 'en', hreflang: 'en-US' },
-  { region: 'United Kingdom', country: 'uk', route: '/uk', locale: 'en', hreflang: 'en-GB' }
+  { region: 'Rest of Europe Hub', country: 'eu', route: '/eu', locale: 'en', hreflang: null }
 ];
+
+// Valid ISO hreflang entries only (excludes null regional hubs like /apac and /eu)
+export const HREFLANG_ALTERNATES = REGION_ROUTES.filter((r) => Boolean(r.hreflang));
 
 export const ROUTE_PREFIX_MAP = new Map(
   REGION_ROUTES.filter((r) => r.route !== '/').map((r) => [r.route.slice(1).toLowerCase(), r])

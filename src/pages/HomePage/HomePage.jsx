@@ -10,7 +10,7 @@ import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, regionSlug, regionProfile, toLocalizedPath } = useI18n();
 
   const sections = [
     { id: 'home-hero', name: t('home.hero.title') },
@@ -22,6 +22,16 @@ export function HomePage() {
   ];
 
   const breadcrumbs = [{ name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') }];
+
+  const heroEyebrow =
+    regionSlug !== 'global' && regionProfile?.regionTag
+      ? `${t('home.hero.eyebrow')} · ${regionProfile.regionTag}`
+      : t('home.hero.eyebrow');
+
+  const heroCaption =
+    regionSlug !== 'global' && regionProfile?.descriptionPrefix
+      ? regionProfile.descriptionPrefix
+      : t('home.hero.caption');
 
   return (
     <>
@@ -47,9 +57,9 @@ export function HomePage() {
             <div className="container">
               <EditorialImage mediaKey="homeHero" aspectRatio="16 / 8" tone="light" priority parallax />
               <div className={styles.heroCaption} data-gsap="hero">
-                <p className="eyebrow">{t('home.hero.eyebrow')}</p>
+                <p className="eyebrow">{heroEyebrow}</p>
                 <p className={styles.heroSubcopy} data-speakable="true">
-                  {t('home.hero.caption')}
+                  {heroCaption}
                 </p>
               </div>
             </div>

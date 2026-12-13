@@ -14,7 +14,7 @@ import { BASE_DOMAIN } from '../../i18n/locales';
 import styles from './ServicesPage.module.css';
 
 export function ServicesPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, regionProfile, toLocalizedPath } = useI18n();
 
   const breadcrumbs = [
     { name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') },
@@ -28,7 +28,10 @@ export function ServicesPage() {
     { id: 'services-cta', name: t('cta.servicesHeading') }
   ];
 
-  const servicesSchema = buildServicesSchema(`${BASE_DOMAIN}${toLocalizedPath('/services')}`);
+  const servicesSchema = buildServicesSchema(
+    `${BASE_DOMAIN}${toLocalizedPath('/services')}`,
+    regionProfile
+  );
 
   return (
     <>

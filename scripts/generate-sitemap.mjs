@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE_DOMAIN, REGION_ROUTES } from '../src/i18n/locales.js';
+import { BASE_DOMAIN, REGION_ROUTES, HREFLANG_ALTERNATES } from '../src/i18n/locales.js';
 import { BRANDS } from '../src/data/brands.js';
 import { INSIGHTS } from '../src/data/insights.js';
 
@@ -63,7 +63,8 @@ for (const basePath of CORE_PATHS) {
       ? '0.8'
       : '0.9';
 
-  const alternateLinks = REGION_ROUTES.map((alt) => {
+  // Valid ISO hreflang alternates only (omits null hubs /apac and /eu per Google Search Console rules)
+  const alternateLinks = HREFLANG_ALTERNATES.map((alt) => {
     const href = escapeXml(buildUrl(basePath, alt.route));
     return `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${href}" />`;
   }).join('\n');

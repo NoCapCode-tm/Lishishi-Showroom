@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { BASE_DOMAIN, REGION_ROUTES } from '../i18n/locales';
+import { BASE_DOMAIN, HREFLANG_ALTERNATES } from '../i18n/locales';
 import { useI18n } from '../i18n/I18nContext';
 import { buildPathWithPrefix } from '../utils/routing';
 import {
@@ -22,7 +22,7 @@ export function SeoHead({
   ogType = 'website',
   noindex = false
 }) {
-  const { locale, localeMeta, prefix, basePath } = useI18n();
+  const { locale, localeMeta, regionSlug, regionProfile, prefix, basePath } = useI18n();
 
   useEffect(() => {
     document
@@ -31,6 +31,19 @@ export function SeoHead({
       )
       .forEach((node) => node.remove());
   }, []);
+
+  const isRegionalRoute = regionSlug && regionSlug !== 'global';
+
+  const resolvedTitle = isRegionalRoute
+    ? basePath === '/'
+      ? `${regionProfile.titleSuffix}`
+      : `${title.replace(/\s*\|\s*Lishishi Showroom$/i, '')} | ${regionProfile.countryLabel} · Lishishi Showroom`
+    : title;
+
+  const resolvedDescription =
+    isRegionalRoute && regionProfile.descriptionPrefix
+      ? `${regionProfile.descriptionPrefix} ${description}`
+      : description;
 
   const relativeCanonical = buildPathWithPrefix(basePath, prefix);
   const canonicalUrl =
@@ -46,14 +59,15 @@ export function SeoHead({
   const faqSchema = buildFaqSchema(canonicalUrl, faqs);
 
   const graph = [
-    buildOrganizationSchema(),
-    buildWebsiteSchema(locale),
+    buildOrganizationSchema(regionProfile),
+    buildWebsiteSchema(locale, regionProfile),
     buildBreadcrumbSchema(canonicalUrl, crumbList),
     buildWebPageSchema({
       canonicalUrl,
-      title,
-      description,
+      title: resolvedTitle,
+      description: resolvedDescription,
       locale,
+      regionProfile,
       pageType,
       sections
     }),
@@ -69,8 +83,8 @@ export function SeoHead({
   return (
     <Helmet>
       <html lang={locale} dir={localeMeta?.dir || 'ltr'} />
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{resolvedTitle}</title>
+      <meta name="description" content={resolvedDescription} />
       <meta
         name="robots"
         content={
@@ -81,7 +95,7 @@ export function SeoHead({
       />
       <link rel="canonical" href={canonicalUrl} />
 
-      {REGION_ROUTES.map((entry) => {
+      {HREFLANG_ALTERNATES.map((entry) => {
         const hrefPath = buildPathWithPrefix(basePath, entry.route === '/' ? '' : entry.route);
         const fullHref = hrefPath === '/' ? `${BASE_DOMAIN}/` : `${BASE_DOMAIN}${hrefPath}`;
         return (
@@ -96,14 +110,14 @@ export function SeoHead({
 
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="Lishishi Showroom" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={resolvedTitle} />
+      <meta property="og:description" content={resolvedDescription} />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:locale" content={localeMeta?.ogLocale || 'en_US'} />
+      <meta property="og:locale" content={regionProfile?.ogLocale || localeMeta?.ogLocale || 'en_US'} />
 
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={resolvedTitle} />
+      <meta name="twitter:description" content={resolvedDescription} />
 
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
     </Helmet>
