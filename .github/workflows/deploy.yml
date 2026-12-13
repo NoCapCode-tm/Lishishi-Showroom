@@ -29,7 +29,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci || npm install --no-audit --no-fund
 
       - name: Sync assets, generate sitemap, and build production bundle
         run: npm run build
@@ -38,6 +38,7 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/404.html
+          test -f dist/CNAME
           test -f dist/spa-redirect.js
           test -f dist/sitemap.xml
           test -f dist/robots.txt
