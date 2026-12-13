@@ -40,8 +40,9 @@ jobs:
       - name: Sync assets, generate sitemap, and build production bundle
         run: npm run build
 
-      - name: Verify SPA fallback, SEO assets, and CNAME in dist
+      - name: Verify SPA fallback, SEO assets, favicons, and CNAME in dist
         run: |
+          rm -f dist/favicon.zip
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/CNAME
@@ -51,6 +52,13 @@ jobs:
           test -f dist/llms.txt
           test -f dist/llms-full.txt
           test -f dist/manifest.webmanifest
+          test -f dist/favicon.ico
+          test -f dist/favicon/favicon-96x96.png
+          test -f dist/favicon/favicon.svg
+          test -f dist/favicon/favicon.ico
+          test -f dist/favicon/apple-touch-icon.png
+          test -f dist/favicon/web-app-manifest-192x192.png
+          test -f dist/favicon/web-app-manifest-512x512.png
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

@@ -23,6 +23,12 @@ export function buildOrganizationSchema(regionProfile) {
         ? `Lishishi Showroom · ${regionProfile.countryLabel}`
         : 'LISHISHI SHOWROOM · SEOUL',
     url: BASE_DOMAIN,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${BASE_DOMAIN}/favicon/web-app-manifest-512x512.png`,
+      width: 512,
+      height: 512
+    },
     email: 'ashlee.yoon@lishishishowroom.com',
     founder: {
       '@type': 'Person',
