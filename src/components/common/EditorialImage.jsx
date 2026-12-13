@@ -7,9 +7,13 @@ export function EditorialImage({
   mediaKey,
   aspectRatio,
   className = '',
+  imageClassName = '',
   tone = 'stone',
+  objectFit = 'cover',
+  objectPosition = 'center',
   priority = false,
   parallax = false,
+  transparentBg = false,
   alt: altOverride,
   showSlotHint = true,
   children
@@ -30,7 +34,9 @@ export function EditorialImage({
 
   return (
     <div
-      className={`${styles.frame} ${styles[tone] || styles.stone} ${className}`}
+      className={`${styles.frame} ${
+        transparentBg ? styles.transparent : styles[tone] || styles.stone
+      } ${className}`}
       style={aspectRatio ? { aspectRatio } : { aspectRatio: meta.aspectRatio }}
     >
       <div className={styles.mediaInner} data-gsap="media">
@@ -42,9 +48,14 @@ export function EditorialImage({
             decoding={priority ? 'sync' : 'async'}
             onError={() => setErrored(true)}
             onLoad={() => setLoaded(true)}
-            className={`${styles.image} ${loaded ? styles.imageVisible : styles.imageHidden}`}
+            style={{ objectFit, objectPosition }}
+            className={`${styles.image} ${
+              parallax && objectFit === 'cover' ? styles.imageParallax : ''
+            } ${
+              loaded ? styles.imageVisible : styles.imageHidden
+            } ${imageClassName}`}
             data-gsap={parallax ? 'parallax' : undefined}
-            data-gsap-shift={parallax ? '6' : undefined}
+            data-gsap-shift={parallax ? '5' : undefined}
           />
         )}
 
@@ -52,7 +63,7 @@ export function EditorialImage({
           <div
             className={styles.fallbackCanvas}
             data-gsap={parallax ? 'parallax' : undefined}
-            data-gsap-shift={parallax ? '5' : undefined}
+            data-gsap-shift={parallax ? '4' : undefined}
             role="img"
             aria-label={altOverride || meta.alt}
           >

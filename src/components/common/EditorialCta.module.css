@@ -1,22 +1,31 @@
 .studioWrapper {
   position: relative;
   background: var(--color-bg-studio);
-  padding-block: clamp(3.5rem, 6.5vw, 7rem);
+  min-height: clamp(320px, 33.4vw, 48rem);
+  padding-block: clamp(3.5rem, 6.5vw, 8.5rem);
+  display: flex;
+  align-items: center;
   overflow: hidden;
 }
 
-.studioGrid {
-  display: grid;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4rem);
+.studioBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.studioSeatedLayout {
-  grid-template-columns: 1fr minmax(260px, 34%);
+.studioBg > div {
+  height: 100%;
+  aspect-ratio: auto !important;
 }
 
-.studioDuoLayout {
-  grid-template-columns: minmax(200px, 24%) 1fr;
+.studioMobileVeil {
+  display: none;
+}
+
+.studioContainer {
+  position: relative;
+  z-index: 2;
 }
 
 .studioCenter {
@@ -25,31 +34,23 @@
   align-items: center;
   text-align: center;
   gap: 1.25rem;
-  max-width: min(700px, 100%);
+  max-width: min(44rem, 100%);
   margin-inline: auto;
-  z-index: 2;
 }
 
 .heading {
   font-size: var(--text-h2);
-  max-width: 18ch;
+  max-width: 19ch;
 }
 
 .btnWrap {
   margin-top: 0.45rem;
 }
 
-.sideMediaRight,
-.sideMediaLeft {
-  width: 100%;
-  max-width: 380px;
-  margin-inline: auto;
-}
-
 /* Group Editorial Strip */
 .groupWrapper {
   background-color: var(--color-bg-light);
-  padding-top: clamp(3.5rem, 6vw, 6.5rem);
+  padding-top: clamp(3.5rem, 6vw, 7rem);
 }
 
 .groupCopy {
@@ -57,7 +58,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 4rem);
 }
 
 .groupCopy .container {
@@ -75,7 +76,7 @@
 /* Steppe Full-Bleed Variant */
 .steppeWrapper {
   position: relative;
-  min-height: clamp(360px, 40vw, 560px);
+  min-height: clamp(360px, 40vw, 44rem);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -89,6 +90,7 @@
 
 .steppeBg > div {
   height: 100%;
+  aspect-ratio: auto !important;
 }
 
 .steppeOverlay {
@@ -117,14 +119,20 @@
   gap: 1.15rem;
 }
 
-@media (max-width: 900px) {
-  .studioSeatedLayout,
-  .studioDuoLayout {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .studioWrapper {
+    min-height: 360px;
+    padding-block: 4.5rem;
   }
 
-  .sideMediaLeft,
-  .sideMediaRight {
-    max-width: 280px;
+  .studioMobileVeil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(225, 227, 229, 0.8) 0%,
+      rgba(225, 227, 229, 0.72) 100%
+    );
   }
 }

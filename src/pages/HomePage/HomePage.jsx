@@ -2,10 +2,8 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { PAGE_FAQS } from '../../data/faqs';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { EditorialCta } from '../../components/common/EditorialCta';
-import { FaqAccordion } from '../../components/common/FaqAccordion';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './HomePage.module.css';
 
@@ -17,7 +15,6 @@ export function HomePage() {
     { id: 'home-approach', name: t('home.approach.heading') },
     { id: 'home-network', name: t('home.networkBand.heading') },
     { id: 'home-founder', name: t('home.founderBand.heading') },
-    { id: 'home-faq', name: t('faq.heading') },
     { id: 'home-cta', name: t('cta.homeHeading') }
   ];
 
@@ -41,27 +38,36 @@ export function HomePage() {
         pageType="WebPage"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.home}
       />
 
-      {/* Section 1: Hero */}
+      {/* Section 1: Seamless Editorial Hero */}
       <SectionIndex id="home-hero" name={t('home.hero.title')} labelledBy="home-hero-title" className={styles.heroSection}>
-        <div className={styles.heroBackdrop}>
-          <div className="container">
+        <div className={styles.heroStage}>
+          <div className={`container ${styles.heroTitleWrap}`}>
             <h1 id="home-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
               {t('home.hero.title')}
             </h1>
           </div>
 
-          <div className={styles.heroMediaWrap}>
-            <div className="container">
-              <EditorialImage mediaKey="homeHero" aspectRatio="16 / 8" tone="light" priority parallax />
-              <div className={styles.heroCaption} data-gsap="hero">
-                <p className="eyebrow">{heroEyebrow}</p>
-                <p className={styles.heroSubcopy} data-speakable="true">
-                  {heroCaption}
-                </p>
-              </div>
+          <div className={styles.heroMediaOuter}>
+            <div className={styles.heroMediaInner}>
+              <EditorialImage
+                mediaKey="homeHero"
+                aspectRatio="2.02 / 1"
+                transparentBg
+                objectFit="contain"
+                objectPosition="bottom center"
+                priority
+              />
+            </div>
+          </div>
+
+          <div className={`container ${styles.heroCaptionRow}`}>
+            <div className={styles.heroCaption} data-gsap="hero">
+              <p className="eyebrow">{heroEyebrow}</p>
+              <p className={styles.heroSubcopy} data-speakable="true">
+                {heroCaption}
+              </p>
             </div>
           </div>
         </div>
@@ -72,7 +78,7 @@ export function HomePage() {
         <div className="container">
           <div className={styles.approachGrid}>
             <div className={styles.approachMediaCol} data-gsap="reveal">
-              <EditorialImage mediaKey="homeApproach" aspectRatio="4 / 5" tone="light" parallax />
+              <EditorialImage mediaKey="homeApproach" aspectRatio="1276 / 1360" tone="light" parallax />
               <p className={`eyebrow ${styles.mediaCaption}`}>{t('home.approach.mediaCaption')}</p>
             </div>
 
@@ -137,16 +143,13 @@ export function HomePage() {
             </div>
 
             <div className={styles.founderMediaCol} data-gsap="reveal">
-              <EditorialImage mediaKey="homeFounderPortrait" aspectRatio="4 / 5" tone="stone" parallax />
+              <EditorialImage mediaKey="homeFounderPortrait" aspectRatio="1 / 1" tone="stone" priority parallax />
             </div>
           </div>
         </div>
       </SectionIndex>
 
-      {/* Section 5: AEO / GEO Key Questions */}
-      <FaqAccordion id="home-faq" faqs={PAGE_FAQS.home} />
-
-      {/* Section 6: CTA Studio Band */}
+      {/* Section 5: CTA Studio Band */}
       <EditorialCta
         id="home-cta"
         heading={t('cta.homeHeading')}

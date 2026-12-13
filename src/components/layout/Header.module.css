@@ -4,19 +4,21 @@
   z-index: var(--z-header);
   width: 100%;
   height: var(--header-height);
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
+  background-color: #ffffff;
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .scrolled {
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
   border-bottom-color: var(--color-border-light);
 }
 
 .inner {
   height: 100%;
+  max-width: 100%;
+  padding-inline: clamp(1.25rem, 3.2vw, 4.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -43,14 +45,14 @@
 
 .logoTitle {
   font-family: var(--font-sans);
-  font-size: clamp(0.76rem, 0.88vw, 0.94rem);
+  font-size: clamp(0.76rem, 0.85vw, 1rem);
   font-weight: 500;
   letter-spacing: 0.22em;
 }
 
 .logoSub {
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: clamp(7.5px, 0.52vw, 10px);
   letter-spacing: 0.2em;
   color: var(--color-ink-muted);
   margin-top: 2px;
@@ -59,7 +61,7 @@
 .actions {
   display: inline-flex;
   align-items: center;
-  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  gap: clamp(0.75rem, 1.5vw, 1.75rem);
 }
 
 .localeBtn {
@@ -68,10 +70,10 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-sans);
-  font-size: var(--text-micro);
-  letter-spacing: 0.14em;
+  font-size: clamp(9.5px, 0.62vw, 12px);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-ink-secondary);
+  color: var(--color-ink-muted);
   transition: color var(--transition-fast);
 }
 

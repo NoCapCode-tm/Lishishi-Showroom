@@ -8,7 +8,7 @@
   --color-bg-light: #ffffff;
   --color-bg-soft: #f5f5f3;
   --color-bg-stone: #d8d8d6;
-  --color-bg-studio: linear-gradient(180deg, #d8d9db 0%, #e7e8ea 65%, #f3f3f4 100%);
+  --color-bg-studio: linear-gradient(180deg, #d7d8da 0%, #e4e5e7 68%, #f1f1f2 78%, #dfe0e2 100%);
   --color-bg-dark: #0e0e0e;
   --color-bg-charcoal: #151515;
 
@@ -26,25 +26,25 @@
   --color-btn-text: #ffffff;
   --color-btn-hover: #2c2c2c;
 
-  /* Fluid Responsive Type Scale (Mobile -> 4K Desktop) */
-  --text-micro: clamp(0.625rem, 0.65vw, 0.78rem);
-  --text-xs: clamp(0.72rem, 0.75vw, 0.875rem);
-  --text-sm: clamp(0.84rem, 0.9vw, 1.02rem);
-  --text-base: clamp(0.9375rem, 1vw, 1.15rem);
-  --text-lead: clamp(1.0625rem, 1.32vw, 1.5rem);
-  --text-h4: clamp(1.25rem, 1.65vw, 1.9rem);
-  --text-h3: clamp(1.65rem, 2.3vw, 2.65rem);
-  --text-h2: clamp(2.05rem, 3.4vw, 3.85rem);
-  --text-h1: clamp(2.55rem, 4.9vw, 5.5rem);
-  --text-brand-hero: clamp(3rem, 7vw, 7.6rem);
+  /* Fluid Responsive Type Scale (320px Mobile -> 1440px Desktop -> 3840px 4K) */
+  --text-micro: clamp(0.625rem, 0.68vw, 0.85rem);
+  --text-xs: clamp(0.74rem, 0.78vw, 0.94rem);
+  --text-sm: clamp(0.86rem, 0.92vw, 1.1rem);
+  --text-base: clamp(0.95rem, 1.02vw, 1.2rem);
+  --text-lead: clamp(1.1rem, 1.38vw, 1.65rem);
+  --text-h4: clamp(1.25rem, 1.65vw, 2.05rem);
+  --text-h3: clamp(1.65rem, 2.35vw, 2.85rem);
+  --text-h2: clamp(2.1rem, 3.6vw, 4.25rem);
+  --text-h1: clamp(2.35rem, 5.15vw, 6.25rem);
+  --text-brand-hero: clamp(2.9rem, 7vw, 8.2rem);
 
   /* Spacing & Layout Rails */
-  --gutter: clamp(1.25rem, 4.4vw, 5.5rem);
-  --container-max: clamp(1140px, 88vw, 2080px);
-  --container-reading: clamp(600px, 48vw, 880px);
-  --section-py: clamp(4rem, 8.5vw, 9.5rem);
-  --section-py-sm: clamp(2.75rem, 5.5vw, 6rem);
-  --header-height: clamp(64px, 5vw, 88px);
+  --gutter: clamp(1.25rem, 4.5vw, 7rem);
+  --container-max: min(92vw, 148rem);
+  --container-reading: min(88vw, 54rem);
+  --section-py: clamp(4rem, 8.5vw, 11rem);
+  --section-py-sm: clamp(2.75rem, 5.5vw, 7rem);
+  --header-height: clamp(64px, 5vw, 100px);
 
   /* Z-index Scale */
   --z-base: 1;
@@ -62,12 +62,12 @@
 /* 2K & 4K High-DPI Scaling */
 @media (min-width: 2200px) {
   :root {
-    font-size: 18px;
+    font-size: 19px;
   }
 }
 
 @media (min-width: 3200px) {
   :root {
-    font-size: 21px;
+    font-size: 24px;
   }
 }

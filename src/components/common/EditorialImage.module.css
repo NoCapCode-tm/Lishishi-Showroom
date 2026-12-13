@@ -5,6 +5,10 @@
   background-color: #e6e5e2;
 }
 
+.transparent {
+  background-color: transparent;
+}
+
 .mediaInner {
   position: absolute;
   inset: 0;
@@ -40,6 +44,11 @@
   object-fit: cover;
   object-position: center;
   transition: opacity 420ms var(--ease-editorial);
+}
+
+.imageParallax {
+  height: 112%;
+  top: -6%;
 }
 
 .imageVisible {
