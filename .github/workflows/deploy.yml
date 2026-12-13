@@ -1,0 +1,54 @@
+name: Deploy Preview to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-preview
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy to pre.lishishishowroom.com
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync assets, generate sitemap, and build production bundle
+        run: npm run build
+
+      - name: Verify SPA fallback and CNAME in dist
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/spa-redirect.js
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          cname: pre.lishishishowroom.com
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "chore(deploy): preview build for pre.lishishishowroom.com (${{ github.sha }})"
