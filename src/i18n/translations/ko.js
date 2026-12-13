@@ -5,7 +5,7 @@ export const ko = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: '유럽과 북미의 럭셔리, 아시아 태평양을 잇다.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -171,7 +171,7 @@ export const ko = {
       note: '모든 지원서는 비공개로 개별 검토됩니다.',
       fields: { brandName: '브랜드명', website: '웹사이트', country: '국가', category: '카테고리', contactPerson: '담당자 성함', email: '이메일', currentMarkets: '현재 진출 시장', expansionGoals: '확장 목표', message: '메시지' },
       successTitle: '신청서 준비 완료',
-      successBody: '입력하신 정보가 안전하게 검증되었습니다. 메일 클라이언트를 통해 전송하거나 lishishishowroom@gmail.com 으로 직접 연락해 주세요.',
+      successBody: '입력하신 정보가 안전하게 검증되었습니다. 메일 클라이언트를 통해 전송하거나 ashlee.yoon@lishishishowroom.com 으로 직접 연락해 주세요.',
       errorValidation: '필수 항목과 유효한 비즈니스 이메일을 입력해 주세요.',
       errorRateLimit: '잠시 후 다시 시도해 주세요.'
     }
@@ -188,7 +188,7 @@ export const ko = {
       fields: { name: '성함', company: '소속 / 회사명', country: '국가', email: '이메일', nature: '문의 유형', message: '메시지' },
       inquiryOptions: ['브랜드 쇼룸 대행', '홀세일 및 바잉 어포인트먼트', '프레스 및 에디토리얼', '전략적 협업'],
       successTitle: '문의 준비 완료',
-      successBody: '감사합니다. 문의 내용이 lishishishowroom@gmail.com 으로 전송 준비되었습니다.'
+      successBody: '감사합니다. 문의 내용이 ashlee.yoon@lishishishowroom.com 으로 전송 준비되었습니다.'
     }
   },
   secondary: {

@@ -5,7 +5,7 @@ export const pt = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'Luxo ocidental. Por toda a Ásia-Pacífico.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const pt = {
       note: 'As candidaturas são avaliadas pessoalmente e sob sigilo.',
       fields: { brandName: 'NOME DA MARCA', website: 'SITE', country: 'PAÍS', category: 'CATEGORIA', contactPerson: 'PESSOA DE CONTATO', email: 'E-MAIL', currentMarkets: 'MERCADOS ATUAIS', expansionGoals: 'OBJETIVOS DE EXPANSÃO', message: 'MENSAGEM' },
       successTitle: 'Candidatura pronta',
-      successBody: 'Seus dados foram validados com segurança para nossa equipe em Seul (lishishishowroom@gmail.com).',
+      successBody: 'Seus dados foram validados com segurança para nossa equipe em Seul (ashlee.yoon@lishishishowroom.com).',
       errorValidation: 'Preencha os campos obrigatórios com um e-mail corporativo válido.',
       errorRateLimit: 'Aguarde um momento antes de enviar novamente.'
     }
@@ -163,7 +163,7 @@ export const pt = {
       fields: { name: 'NOME', company: 'EMPRESA', country: 'PAÍS', email: 'E-MAIL', nature: 'NATUREZA DO CONTATO', message: 'MENSAGEM' },
       inquiryOptions: ['Representação de Marca', 'Atacado e Compras de Varejo', 'Imprensa e Editorial', 'Colaboração Estratégica'],
       successTitle: 'Consulta pronta',
-      successBody: 'Obrigado. Sua mensagem foi validada para lishishishowroom@gmail.com.'
+      successBody: 'Obrigado. Sua mensagem foi validada para ashlee.yoon@lishishishowroom.com.'
     }
   },
   secondary: {

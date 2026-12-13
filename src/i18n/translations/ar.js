@@ -5,7 +5,7 @@ export const ar = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'الفخامة الغربية. عبر آسيا والمحيط الهادئ.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const ar = {
       note: 'تُراجع الطلبات شخصياً وبسرية تامة.',
       fields: { brandName: 'اسم العلامة', website: 'الموقع الإلكتروني', country: 'الدولة', category: 'الفئة', contactPerson: 'الشخص المسؤول', email: 'البريد الإلكتروني', currentMarkets: 'الأسواق الحالية', expansionGoals: 'أهداف التوسع', message: 'الرسالة' },
       successTitle: 'تم تجهيز الطلب',
-      successBody: 'تم التحقق من بياناتك وتنسيقها بأمان. أكمل الإرسال عبر تطبيق البريد أو تواصل مباشرة عبر lishishishowroom@gmail.com.',
+      successBody: 'تم التحقق من بياناتك وتنسيقها بأمان. أكمل الإرسال عبر تطبيق البريد أو تواصل مباشرة عبر ashlee.yoon@lishishishowroom.com.',
       errorValidation: 'يرجى استكمال الحقول المطلوبة وإدخال بريد إلكتروني صحيح.',
       errorRateLimit: 'يرجى الانتظار قليلاً قبل إرسال طلب آخر.'
     }
@@ -163,7 +163,7 @@ export const ar = {
       fields: { name: 'الاسم', company: 'الشركة', country: 'الدولة', email: 'البريد الإلكتروني', nature: 'طبيعة الاستفسار', message: 'الرسالة' },
       inquiryOptions: ['تمثيل العلامة التجارية', 'مشتريات الجملة والتجزئة', 'الصحافة والتحرير', 'تعاون استراتيجي'],
       successTitle: 'الاستفسار جاهز',
-      successBody: 'شكراً لك. تم التحقق من استفسارك وتجهيزه لـ lishishishowroom@gmail.com.'
+      successBody: 'شكراً لك. تم التحقق من استفسارك وتجهيزه لـ ashlee.yoon@lishishishowroom.com.'
     }
   },
   secondary: {

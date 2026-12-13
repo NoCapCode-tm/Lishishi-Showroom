@@ -5,7 +5,7 @@ export const ja = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: '欧米のラグジュアリーを、アジア太平洋へ。',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const ja = {
       note: 'ご応募内容は秘密厳守の上、個別に拝見いたします。',
       fields: { brandName: 'ブランド名', website: 'ウェブサイト', country: '国', category: 'カテゴリー', contactPerson: 'ご担当者名', email: 'メールアドレス', currentMarkets: '現在の展開市場', expansionGoals: '拡大目標', message: 'メッセージ' },
       successTitle: '応募内容の準備が完了しました',
-      successBody: 'ご入力内容は安全に確認されました。メールソフトから送信いただくか、lishishishowroom@gmail.com まで直接ご連絡ください。',
+      successBody: 'ご入力内容は安全に確認されました。メールソフトから送信いただくか、ashlee.yoon@lishishishowroom.com まで直接ご連絡ください。',
       errorValidation: '必須項目と有効なメールアドレスをご入力ください。',
       errorRateLimit: '連続送信を防ぐため、少し時間を置いてからお試しください。'
     }
@@ -163,7 +163,7 @@ export const ja = {
       fields: { name: 'お名前', company: '貴社名', country: '国', email: 'メールアドレス', nature: 'お問い合わせ種別', message: '内容' },
       inquiryOptions: ['ブランド代理展開', '卸売・バイイング相談', 'プレス・取材', '戦略的コラボレーション'],
       successTitle: 'お問い合わせの準備完了',
-      successBody: 'ありがとうございます。lishishishowroom@gmail.com 宛の送信準備が完了しました。'
+      successBody: 'ありがとうございます。ashlee.yoon@lishishishowroom.com 宛の送信準備が完了しました。'
     }
   },
   secondary: {

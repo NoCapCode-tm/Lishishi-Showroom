@@ -5,7 +5,7 @@ export const nl = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'Westerse luxe. Over heel Azië-Pacific.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const nl = {
       note: 'Aanvragen worden persoonlijk en vertrouwelijk behandeld.',
       fields: { brandName: 'MERKNAAM', website: 'WEBSITE', country: 'LAND', category: 'CATEGORIE', contactPerson: 'CONTACTPERSOON', email: 'E-MAIL', currentMarkets: 'HUIDIGE MARKTEN', expansionGoals: 'EXPANSIEDOELEN', message: 'BERICHT' },
       successTitle: 'Aanvraag voorbereid',
-      successBody: 'Uw gegevens zijn veilig gevalideerd voor ons team in Seoul (lishishishowroom@gmail.com).',
+      successBody: 'Uw gegevens zijn veilig gevalideerd voor ons team in Seoul (ashlee.yoon@lishishishowroom.com).',
       errorValidation: 'Vul de verplichte velden in met een geldig zakelijk e-mailadres.',
       errorRateLimit: 'Wacht even voordat u opnieuw verzendt.'
     }
@@ -163,7 +163,7 @@ export const nl = {
       fields: { name: 'NAAM', company: 'BEDRIJF', country: 'LAND', email: 'E-MAIL', nature: 'AARD VAN DE AANVRAAG', message: 'BERICHT' },
       inquiryOptions: ['Merkvertegenwoordiging', 'Wholesale & Retail Inkoop', 'Pers & Redactie', 'Strategische Samenwerking'],
       successTitle: 'Aanvraag gereed',
-      successBody: 'Dank u. Uw bericht is gevalideerd voor lishishishowroom@gmail.com.'
+      successBody: 'Dank u. Uw bericht is gevalideerd voor ashlee.yoon@lishishishowroom.com.'
     }
   },
   secondary: {

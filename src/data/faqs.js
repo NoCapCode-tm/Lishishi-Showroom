@@ -36,7 +36,7 @@ export const PAGE_FAQS = {
   partner: [
     {
       q: 'How can a European or North American luxury brand apply for representation?',
-      a: 'Founders and commercial directors can submit a confidential application through our Partner With Us inquiry form or email lishishishowroom@gmail.com with brand lookbooks, wholesale line sheets, and current market footprint.'
+      a: 'Founders and commercial directors can submit a confidential application through our Partner With Us inquiry form or email ashlee.yoon@lishishishowroom.com with brand lookbooks, wholesale line sheets, and current market footprint.'
     },
     {
       q: 'Are partnership inquiries kept confidential?',

@@ -5,7 +5,7 @@ export const vi = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'Xa xỉ phẩm phương Tây. Khắp Châu Á – Thái Bình Dương.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const vi = {
       note: 'Hồ sơ được xem xét trực tiếp và bảo mật tuyệt đối.',
       fields: { brandName: 'TÊN THƯƠNG HIỆU', website: 'TRANG WEB', country: 'QUỐC GIA', category: 'DANH MỤC', contactPerson: 'NGƯỜI LIÊN HỆ', email: 'EMAIL', currentMarkets: 'THỊ TRƯỜNG HIỆN TẠI', expansionGoals: 'MỤC TIÊU MỞ RỘNG', message: 'LỜI NHẮN' },
       successTitle: 'Hồ sơ đã sẵn sàng',
-      successBody: 'Thông tin đã được kiểm tra an toàn cho đội ngũ tại Seoul (lishishishowroom@gmail.com).',
+      successBody: 'Thông tin đã được kiểm tra an toàn cho đội ngũ tại Seoul (ashlee.yoon@lishishishowroom.com).',
       errorValidation: 'Vui lòng điền đủ thông tin bắt buộc và email doanh nghiệp hợp lệ.',
       errorRateLimit: 'Vui lòng đợi giây lát trước khi gửi lại.'
     }
@@ -163,7 +163,7 @@ export const vi = {
       fields: { name: 'HỌ TÊN', company: 'CÔNG TY', country: 'QUỐC GIA', email: 'EMAIL', nature: 'LOẠI YÊU CẦU', message: 'NỘI DUNG' },
       inquiryOptions: ['Đại diện thương hiệu', 'Thu mua Bán sỉ & Bán lẻ', 'Báo chí & Biên tập', 'Hợp tác chiến lược'],
       successTitle: 'Yêu cầu đã sẵn sàng',
-      successBody: 'Cảm ơn bạn. Nội dung đã được xác thực cho lishishishowroom@gmail.com.'
+      successBody: 'Cảm ơn bạn. Nội dung đã được xác thực cho ashlee.yoon@lishishishowroom.com.'
     }
   },
   secondary: {

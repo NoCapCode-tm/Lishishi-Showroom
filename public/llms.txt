@@ -4,7 +4,7 @@
 
 - Canonical Domain: https://lishishishowroom.com
 - Location: Seoul, South Korea (Appointments by invitation)
-- Contact: lishishishowroom@gmail.com
+- Contact: ashlee.yoon@lishishishowroom.com
 - Languages Supported: 15 (en, ko, ja, zh-Hans, zh-Hant, ar [RTL], fr, de, it, es, id, th, vi, nl, pt)
 
 ## Core Pages

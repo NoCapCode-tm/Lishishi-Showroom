@@ -5,7 +5,7 @@ export const en = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'Western luxury. Across Asia-Pacific.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -255,7 +255,7 @@ export const en = {
       },
       successTitle: 'Application Prepared',
       successBody:
-        'Your inquiry has been sanitized and formatted for confidential review by our Seoul showroom team. Complete dispatch via your mail client or reach us directly at lishishishowroom@gmail.com.',
+        'Your inquiry has been sanitized and formatted for confidential review by our Seoul showroom team. Complete dispatch via your mail client or reach us directly at ashlee.yoon@lishishishowroom.com.',
       errorValidation: 'Please complete required fields with a valid business email address.',
       errorRateLimit: 'Please wait a moment before submitting another inquiry.'
     }
@@ -290,7 +290,7 @@ export const en = {
       ],
       successTitle: 'Inquiry Ready',
       successBody:
-        'Thank you. Your enquiry has been validated and prepared for lishishishowroom@gmail.com.'
+        'Thank you. Your enquiry has been validated and prepared for ashlee.yoon@lishishishowroom.com.'
     }
   },
   secondary: {

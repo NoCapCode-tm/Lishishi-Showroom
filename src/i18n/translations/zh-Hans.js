@@ -5,7 +5,7 @@ export const zhHans = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: '西方奢华美学，横跨亚太市场。',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const zhHans = {
       note: '所有合作申请均由团队亲自且严格保密审阅。',
       fields: { brandName: '品牌名称', website: '官方网站', country: '所在国家', category: '产品品类', contactPerson: '联系人', email: '电子邮箱', currentMarkets: '现有市场', expansionGoals: '拓展目标', message: '补充说明' },
       successTitle: '合作申请已就绪',
-      successBody: '您的申请信息已完成安全校验并整理完毕。请通过邮件客户端完成发送，或直接联系 lishishishowroom@gmail.com。',
+      successBody: '您的申请信息已完成安全校验并整理完毕。请通过邮件客户端完成发送，或直接联系 ashlee.yoon@lishishishowroom.com。',
       errorValidation: '请填写必填信息并输入有效的商务电子邮箱。',
       errorRateLimit: '请稍候片刻后再重新提交。'
     }
@@ -163,7 +163,7 @@ export const zhHans = {
       fields: { name: '姓名', company: '公司 / 机构名称', country: '国家', email: '电子邮箱', nature: '咨询类别', message: '留言内容' },
       inquiryOptions: ['品牌区域代理', '批发与零售买手合作', '媒体与编辑事务', '战略跨界合作'],
       successTitle: '咨询已准备就绪',
-      successBody: '感谢您的联系，信息已校验并准备发送至 lishishishowroom@gmail.com。'
+      successBody: '感谢您的联系，信息已校验并准备发送至 ashlee.yoon@lishishishowroom.com。'
     }
   },
   secondary: {

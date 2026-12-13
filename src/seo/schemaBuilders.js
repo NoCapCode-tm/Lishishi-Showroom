@@ -9,7 +9,7 @@ export function buildOrganizationSchema() {
     name: 'Lishishi Showroom',
     alternateName: 'LISHISHI SHOWROOM · SEOUL',
     url: BASE_DOMAIN,
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     description:
       'Independent Seoul-based luxury fashion showroom connecting European and North American fashion houses with premier department stores, concept boutiques, and retail partners across 14 Asia-Pacific markets.',
     address: {

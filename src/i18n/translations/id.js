@@ -5,7 +5,7 @@ export const id = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'Kemewahan Barat. Melintasi Asia-Pasifik.',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const id = {
       note: 'Setiap pengajuan ditinjau secara pribadi dan rahasia.',
       fields: { brandName: 'NAMA MEREK', website: 'SITUS WEB', country: 'NEGARA', category: 'KATEGORI', contactPerson: 'NARAHUBUNG', email: 'EMAIL', currentMarkets: 'PASAR SAAT INI', expansionGoals: 'TARGET EKSPANSI', message: 'PESAN' },
       successTitle: 'Pengajuan Siap',
-      successBody: 'Data Anda telah diverifikasi dengan aman untuk tim showroom kami di Seoul (lishishishowroom@gmail.com).',
+      successBody: 'Data Anda telah diverifikasi dengan aman untuk tim showroom kami di Seoul (ashlee.yoon@lishishishowroom.com).',
       errorValidation: 'Mohon lengkapi kolom wajib dengan alamat email bisnis yang valid.',
       errorRateLimit: 'Mohon tunggu sebentar sebelum mengirim pengajuan lagi.'
     }
@@ -163,7 +163,7 @@ export const id = {
       fields: { name: 'NAMA', company: 'PERUSAHAAN', country: 'NEGARA', email: 'EMAIL', nature: 'JENIS PERTANYAAN', message: 'PESAN' },
       inquiryOptions: ['Representasi Merek', 'Grosir & Pembelian Ritel', 'Pers & Editorial', 'Kolaborasi Strategis'],
       successTitle: 'Pertanyaan Siap',
-      successBody: 'Terima kasih. Pertanyaan Anda telah divalidasi untuk lishishishowroom@gmail.com.'
+      successBody: 'Terima kasih. Pertanyaan Anda telah divalidasi untuk ashlee.yoon@lishishishowroom.com.'
     }
   },
   secondary: {

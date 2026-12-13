@@ -5,7 +5,7 @@ export const th = {
     subLocation: 'SHOWROOM · SEOUL',
     subApac: 'SHOWROOM · APAC',
     tagline: 'ความหรูหราจากตะวันตก สู่ภูมิภาคเอเชียแปซิฟิก',
-    email: 'lishishishowroom@gmail.com',
+    email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
     copyright: '© 2026 LISHISHI SHOWROOM'
   },
@@ -146,7 +146,7 @@ export const th = {
       note: 'ใบสมัครทุกฉบับจะได้รับการพิจารณาเป็นการส่วนตัวและเก็บเป็นความลับ',
       fields: { brandName: 'ชื่อแบรนด์', website: 'เว็บไซต์', country: 'ประเทศ', category: 'หมวดหมู่', contactPerson: 'ผู้ติดต่อ', email: 'อีเมล', currentMarkets: 'ตลาดปัจจุบัน', expansionGoals: 'เป้าหมายการขยาย', message: 'ข้อความ' },
       successTitle: 'เตรียมใบสมัครเรียบร้อยแล้ว',
-      successBody: 'ข้อมูลของคุณผ่านการตรวจสอบอย่างปลอดภัยสำหรับทีมในโซล (lishishishowroom@gmail.com)',
+      successBody: 'ข้อมูลของคุณผ่านการตรวจสอบอย่างปลอดภัยสำหรับทีมในโซล (ashlee.yoon@lishishishowroom.com)',
       errorValidation: 'กรุณากรอกข้อมูลที่จำเป็นและอีเมลธุรกิจที่ถูกต้อง',
       errorRateLimit: 'กรุณารอสักครู่ก่อนส่งคำขออีกครั้ง'
     }
@@ -163,7 +163,7 @@ export const th = {
       fields: { name: 'ชื่อ', company: 'บริษัท', country: 'ประเทศ', email: 'อีเมล', nature: 'ประเภทการติดต่อ', message: 'ข้อความ' },
       inquiryOptions: ['ตัวแทนแบรนด์', 'การสั่งซื้อขายส่งและค้าปลีก', 'สื่อและบรรณาธิการ', 'ความร่วมมือเชิงกลยุทธ์'],
       successTitle: 'ข้อความพร้อมส่ง',
-      successBody: 'ขอบคุณ ข้อมูลของคุณพร้อมสำหรับส่งไปยัง lishishishowroom@gmail.com แล้ว'
+      successBody: 'ขอบคุณ ข้อมูลของคุณพร้อมสำหรับส่งไปยัง ashlee.yoon@lishishishowroom.com แล้ว'
     }
   },
   secondary: {
