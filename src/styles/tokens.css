@@ -1,0 +1,73 @@
+:root {
+  /* Fonts — Strictly Inter & Cormorant Garamond only */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Editorial Palette */
+  --color-white: #ffffff;
+  --color-bg-light: #ffffff;
+  --color-bg-soft: #f5f5f3;
+  --color-bg-stone: #d8d8d6;
+  --color-bg-studio: linear-gradient(180deg, #d8d9db 0%, #e7e8ea 65%, #f3f3f4 100%);
+  --color-bg-dark: #0e0e0e;
+  --color-bg-charcoal: #151515;
+
+  --color-ink: #141414;
+  --color-ink-secondary: #525250;
+  --color-ink-muted: #767672;
+  --color-ink-on-dark: #f7f7f5;
+  --color-ink-muted-dark: rgba(247, 247, 245, 0.62);
+
+  --color-border-light: rgba(20, 20, 20, 0.14);
+  --color-border-strong: rgba(20, 20, 20, 0.28);
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+
+  --color-btn-bg: #161616;
+  --color-btn-text: #ffffff;
+  --color-btn-hover: #2c2c2c;
+
+  /* Fluid Responsive Type Scale (Mobile -> 4K Desktop) */
+  --text-micro: clamp(0.625rem, 0.65vw, 0.78rem);
+  --text-xs: clamp(0.72rem, 0.75vw, 0.875rem);
+  --text-sm: clamp(0.84rem, 0.9vw, 1.02rem);
+  --text-base: clamp(0.9375rem, 1vw, 1.15rem);
+  --text-lead: clamp(1.0625rem, 1.32vw, 1.5rem);
+  --text-h4: clamp(1.25rem, 1.65vw, 1.9rem);
+  --text-h3: clamp(1.65rem, 2.3vw, 2.65rem);
+  --text-h2: clamp(2.05rem, 3.4vw, 3.85rem);
+  --text-h1: clamp(2.55rem, 4.9vw, 5.5rem);
+  --text-brand-hero: clamp(3rem, 7vw, 7.6rem);
+
+  /* Spacing & Layout Rails */
+  --gutter: clamp(1.25rem, 4.4vw, 5.5rem);
+  --container-max: clamp(1140px, 88vw, 2080px);
+  --container-reading: clamp(600px, 48vw, 880px);
+  --section-py: clamp(4rem, 8.5vw, 9.5rem);
+  --section-py-sm: clamp(2.75rem, 5.5vw, 6rem);
+  --header-height: clamp(64px, 5vw, 88px);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 50;
+  --z-drawer: 90;
+  --z-skip: 120;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 240ms var(--ease-editorial);
+  --transition-base: 420ms var(--ease-editorial);
+}
+
+/* 2K & 4K High-DPI Scaling */
+@media (min-width: 2200px) {
+  :root {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 3200px) {
+  :root {
+    font-size: 21px;
+  }
+}

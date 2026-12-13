@@ -1,0 +1,130 @@
+.studioWrapper {
+  position: relative;
+  background: var(--color-bg-studio);
+  padding-block: clamp(3.5rem, 6.5vw, 7rem);
+  overflow: hidden;
+}
+
+.studioGrid {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.studioSeatedLayout {
+  grid-template-columns: 1fr minmax(260px, 34%);
+}
+
+.studioDuoLayout {
+  grid-template-columns: minmax(200px, 24%) 1fr;
+}
+
+.studioCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: min(700px, 100%);
+  margin-inline: auto;
+  z-index: 2;
+}
+
+.heading {
+  font-size: var(--text-h2);
+  max-width: 18ch;
+}
+
+.btnWrap {
+  margin-top: 0.45rem;
+}
+
+.sideMediaRight,
+.sideMediaLeft {
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+/* Group Editorial Strip */
+.groupWrapper {
+  background-color: var(--color-bg-light);
+  padding-top: clamp(3.5rem, 6vw, 6.5rem);
+}
+
+.groupCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.groupCopy .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.groupMediaStrip {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Steppe Full-Bleed Variant */
+.steppeWrapper {
+  position: relative;
+  min-height: clamp(360px, 40vw, 560px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.steppeBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.steppeBg > div {
+  height: 100%;
+}
+
+.steppeOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.56) 55%,
+    rgba(240, 240, 238, 0.28) 100%
+  );
+}
+
+.steppeContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+  text-align: center;
+}
+
+.steppeContent .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .studioSeatedLayout,
+  .studioDuoLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sideMediaLeft,
+  .sideMediaRight {
+    max-width: 280px;
+  }
+}

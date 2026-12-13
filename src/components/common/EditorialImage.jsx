@@ -1,0 +1,72 @@
+import { useState } from 'react';
+import { MEDIA_REGISTRY } from '../../data/media';
+import availableAssets from '../../data/availableAssets.json';
+import styles from './EditorialImage.module.css';
+
+export function EditorialImage({
+  mediaKey,
+  aspectRatio,
+  className = '',
+  tone = 'stone',
+  priority = false,
+  parallax = false,
+  alt: altOverride,
+  showSlotHint = true,
+  children
+}) {
+  const meta = MEDIA_REGISTRY[mediaKey] || {
+    stem: mediaKey,
+    aspectRatio: '16 / 9',
+    alt: 'Lishishi Showroom editorial visual',
+    designRef: mediaKey
+  };
+
+  const fileName = availableAssets[meta.stem];
+  const [loaded, setLoaded] = useState(false);
+  const [errored, setErrored] = useState(false);
+
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const src = fileName ? `${baseUrl}images/${fileName}` : null;
+
+  return (
+    <div
+      className={`${styles.frame} ${styles[tone] || styles.stone} ${className}`}
+      style={aspectRatio ? { aspectRatio } : { aspectRatio: meta.aspectRatio }}
+    >
+      <div className={styles.mediaInner} data-gsap="media">
+        {src && !errored && (
+          <img
+            src={src}
+            alt={altOverride || meta.alt}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'sync' : 'async'}
+            onError={() => setErrored(true)}
+            onLoad={() => setLoaded(true)}
+            className={`${styles.image} ${loaded ? styles.imageVisible : styles.imageHidden}`}
+            data-gsap={parallax ? 'parallax' : undefined}
+            data-gsap-shift={parallax ? '6' : undefined}
+          />
+        )}
+
+        {(!src || !loaded || errored) && (
+          <div
+            className={styles.fallbackCanvas}
+            data-gsap={parallax ? 'parallax' : undefined}
+            data-gsap-shift={parallax ? '5' : undefined}
+            role="img"
+            aria-label={altOverride || meta.alt}
+          >
+            <div className={styles.fallbackInner}>
+              <span className={styles.fallbackMark}>LISHISHI</span>
+              {showSlotHint && (
+                <span className={styles.fallbackSlot}>/images/{meta.stem}</span>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {children}
+    </div>
+  );
+}

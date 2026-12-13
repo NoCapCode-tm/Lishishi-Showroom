@@ -1,0 +1,82 @@
+.headerSection {
+  background-color: var(--color-bg-light);
+  padding-top: clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 44ch;
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.articleTitle {
+  font-size: clamp(2.4rem, 4.5vw, 5rem);
+  line-height: 1.02;
+}
+
+.subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+  line-height: 1.65;
+}
+
+.heroMediaWrap {
+  width: 100%;
+}
+
+/* Reading Column */
+.bodySection {
+  background-color: var(--color-bg-light);
+  padding-block: var(--section-py);
+  text-align: center;
+}
+
+.leadQuote {
+  font-size: clamp(1.2rem, 1.5vw, 1.65rem);
+  color: var(--color-ink);
+  line-height: 1.5;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.contentBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3.25rem);
+}
+
+.subHeading {
+  font-size: clamp(1.55rem, 2.2vw, 2.35rem);
+}
+
+.bodyPara {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+  line-height: 1.8;
+}
+
+.quoteBlock {
+  margin-block: clamp(2.5rem, 4.5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border-light);
+}
+
+.pullQuote {
+  font-size: clamp(1.3rem, 1.8vw, 1.95rem);
+  color: var(--color-ink);
+}
+
+.backRow {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  justify-content: center;
+}

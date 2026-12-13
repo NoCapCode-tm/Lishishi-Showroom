@@ -1,0 +1,46 @@
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { useI18n } from './i18n/I18nContext';
+import { Layout } from './components/layout/Layout';
+import { HomePage } from './pages/HomePage/HomePage';
+import { AboutPage } from './pages/AboutPage/AboutPage';
+import { ServicesPage } from './pages/ServicesPage/ServicesPage';
+import { BrandsPage } from './pages/BrandsPage/BrandsPage';
+import { BrandDetailPage } from './pages/BrandDetailPage/BrandDetailPage';
+import { ApacNetworkPage } from './pages/ApacNetworkPage/ApacNetworkPage';
+import { InsightsPage } from './pages/InsightsPage/InsightsPage';
+import { InsightDetailPage } from './pages/InsightDetailPage/InsightDetailPage';
+import { PartnerPage } from './pages/PartnerPage/PartnerPage';
+import { ContactPage } from './pages/ContactPage/ContactPage';
+import { SecondaryPage } from './pages/SecondaryPage/SecondaryPage';
+import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
+
+export default function App() {
+  const location = useLocation();
+  const { basePath } = useI18n();
+
+  const normalizedLocation = {
+    ...location,
+    pathname: basePath
+  };
+
+  return (
+    <Layout>
+      <Routes location={normalizedLocation}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/brands" element={<BrandsPage />} />
+        <Route path="/brands/:slug" element={<BrandDetailPage />} />
+        <Route path="/apac-network" element={<ApacNetworkPage />} />
+        <Route path="/insights" element={<InsightsPage />} />
+        <Route path="/insights/:slug" element={<InsightDetailPage />} />
+        <Route path="/partner-with-us" element={<PartnerPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/retail-partners" element={<SecondaryPage variant="retailPartners" />} />
+        <Route path="/collaborate" element={<SecondaryPage variant="collaborate" />} />
+        <Route path="/case-studies" element={<SecondaryPage variant="caseStudies" />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Layout>
+  );
+}

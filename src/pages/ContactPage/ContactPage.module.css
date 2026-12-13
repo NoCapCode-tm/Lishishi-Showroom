@@ -1,0 +1,156 @@
+.heroSection {
+  background-color: var(--color-bg-light);
+  padding-block: clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: center;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 38ch;
+}
+
+.heroTitle {
+  font-size: var(--text-h1);
+}
+
+.heroCaption {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+  line-height: 1.65;
+}
+
+.emailLink {
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--color-ink);
+  align-self: flex-start;
+  padding-bottom: 3px;
+  margin-top: 0.4rem;
+}
+
+/* Form Band */
+.formSection {
+  background-color: var(--color-bg-stone);
+  padding-block: var(--section-py);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.35fr);
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: start;
+}
+
+.formLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.formHeading {
+  font-size: var(--text-h2);
+  margin-bottom: 0.35rem;
+}
+
+.metaDetails {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+}
+
+.formRight {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hpField {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.fieldsPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.25rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.22);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  background: transparent;
+  transition: border-color var(--transition-fast);
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-ink);
+}
+
+.feedbackBox {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  background-color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.feedbackError {
+  border-color: #8b2626;
+  background-color: #fdf6f6;
+}
+
+.feedbackSuccess {
+  border-color: var(--color-ink);
+}
+
+.feedbackTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-h4);
+}
+
+.feedbackText {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+}
+
+.submitRow {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 880px) {
+  .heroGrid,
+  .formGrid,
+  .fieldsPair {
+    grid-template-columns: 1fr;
+  }
+}

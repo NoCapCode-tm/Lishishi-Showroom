@@ -1,0 +1,196 @@
+import { BASE_DOMAIN } from '../i18n/locales';
+import { SERVICES } from '../data/services';
+import { BRANDS } from '../data/brands';
+
+export function buildOrganizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': `${BASE_DOMAIN}/#organization`,
+    name: 'Lishishi Showroom',
+    alternateName: 'LISHISHI SHOWROOM · SEOUL',
+    url: BASE_DOMAIN,
+    email: 'lishishishowroom@gmail.com',
+    description:
+      'Independent Seoul-based luxury fashion showroom connecting European and North American fashion houses with premier department stores, concept boutiques, and retail partners across 14 Asia-Pacific markets.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Seoul',
+      addressCountry: 'KR'
+    },
+    areaServed: [
+      'South Korea',
+      'Japan',
+      'China',
+      'Hong Kong',
+      'Taiwan',
+      'Singapore',
+      'Thailand',
+      'Indonesia',
+      'Vietnam',
+      'Philippines',
+      'Malaysia',
+      'Australia',
+      'New Zealand',
+      'India'
+    ],
+    knowsAbout: [
+      'Luxury Fashion Wholesale',
+      'APAC Market Entry Strategy',
+      'Luxury Retail Placement',
+      'Fashion Brand Representation',
+      'Cross-Cultural Luxury Positioning'
+    ],
+    sameAs: ['https://www.instagram.com/', 'https://www.linkedin.com/']
+  };
+}
+
+export function buildWebsiteSchema(locale) {
+  return {
+    '@type': 'WebSite',
+    '@id': `${BASE_DOMAIN}/#website`,
+    url: BASE_DOMAIN,
+    name: 'Lishishi Showroom',
+    inLanguage: locale,
+    publisher: {
+      '@id': `${BASE_DOMAIN}/#organization`
+    }
+  };
+}
+
+export function buildBreadcrumbSchema(canonicalUrl, items) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url.startsWith('http') ? item.url : `${BASE_DOMAIN}${item.url}`
+    }))
+  };
+}
+
+export function buildWebPageSchema({
+  canonicalUrl,
+  title,
+  description,
+  locale,
+  pageType = 'WebPage',
+  sections = []
+}) {
+  return {
+    '@type': pageType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: {
+      '@id': `${BASE_DOMAIN}/#website`
+    },
+    about: {
+      '@id': `${BASE_DOMAIN}/#organization`
+    },
+    breadcrumb: {
+      '@id': `${canonicalUrl}#breadcrumb`
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '[data-speakable="true"]']
+    },
+    hasPart: sections.map((sec) => ({
+      '@type': 'WebPageElement',
+      '@id': `${canonicalUrl}#${sec.id}`,
+      name: sec.name,
+      cssSelector: `#${sec.id}`
+    }))
+  };
+}
+
+export function buildServicesSchema(canonicalUrl) {
+  return {
+    '@type': 'OfferCatalog',
+    '@id': `${canonicalUrl}#services-catalog`,
+    name: 'Lishishi Showroom APAC Capabilities',
+    itemListElement: SERVICES.map((svc, idx) => ({
+      '@type': 'Offer',
+      position: idx + 1,
+      itemOffered: {
+        '@type': 'Service',
+        name: svc.title,
+        description: `${svc.whatItIs} ${svc.howItWorks} ${svc.theBenefit}`,
+        provider: {
+          '@id': `${BASE_DOMAIN}/#organization`
+        },
+        areaServed: 'Asia-Pacific'
+      }
+    }))
+  };
+}
+
+export function buildBrandsListSchema(canonicalUrl) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${canonicalUrl}#brands-list`,
+    name: 'Lishishi Showroom Curated Luxury Portfolio',
+    itemListElement: BRANDS.map((brand, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'Brand',
+        name: brand.name,
+        description: brand.cardSummary,
+        url: `${BASE_DOMAIN}/brands/${brand.slug}`
+      }
+    }))
+  };
+}
+
+export function buildBrandDetailSchema(canonicalUrl, brand) {
+  return {
+    '@type': 'Brand',
+    '@id': `${canonicalUrl}#brand`,
+    name: brand.name,
+    description: `${brand.storyLead} ${brand.collectionBody}`,
+    slogan: brand.heroSubtitle,
+    url: canonicalUrl
+  };
+}
+
+export function buildArticleSchema(canonicalUrl, article, locale) {
+  return {
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.isoDate,
+    dateModified: article.isoDate,
+    inLanguage: locale,
+    articleSection: article.categoryLabel,
+    author: {
+      '@id': `${BASE_DOMAIN}/#organization`
+    },
+    publisher: {
+      '@id': `${BASE_DOMAIN}/#organization`
+    },
+    mainEntityOfPage: {
+      '@id': `${canonicalUrl}#webpage`
+    }
+  };
+}
+
+export function buildFaqSchema(canonicalUrl, faqs = []) {
+  if (!faqs || faqs.length === 0) return null;
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+}

@@ -1,0 +1,176 @@
+export const zhHant = {
+  brand: {
+    name: 'Lishishi Showroom',
+    shortName: 'LISHISHI',
+    subLocation: 'SHOWROOM · SEOUL',
+    subApac: 'SHOWROOM · APAC',
+    tagline: '西方奢華美學，橫跨亞太市場。',
+    email: 'lishishishowroom@gmail.com',
+    locationLine: 'SEOUL · ASIA-PACIFIC',
+    copyright: '© 2026 LISHISHI SHOWROOM'
+  },
+  nav: {
+    menuLabel: '選單',
+    closeLabel: '關閉',
+    skipToContent: '跳至主要內容',
+    languageLabel: '語言與地區',
+    phaseOneLabel: '核心10種語言',
+    phaseTwoLabel: '第二階段5種語言',
+    exploreHeading: 'EXPLORE',
+    connectHeading: 'CONNECT',
+    journalHeading: 'JOURNAL',
+    links: {
+      home: '首頁',
+      about: '關於與創辦人',
+      services: '服務項目',
+      brands: '合作品牌',
+      apacNetwork: '亞太網絡',
+      partnerWithUs: '品牌合作',
+      retailPartners: '零售夥伴',
+      collaborate: '跨界協作',
+      contact: '聯絡我們',
+      insights: '市場洞察',
+      caseStudies: '精選案例',
+      instagram: 'Instagram',
+      linkedin: 'LinkedIn'
+    },
+    breadcrumbs: { home: '首頁' }
+  },
+  cta: {
+    eyebrow: '開啟對話',
+    partnerWithUs: '成為合作夥伴',
+    exploreServices: '探索服務',
+    exploreNetwork: '探索亞太網絡',
+    readFounderStory: '閱讀創辦人故事',
+    explorePartnerships: '探索合作方式',
+    inquireBrand: '洽詢品牌批發',
+    discussMarket: '探討此市場',
+    sendInquiry: '發送洽詢',
+    submitApplication: '提交申請',
+    homeHeading: '審慎而篤定的亞太市場佈局，由此啟程。',
+    servicesHeading: '告訴我們您期望品牌前往的下一站。',
+    brandsHeading: '著眼區域契合度的精選奢華品牌矩陣。',
+    insightsHeading: '深邃洞見成就更精準的市場決策。',
+    brandWholesale: '{{brand}} 批發與零售合作洽詢。'
+  },
+  home: {
+    seoTitle: 'Lishishi Showroom | 連結西方奢華品牌與亞太卓越零售',
+    seoDescription: '立足首爾的獨立奢華時尚展廳，連結歐美高端時裝屋與亞太14個重點市場的指標百貨與選品店。',
+    hero: {
+      title: '連結西方奢華品牌與亞太卓越零售',
+      eyebrow: 'ABOUT THE PRACTICE',
+      caption: '總部位於首爾的獨立時尚展廳，致力於為歐美奢華品牌與亞太區最具鑑賞力的零售夥伴搭起橋樑。'
+    },
+    approach: {
+      eyebrow: 'OUR APPROACH',
+      heading: '對的品牌，對的市場，對的時刻。',
+      p1: 'Lishishi 透過精準的品牌定位、季度代理銷售與紀律嚴謹的零售選址，將傑出的西方時裝品牌引入亞太核心買手體系。',
+      p2: '我們以文化共鳴、長期夥伴互信與永續商業表現為基石，規劃循序漸進的區域擴張之路。',
+      mediaCaption: 'SEOUL · MILAN · PARIS · TOKYO'
+    },
+    networkBand: {
+      eyebrow: 'THE APAC NETWORK',
+      heading: '14個市場。多元文化。同一個深思熟慮的網絡。',
+      body: '從首爾的旗艦百貨到東京的獨立概念選品店與新加坡的奢華零售地標，我們的網絡將品牌直接引薦予區域關鍵決策者。'
+    },
+    founderBand: {
+      eyebrow: 'FOUNDER STORY',
+      heading: '源自一線奢華時裝屋的歷練，淬鍊為深耕亞太的視角。',
+      body: '曾歷練於 Gucci、Valentino 及米蘭國際展廳管理核心，Lishishi Showroom 為亞太市場拓展帶來殿堂級的專業準則。'
+    }
+  },
+  about: {
+    seoTitle: '關於與創辦人 | Lishishi Showroom',
+    seoDescription: '探索 Lishishi Showroom 創辦人歷程：橫跨 Gucci、Valentino 與米蘭 247 Showroom 的亞太奢華時尚實戰底蘊。',
+    hero: { eyebrow: 'FOUNDER & DIRECTOR', title: '獻給全球時尚的個人願景。' },
+    biography: {
+      eyebrow: 'BIOGRAPHY',
+      heading: '身處奢華核心的歷練，超越其外的遠見。',
+      lead: '橫跨 Gucci、Valentino、國際零售一線及專業時尚教育的職涯，奠定了 Lishishi 的基石。',
+      p1: 'Lishishi Showroom 的願景誕生於米蘭——創辦人在 247 Showroom 擔任亞太區經理銷售助理期間。置身於國際批發與高級時裝的脈動之中，對於品牌培育與全球市場拓展的熱情迅速萌芽。',
+      p2: '這段歷練啟發了一個清晰的抱負：創立一間能夠連結卓越西方品牌與蓬勃發展亞太市場的獨立展廳。多年深耕奢華零售、全球批發與跨國商業的積累，最終成就了 Lishishi Showroom 的誕生。',
+      p3: '如今，Lishishi Showroom 已成為連結全球時尚品牌與亞太頂尖零售夥伴的戰略門戶。'
+    },
+    milestones: [
+      { num: '01', title: '時裝屋實戰底蘊', body: '對奢華語彙、品牌敘事與美學完整性的深刻理解。' },
+      { num: '02', title: '國際零售洞察', body: '對全球買手採購節奏、品質標準與區域文化差異的一手掌握。' },
+      { num: '03', title: 'Lishishi Showroom', body: '連結西方品牌陣容與亞太商業機遇的獨立橋樑。' },
+      { num: '04', title: '未來展望', body: '專為頂級獨立奢華設計師品牌打造的甄選平台。' }
+    ],
+    philosophy: {
+      eyebrow: 'THE PHILOSOPHY',
+      quote: '「奢華品牌的擴張絕不應流於公式化。唯有當品牌氣質、城市土壤與合作夥伴完美契合之際，成長才會顯得理所當然。」'
+    }
+  },
+  services: {
+    seoTitle: '服務項目 | Lishishi Showroom',
+    seoDescription: '品牌代理、批發分銷、零售進駐、市場策略、買手網絡與跨文化指引八大核心能力。',
+    hero: { eyebrow: 'OUR SERVICES', title: '深思熟慮的亞太擴張。', caption: '從市場情報研判到零售店鋪進駐與長期區域成長的完整藍圖。' },
+    practice: { eyebrow: 'HOW WE WORK', heading: '八大專業能力，緊密相扣的實踐體系。', note: '每項合作皆依據品牌的成熟度、願景與市場準備度精細調校。', colWhat: '項目定義', colHow: '執行模式', colBenefit: '核心效益' }
+  },
+  brands: {
+    seoTitle: '合作品牌 | Lishishi Showroom',
+    seoDescription: '瀏覽 Maison Viure、Lishishi Cashmere、Atelier Noma、Studio Oca 與 Ligne Sept 等獨立奢華品牌。',
+    hero: { eyebrow: 'CURATED PORTFOLIO · 2026', title: '獨立美學聲音，全球商業潛力。', caption: '我們始終保持精選克制，僅與兼具鮮明設計觀點、雋永工藝與亞太契合度的時裝屋同行。' },
+    detail: { storyEyebrow: 'THE BRAND STORY', storyHeading: '以克制凝練設計，為歷久彌新而生。', collectionEyebrow: 'COLLECTION STORY', positioningLabel: '市場定位', materialsLabel: '材質與工藝', presenceLabel: '當前亞太佈局', relatedEyebrow: 'DISCOVER MORE', relatedHeading: '相關品牌。' }
+  },
+  apacNetwork: {
+    seoTitle: '亞太網絡 | 14個重點市場 — Lishishi Showroom',
+    seoDescription: '涵蓋東北亞、東南亞、大洋洲及印度的14個亞太重點奢華市場地圖與零售情報。',
+    hero: { eyebrow: 'MARKET COVERAGE', title: '我們的亞太網絡', caption: '以在地情報與長期零售關係相連的十四個優先市場。' },
+    map: { selectedEyebrow: '已選市場', statusLabel: '市場層級', networkLabel: '夥伴網絡', portfolioLabel: '準入模式', opportunitiesLabel: '零售通路', originsTitle: '西方品牌策源地與亞太樞紐' },
+    regions: {
+      eyebrow: 'REGIONAL INTELLIGENCE',
+      heading: '各區域市場洞見。',
+      cards: [
+        { id: 'north-asia', title: '東北亞與大中華北區', description: '追求極致精準、聲望與高度成熟品味的奢華消費族群。', cities: '首爾 · 東京 · 上海 · 台北' },
+        { id: 'southeast-asia', title: '東南亞地區', description: '快速演進的高端零售生態與強勁的區域輻射力。', cities: '新加坡 · 曼谷 · 雅加達 · 馬尼拉' },
+        { id: 'oceania-india', title: '大洋洲與印度', description: '成熟的獨立買手體系與快速崛起的新世代奢華客群。', cities: '雪梨 · 奧克蘭 · 孟買' }
+      ]
+    }
+  },
+  insights: {
+    seoTitle: '新聞與洞察 | Lishishi Showroom',
+    seoDescription: '亞太奢華時尚市場報告、零售趨勢觀察及品牌登場故事。',
+    hero: { eyebrow: 'NEWS & INSIGHTS', title: '為流動時尚而生的商業智識。' },
+    filters: { all: '全部', marketReports: '市場報告', retailTrends: '零售趨勢', brandLaunches: '品牌發佈', industry: '產業觀察', growthStories: '成長故事' },
+    backToInsights: '返回所有洞察'
+  },
+  partner: {
+    seoTitle: '品牌合作申請 | Lishishi Showroom',
+    seoDescription: '提交機密品牌合作申請，開拓亞太14個核心奢華時尚市場。',
+    hero: { title: '您的亞太故事，由此展開。', eyebrow: 'FOR BRANDS', caption: '獻給準備好在亞太實現深遠成長的歐洲與北美奢華品牌。' },
+    formSection: {
+      eyebrow: 'PARTNER INQUIRY',
+      heading: '請與我們分享您的品牌。',
+      note: '所有申請皆以最高保密原則親自審閱。',
+      fields: { brandName: '品牌名稱', website: '官方網站', country: '國家', category: '品類', contactPerson: '聯絡人', email: '電子信箱', currentMarkets: '現有市場', expansionGoals: '拓展目標', message: '訊息內容' },
+      successTitle: '申請資料已準備就緒',
+      successBody: '您的申請已通過安全檢驗並完成整理，請透過電子郵件用戶端發送或直接聯絡 lishishishowroom@gmail.com。',
+      errorValidation: '請填寫必要欄位與有效的商務電子信箱。',
+      errorRateLimit: '請稍候片刻後再重試送出。'
+    }
+  },
+  contact: {
+    seoTitle: '聯絡我們 | Lishishi Showroom 首爾展廳',
+    seoDescription: '聯絡首爾 Lishishi Showroom，洽詢品牌代理、買手預約與跨界合作。',
+    hero: { eyebrow: 'GLOBAL PRESENCE', title: '讓我們開啟對話。', caption: '誠摯歡迎品牌、零售買手、媒體與戰略合作夥伴垂詢。' },
+    formSection: {
+      eyebrow: 'CONTACT',
+      heading: '我們能為您提供什麼協助？',
+      detailsLine1: '首爾展廳 · 僅限邀請預約制',
+      detailsLine2: 'Instagram · LinkedIn',
+      fields: { name: '姓名', company: '公司名稱', country: '國家', email: '電子信箱', nature: '洽詢性質', message: '留言內容' },
+      inquiryOptions: ['品牌區域代理', '批發與買手預約', '媒體與編輯合作', '戰略合作計畫'],
+      successTitle: '洽詢已準備就緒',
+      successBody: '感謝您的聯繫，內容已驗證並準備發送至 lishishishowroom@gmail.com。'
+    }
+  },
+  secondary: {
+    retailPartners: { seoTitle: '零售夥伴 | Lishishi Showroom', seoDescription: '為亞太百貨與頂級選品店提供首爾私人季度採購預約。', eyebrow: 'RETAIL PARTNERS', title: '為亞太指標店鋪精選的當代系列。', lead: '我們與重視質感的旗艦百貨、獨立概念選品店及高端數位平台密切合作。' },
+    collaborate: { seoTitle: '跨界協作 | Lishishi Showroom', seoDescription: '亞太各大城市快閃企劃、私人鑑賞會與媒體預覽活動。', eyebrow: 'COLLABORATE', title: '建立於工藝共鳴之上的戰略聯盟。', lead: '在常規季度批發之外，Lishishi 於亞太核心城市統籌私人訂製鑑賞與文化企劃。' },
+    caseStudies: { seoTitle: '精選案例 | Lishishi Showroom', seoDescription: '歐美獨立設計品牌成功進入亞太奢華零售市場的實證路徑。', eyebrow: 'CASE STUDIES', title: '兼具聲望與持久力的審慎登場。', lead: '深度解析精準選址、文化詮釋與耐心理念如何轉化為持久的市場需求。' }
+  },
+  faq: { eyebrow: '常見問題', heading: '釐清亞太區域拓展關鍵。' },
+  notFound: { seoTitle: '找不到頁面 | Lishishi Showroom', seoDescription: '無法找到您所請求的頁面。', eyebrow: '404 · PAGE NOT FOUND', title: '此路徑不在我們目前的展廳目錄中。', body: '請返回首頁繼續探索亞太市場網絡與精選品牌陣容。', backHome: '返回首頁' }
+};

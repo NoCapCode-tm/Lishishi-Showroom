@@ -1,0 +1,18 @@
+# Lishishi Showroom
+
+> Independent Seoul-based luxury fashion showroom connecting European and North American fashion houses with premier retail partners across 14 Asia-Pacific markets.
+
+- Canonical Domain: https://lishishishowroom.com
+- Location: Seoul, South Korea (Appointments by invitation)
+- Contact: lishishishowroom@gmail.com
+- Languages Supported: 15 (en, ko, ja, zh-Hans, zh-Hant, ar [RTL], fr, de, it, es, id, th, vi, nl, pt)
+
+## Core Pages
+- [Home](https://lishishishowroom.com/): Practice overview, approach, APAC network, and founder introduction.
+- [About & Founder](https://lishishishowroom.com/about): Founder biography shaped across Gucci, Valentino, and 247 Showroom Milan.
+- [Services](https://lishishishowroom.com/services): Eight connected APAC expansion capabilities.
+- [Brands](https://lishishishowroom.com/brands): Curated luxury brand portfolio.
+- [APAC Network](https://lishishishowroom.com/apac-network): Coverage across 14 priority Asia-Pacific markets.
+- [Insights](https://lishishishowroom.com/insights): Market reports, retail trends, and brand launches.
+- [Partner With Us](https://lishishishowroom.com/partner-with-us): Confidential brand representation inquiry.
+- [Contact](https://lishishishowroom.com/contact): Showroom appointments, wholesale, press, and collaborations.

@@ -1,0 +1,149 @@
+import { Link } from 'react-router-dom';
+import { useI18n } from '../../i18n/I18nContext';
+import { SeoHead } from '../../seo/SeoHead';
+import { SectionIndex } from '../../seo/SectionIndex';
+import { PAGE_FAQS } from '../../data/faqs';
+import { EditorialImage } from '../../components/common/EditorialImage';
+import { EditorialCta } from '../../components/common/EditorialCta';
+import { FaqAccordion } from '../../components/common/FaqAccordion';
+import { ArrowRight } from '../../components/common/ArrowIcon';
+import styles from './HomePage.module.css';
+
+export function HomePage() {
+  const { t, toLocalizedPath } = useI18n();
+
+  const sections = [
+    { id: 'home-hero', name: t('home.hero.title') },
+    { id: 'home-approach', name: t('home.approach.heading') },
+    { id: 'home-network', name: t('home.networkBand.heading') },
+    { id: 'home-founder', name: t('home.founderBand.heading') },
+    { id: 'home-faq', name: t('faq.heading') },
+    { id: 'home-cta', name: t('cta.homeHeading') }
+  ];
+
+  const breadcrumbs = [{ name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') }];
+
+  return (
+    <>
+      <SeoHead
+        title={t('home.seoTitle')}
+        description={t('home.seoDescription')}
+        pageType="WebPage"
+        sections={sections}
+        breadcrumbs={breadcrumbs}
+        faqs={PAGE_FAQS.home}
+      />
+
+      {/* Section 1: Hero */}
+      <SectionIndex id="home-hero" name={t('home.hero.title')} labelledBy="home-hero-title" className={styles.heroSection}>
+        <div className={styles.heroBackdrop}>
+          <div className="container">
+            <h1 id="home-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
+              {t('home.hero.title')}
+            </h1>
+          </div>
+
+          <div className={styles.heroMediaWrap}>
+            <div className="container">
+              <EditorialImage mediaKey="homeHero" aspectRatio="16 / 8" tone="light" priority parallax />
+              <div className={styles.heroCaption} data-gsap="hero">
+                <p className="eyebrow">{t('home.hero.eyebrow')}</p>
+                <p className={styles.heroSubcopy} data-speakable="true">
+                  {t('home.hero.caption')}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionIndex>
+
+      {/* Section 2: Our Approach */}
+      <SectionIndex id="home-approach" name={t('home.approach.heading')} labelledBy="home-approach-title" className={styles.approachSection}>
+        <div className="container">
+          <div className={styles.approachGrid}>
+            <div className={styles.approachMediaCol} data-gsap="reveal">
+              <EditorialImage mediaKey="homeApproach" aspectRatio="4 / 5" tone="light" parallax />
+              <p className={`eyebrow ${styles.mediaCaption}`}>{t('home.approach.mediaCaption')}</p>
+            </div>
+
+            <div className={styles.approachCopyCol} data-gsap="reveal">
+              <p className="eyebrow">{t('home.approach.eyebrow')}</p>
+              <h2 id="home-approach-title" className={`serifHeading ${styles.sectionHeading}`}>
+                {t('home.approach.heading')}
+              </h2>
+              <p className={styles.bodyText} data-speakable="true">{t('home.approach.p1')}</p>
+              <p className={styles.bodyText}>{t('home.approach.p2')}</p>
+              <div className={styles.linkWrap}>
+                <Link to={toLocalizedPath('/services')} className="editorialLink">
+                  <span>{t('cta.exploreServices')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionIndex>
+
+      {/* Section 3: The APAC Network Stone Band */}
+      <SectionIndex id="home-network" name={t('home.networkBand.heading')} labelledBy="home-network-title" className={styles.networkSection}>
+        <div className="container">
+          <div className={styles.networkGrid}>
+            <div className={styles.networkLeft} data-gsap="reveal">
+              <p className="eyebrow">{t('home.networkBand.eyebrow')}</p>
+              <h2 id="home-network-title" className={`serifHeading ${styles.sectionHeadingLarge}`}>
+                {t('home.networkBand.heading')}
+              </h2>
+            </div>
+
+            <div className={styles.networkRight} data-gsap="reveal">
+              <p className={styles.bodyText} data-speakable="true">{t('home.networkBand.body')}</p>
+              <div className={styles.linkWrap}>
+                <Link to={toLocalizedPath('/apac-network')} className="editorialLink">
+                  <span>{t('cta.exploreNetwork')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionIndex>
+
+      {/* Section 4: Founder Story */}
+      <SectionIndex id="home-founder" name={t('home.founderBand.heading')} labelledBy="home-founder-title" className={styles.founderSection}>
+        <div className="container">
+          <div className={styles.founderGrid}>
+            <div className={styles.founderCopyCol} data-gsap="reveal">
+              <p className="eyebrow">{t('home.founderBand.eyebrow')}</p>
+              <h2 id="home-founder-title" className={`serifHeading ${styles.sectionHeadingLarge}`}>
+                {t('home.founderBand.heading')}
+              </h2>
+              <p className={styles.bodyText} data-speakable="true">{t('home.founderBand.body')}</p>
+              <div className={styles.linkWrap}>
+                <Link to={toLocalizedPath('/about')} className="editorialLink">
+                  <span>{t('cta.readFounderStory')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+
+            <div className={styles.founderMediaCol} data-gsap="reveal">
+              <EditorialImage mediaKey="homeFounderPortrait" aspectRatio="4 / 5" tone="stone" parallax />
+            </div>
+          </div>
+        </div>
+      </SectionIndex>
+
+      {/* Section 5: AEO / GEO Key Questions */}
+      <FaqAccordion id="home-faq" faqs={PAGE_FAQS.home} />
+
+      {/* Section 6: CTA Studio Band */}
+      <EditorialCta
+        id="home-cta"
+        heading={t('cta.homeHeading')}
+        buttonLabel={t('cta.partnerWithUs')}
+        to="/partner-with-us"
+        variant="seated"
+      />
+    </>
+  );
+}
