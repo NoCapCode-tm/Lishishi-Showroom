@@ -37,7 +37,13 @@ export function EditorialCta({
           </div>
         </div>
         <div className={styles.groupMediaStrip}>
-          <EditorialImage mediaKey="ctaGroupLineup" aspectRatio="24 / 6" tone="light" parallax />
+          <EditorialImage
+            mediaKey="ctaGroupLineup"
+            aspectRatio="3071 / 1178"
+            tone="light"
+            objectFit="cover"
+            objectPosition="center bottom"
+          />
         </div>
       </SectionIndex>
     );

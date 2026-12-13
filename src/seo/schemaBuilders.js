@@ -2,6 +2,11 @@ import { BASE_DOMAIN } from '../i18n/locales';
 import { SERVICES } from '../data/services';
 import { BRANDS } from '../data/brands';
 
+export const SOCIAL_URLS = {
+  instagram: 'https://www.instagram.com/lishishishowroom/',
+  linkedin: 'https://www.linkedin.com/company/lishishi-showroom'
+};
+
 export function buildOrganizationSchema(regionProfile) {
   const areaServed = regionProfile?.areaServed || [
     'South Korea', 'Japan', 'China', 'Hong Kong', 'Taiwan',
@@ -19,6 +24,25 @@ export function buildOrganizationSchema(regionProfile) {
         : 'LISHISHI SHOWROOM · SEOUL',
     url: BASE_DOMAIN,
     email: 'ashlee.yoon@lishishishowroom.com',
+    founder: {
+      '@type': 'Person',
+      '@id': `${BASE_DOMAIN}/about#founder`,
+      name: 'Ashlee Yoon',
+      jobTitle: 'Founder & Director',
+      email: 'ashlee.yoon@lishishishowroom.com',
+      worksFor: { '@id': `${BASE_DOMAIN}/#organization` }
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'brand representation and wholesale inquiries',
+      email: 'ashlee.yoon@lishishishowroom.com',
+      areaServed,
+      availableLanguage: [
+        'English', 'Korean', 'Japanese', 'Chinese', 'Arabic',
+        'French', 'German', 'Italian', 'Spanish', 'Indonesian',
+        'Thai', 'Vietnamese', 'Dutch', 'Portuguese'
+      ]
+    },
     description:
       'Independent Seoul-based luxury fashion showroom connecting European and North American fashion houses with premier department stores, concept boutiques, and retail partners across 14 Asia-Pacific markets.',
     address: {
@@ -34,7 +58,7 @@ export function buildOrganizationSchema(regionProfile) {
       'Fashion Brand Representation',
       'Cross-Cultural Luxury Positioning'
     ],
-    sameAs: ['https://www.instagram.com/', 'https://www.linkedin.com/']
+    sameAs: [SOCIAL_URLS.instagram, SOCIAL_URLS.linkedin]
   };
 }
 
@@ -74,7 +98,10 @@ export function buildWebPageSchema({
   locale,
   regionProfile,
   pageType = 'WebPage',
-  sections = []
+  sections = [],
+  primaryImageUrl,
+  primaryImageAlt,
+  relatedLinks = []
 }) {
   return {
     '@type': pageType,
@@ -83,6 +110,20 @@ export function buildWebPageSchema({
     name: title,
     description,
     inLanguage: locale,
+    primaryImageOfPage: primaryImageUrl
+      ? {
+          '@type': 'ImageObject',
+          url: primaryImageUrl,
+          caption: primaryImageAlt || title
+        }
+      : undefined,
+    relatedLink: relatedLinks.length > 0 ? relatedLinks : undefined,
+    significantLink: [
+      `${BASE_DOMAIN}/services`,
+      `${BASE_DOMAIN}/brands`,
+      `${BASE_DOMAIN}/apac-network`,
+      `${BASE_DOMAIN}/partner-with-us`
+    ],
     spatialCoverage: regionProfile
       ? {
           '@type': 'Place',
@@ -163,18 +204,19 @@ export function buildBrandsListSchema(canonicalUrl) {
   };
 }
 
-export function buildBrandDetailSchema(canonicalUrl, brand) {
+export function buildBrandDetailSchema(canonicalUrl, brand, imageUrl) {
   return {
     '@type': 'Brand',
     '@id': `${canonicalUrl}#brand`,
     name: brand.name,
     description: `${brand.storyLead} ${brand.collectionBody}`,
     slogan: brand.heroSubtitle,
-    url: canonicalUrl
+    url: canonicalUrl,
+    image: imageUrl || undefined
   };
 }
 
-export function buildArticleSchema(canonicalUrl, article, locale) {
+export function buildArticleSchema(canonicalUrl, article, locale, imageUrl) {
   return {
     '@type': 'Article',
     '@id': `${canonicalUrl}#article`,
@@ -184,6 +226,7 @@ export function buildArticleSchema(canonicalUrl, article, locale) {
     dateModified: article.isoDate,
     inLanguage: locale,
     articleSection: article.categoryLabel,
+    image: imageUrl || undefined,
     author: {
       '@id': `${BASE_DOMAIN}/#organization`
     },

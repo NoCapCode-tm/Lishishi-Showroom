@@ -1,6 +1,6 @@
 .heroSection {
   position: relative;
-  min-height: clamp(380px, 52vw, 720px);
+  min-height: clamp(320px, 42.5vw, 66rem);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -15,6 +15,7 @@
 
 .heroMedia > div {
   height: 100%;
+  aspect-ratio: auto !important;
 }
 
 .heroScrim {

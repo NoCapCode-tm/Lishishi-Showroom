@@ -7,6 +7,7 @@ import { INSIGHTS } from '../../data/insights';
 import { APAC_MARKETS } from '../../data/apacMarkets';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './SecondaryPage.module.css';
@@ -35,14 +36,33 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
   const sections = [
     { id: 'secondary-hero', name: pageTitle },
     { id: 'secondary-highlights', name: pageEyebrow },
+    { id: 'secondary-related', name: t('nav.exploreHeading') },
     { id: 'secondary-cta', name: t('cta.homeHeading') }
   ];
 
   const mediaKey = isRetail
     ? 'contactShowroom'
     : isCollaborate
-    ? 'insightRetailTrends'
-    : 'insightBrandLaunch';
+    ? 'brandMaisonViureCard'
+    : 'brandAtelierNomaCard';
+
+  const relatedLinks = isRetail
+    ? [
+        { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+        { label: t('nav.links.brands'), to: '/brands' },
+        { label: t('nav.links.contact'), to: '/contact' }
+      ]
+    : isCollaborate
+    ? [
+        { label: t('nav.links.services'), to: '/services' },
+        { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' },
+        { label: t('nav.links.contact'), to: '/contact' }
+      ]
+    : [
+        { label: t('nav.links.insights'), to: '/insights' },
+        { label: t('nav.links.brands'), to: '/brands' },
+        { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+      ];
 
   return (
     <>
@@ -52,6 +72,8 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
         pageType="WebPage"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        imageKey={mediaKey}
+        relatedPaths={relatedLinks.map((item) => item.to)}
       />
 
       <div className="container">
@@ -110,7 +132,13 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
                   className={styles.highlightCard}
                   data-gsap-item
                 >
-                  <EditorialImage mediaKey={b.cardMediaKey} aspectRatio="4 / 3" tone="light" parallax />
+                  <EditorialImage
+                    mediaKey={b.cardMediaKey}
+                    aspectRatio="4 / 3"
+                    objectPosition="center 20%"
+                    tone="light"
+                    parallax
+                  />
                   <p className="eyebrow">{b.originCategory}</p>
                   <h2 className={`serifHeading ${styles.cardTitle}`}>{b.name}</h2>
                   <p className={styles.cardBody}>{b.cardSummary}</p>
@@ -128,7 +156,13 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
                   className={styles.highlightCard}
                   data-gsap-item
                 >
-                  <EditorialImage mediaKey={article.mediaKey} aspectRatio="16 / 10" tone="light" parallax />
+                  <EditorialImage
+                    mediaKey={article.mediaKey}
+                    aspectRatio="1430 / 1000"
+                    objectPosition="center 15%"
+                    tone="light"
+                    parallax
+                  />
                   <p className="eyebrow">{article.categoryLabel} · {article.date}</p>
                   <h2 className={`serifHeading ${styles.cardTitle}`}>{article.title}</h2>
                   <p className={styles.cardBody}>{article.excerpt}</p>
@@ -138,6 +172,8 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
           )}
         </div>
       </SectionIndex>
+
+      <RelatedPages id="secondary-related" links={relatedLinks} />
 
       <EditorialCta
         id="secondary-cta"

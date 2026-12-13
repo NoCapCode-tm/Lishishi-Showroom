@@ -8,6 +8,7 @@ import { SectionIndex } from '../../seo/SectionIndex';
 import { INSIGHTS } from '../../data/insights';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './InsightsPage.module.css';
 
@@ -53,6 +54,7 @@ export function InsightsPage() {
   const sections = [
     { id: 'insights-hero', name: t('insights.hero.title') },
     { id: 'insights-feed', name: t('nav.links.insights') },
+    { id: 'insights-related', name: t('nav.exploreHeading') },
     { id: 'insights-cta', name: t('cta.insightsHeading') }
   ];
 
@@ -64,6 +66,8 @@ export function InsightsPage() {
         pageType="CollectionPage"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        imageKey="brandAtelierNomaCard"
+        relatedPaths={['/brands', '/apac-network', '/partner-with-us']}
       />
 
       <div className="container">
@@ -110,7 +114,14 @@ export function InsightsPage() {
           {leadArticle && (
             <article className={styles.leadArticle} data-insight-card>
               <Link to={toLocalizedPath(`/insights/${leadArticle.slug}`)} className={styles.articleLink}>
-                <EditorialImage mediaKey={leadArticle.mediaKey} aspectRatio="16 / 9" tone="stone" priority parallax />
+                <EditorialImage
+                  mediaKey={leadArticle.mediaKey}
+                  aspectRatio="1430 / 1000"
+                  objectPosition="center 15%"
+                  tone="stone"
+                  priority
+                  parallax
+                />
                 <div className={styles.articleMeta}>
                   <p className={styles.metaLine}>
                     {leadArticle.categoryLabel} · {leadArticle.date}
@@ -127,7 +138,13 @@ export function InsightsPage() {
               {secondaryArticles.map((item) => (
                 <article key={item.slug} className={styles.secondaryCard} data-insight-card>
                   <Link to={toLocalizedPath(`/insights/${item.slug}`)} className={styles.articleLink}>
-                    <EditorialImage mediaKey={item.mediaKey} aspectRatio="16 / 10" tone="stone" parallax />
+                    <EditorialImage
+                      mediaKey={item.mediaKey}
+                      aspectRatio="1430 / 1000"
+                      objectPosition="center 20%"
+                      tone="stone"
+                      parallax
+                    />
                     <div className={styles.articleMeta}>
                       <p className={styles.metaLine}>
                         {item.categoryLabel} · {item.date}
@@ -142,6 +159,15 @@ export function InsightsPage() {
           )}
         </div>
       </SectionIndex>
+
+      <RelatedPages
+        id="insights-related"
+        links={[
+          { label: t('nav.links.brands'), to: '/brands' },
+          { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+        ]}
+      />
 
       {/* Seated CTA */}
       <EditorialCta

@@ -5,12 +5,13 @@ import { SectionIndex } from '../../seo/SectionIndex';
 import { buildServicesSchema } from '../../seo/schemaBuilders';
 import { SERVICES } from '../../data/services';
 import { PAGE_FAQS } from '../../data/faqs';
+import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { ArrowUpRight } from '../../components/common/ArrowIcon';
-import { BASE_DOMAIN } from '../../i18n/locales';
 import styles from './ServicesPage.module.css';
 
 export function ServicesPage() {
@@ -21,10 +22,18 @@ export function ServicesPage() {
     { name: t('nav.links.services'), url: toLocalizedPath('/services') }
   ];
 
+  const relatedLinks = [
+    { label: t('nav.links.brands'), to: '/brands' },
+    { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+    { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' },
+    { label: t('nav.links.caseStudies'), to: '/case-studies' }
+  ];
+
   const sections = [
     { id: 'services-hero', name: t('services.hero.title') },
     { id: 'services-practice', name: t('services.practice.heading') },
     { id: 'services-faq', name: t('faq.heading') },
+    { id: 'services-related', name: t('nav.exploreHeading') },
     { id: 'services-cta', name: t('cta.servicesHeading') }
   ];
 
@@ -39,9 +48,11 @@ export function ServicesPage() {
         title={t('services.seoTitle')}
         description={t('services.seoDescription')}
         pageType="WebPage"
+        imageKey="servicesHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
         faqs={PAGE_FAQS.services}
+        relatedPaths={relatedLinks.map((l) => l.to)}
         extraSchemas={[servicesSchema]}
       />
 
@@ -52,7 +63,15 @@ export function ServicesPage() {
       {/* Hero Banner */}
       <SectionIndex id="services-hero" name={t('services.hero.title')} labelledBy="services-hero-title" className={styles.heroSection}>
         <div className={styles.heroBg}>
-          <EditorialImage mediaKey="servicesHero" aspectRatio="16 / 8.5" tone="light" priority parallax />
+          <EditorialImage
+            mediaKey="servicesHero"
+            aspectRatio="3068 / 1304"
+            tone="light"
+            objectPosition="center center"
+            priority
+            parallax
+          />
+          <div className={styles.heroMobileVeil} aria-hidden="true" />
         </div>
         <div className={`container ${styles.heroContent}`}>
           <h1 id="services-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
@@ -125,6 +144,9 @@ export function ServicesPage() {
 
       {/* AEO / GEO FAQs */}
       <FaqAccordion id="services-faq" faqs={PAGE_FAQS.services} />
+
+      {/* Contextual Referring Links */}
+      <RelatedPages id="services-related" links={relatedLinks} />
 
       {/* Bottom Studio CTA */}
       <EditorialCta

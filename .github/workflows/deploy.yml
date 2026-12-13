@@ -34,7 +34,7 @@ jobs:
       - name: Sync assets, generate sitemap, and build production bundle
         run: npm run build
 
-      - name: Verify SPA fallback and CNAME in dist
+      - name: Verify SPA fallback, SEO assets, and CNAME in dist
         run: |
           test -f dist/index.html
           test -f dist/404.html
@@ -42,6 +42,9 @@ jobs:
           test -f dist/spa-redirect.js
           test -f dist/sitemap.xml
           test -f dist/robots.txt
+          test -f dist/llms.txt
+          test -f dist/llms-full.txt
+          test -f dist/manifest.webmanifest
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

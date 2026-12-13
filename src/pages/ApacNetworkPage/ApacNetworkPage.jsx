@@ -5,6 +5,7 @@ import { PAGE_FAQS } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { ApacNetworkMap } from '../../components/apac/ApacNetworkMap';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './ApacNetworkPage.module.css';
 
@@ -22,6 +23,7 @@ export function ApacNetworkPage() {
     { id: 'apac-map', name: t('apacNetwork.map.selectedEyebrow') },
     { id: 'apac-regions', name: t('apacNetwork.regions.heading') },
     { id: 'apac-faq', name: t('faq.heading') },
+    { id: 'apac-related', name: t('nav.exploreHeading') },
     { id: 'apac-cta', name: t('cta.homeHeading') }
   ];
 
@@ -34,6 +36,8 @@ export function ApacNetworkPage() {
         sections={sections}
         breadcrumbs={breadcrumbs}
         faqs={PAGE_FAQS.apac}
+        imageKey="ctaStandingDuo"
+        relatedPaths={['/services', '/brands', '/partner-with-us']}
       />
 
       <div className="container">
@@ -90,6 +94,15 @@ export function ApacNetworkPage() {
 
       {/* AEO / GEO FAQs */}
       <FaqAccordion id="apac-faq" faqs={PAGE_FAQS.apac} />
+
+      <RelatedPages
+        id="apac-related"
+        links={[
+          { label: t('nav.links.services'), to: '/services' },
+          { label: t('nav.links.brands'), to: '/brands' },
+          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+        ]}
+      />
 
       {/* Bottom Duo CTA */}
       <EditorialCta

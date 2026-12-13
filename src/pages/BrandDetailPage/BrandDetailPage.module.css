@@ -1,6 +1,6 @@
 .heroSection {
   position: relative;
-  min-height: clamp(380px, 50vw, 680px);
+  min-height: clamp(340px, 43vw, 66rem);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -15,6 +15,7 @@
 
 .heroBg > div {
   height: 100%;
+  aspect-ratio: auto !important;
 }
 
 .heroScrim {
@@ -43,7 +44,7 @@
 }
 
 .originLine {
-  font-size: 9.5px;
+  font-size: var(--text-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
@@ -198,7 +199,7 @@
 }
 
 .relatedOrigin {
-  font-size: 9.5px;
+  font-size: var(--text-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-ink-muted);

@@ -39,7 +39,7 @@ export const INSIGHTS = [
     title: 'Luxury Retail Beyond the Capital Cities',
     excerpt:
       'Secondary cities are creating new, highly localised opportunities for independent labels.',
-    mediaKey: 'insightRetailTrends',
+    mediaKey: 'contactShowroom',
     featured: false,
     leadQuote:
       'Regional luxury demand is no longer confined to flagship avenues in Seoul, Tokyo or Shanghai.',
@@ -70,7 +70,7 @@ export const INSIGHTS = [
     title: 'Maison Viure Arrives in Singapore',
     excerpt:
       'A considered regional debut built through private appointments and editorial storytelling.',
-    mediaKey: 'insightBrandLaunch',
+    mediaKey: 'brandMaisonViureStory1',
     featured: false,
     leadQuote:
       'Entering Southeast Asia through Singapore demanded intimacy, architectural light and tactile material dialogue.',

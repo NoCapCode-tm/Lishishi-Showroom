@@ -1,8 +1,11 @@
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
+import { BASE_DOMAIN } from '../../i18n/locales';
+import { PAGE_FAQS } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './AboutPage.module.css';
 
@@ -15,13 +18,31 @@ export function AboutPage() {
     { name: t('nav.links.about'), url: toLocalizedPath('/about') }
   ];
 
+  const relatedLinks = [
+    { label: t('nav.links.services'), to: '/services' },
+    { label: t('nav.links.brands'), to: '/brands' },
+    { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+    { label: t('nav.links.contact'), to: '/contact' }
+  ];
+
   const sections = [
     { id: 'about-hero', name: t('about.hero.title') },
     { id: 'about-biography', name: t('about.biography.heading') },
     { id: 'about-milestones', name: t('about.biography.eyebrow') },
     { id: 'about-philosophy', name: t('about.philosophy.eyebrow') },
+    { id: 'about-related', name: t('nav.exploreHeading') },
     { id: 'about-cta', name: t('cta.homeHeading') }
   ];
+
+  const founderSchema = {
+    '@type': 'Person',
+    '@id': `${BASE_DOMAIN}/about#founder`,
+    name: 'Ashlee Yoon',
+    jobTitle: 'Founder & Director',
+    email: 'ashlee.yoon@lishishishowroom.com',
+    worksFor: { '@id': `${BASE_DOMAIN}/#organization` },
+    description: t('about.biography.lead')
+  };
 
   return (
     <>
@@ -29,8 +50,12 @@ export function AboutPage() {
         title={t('about.seoTitle')}
         description={t('about.seoDescription')}
         pageType="AboutPage"
+        imageKey="aboutHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        faqs={PAGE_FAQS.about}
+        relatedPaths={relatedLinks.map((l) => l.to)}
+        extraSchemas={[founderSchema]}
       />
 
       <div className="container">
@@ -40,7 +65,14 @@ export function AboutPage() {
       {/* Hero Full-Bleed Editorial Study */}
       <SectionIndex id="about-hero" name={t('about.hero.title')} labelledBy="about-hero-title" className={styles.heroSection}>
         <div className={styles.heroMedia}>
-          <EditorialImage mediaKey="aboutHero" aspectRatio="16 / 8.5" tone="charcoal" priority parallax />
+          <EditorialImage
+            mediaKey="aboutHero"
+            aspectRatio="3069 / 1304"
+            tone="charcoal"
+            objectPosition="center top"
+            priority
+            parallax
+          />
           <div className={styles.heroScrim} />
         </div>
         <div className={styles.heroOverlay}>
@@ -106,11 +138,11 @@ export function AboutPage() {
         <div className="container">
           <div className={styles.philosophyGrid}>
             <div className={styles.galleryPrimary} data-gsap="reveal">
-              <EditorialImage mediaKey="aboutStudioMain" aspectRatio="4 / 5" tone="light" parallax />
+              <EditorialImage mediaKey="aboutStudioMain" aspectRatio="995 / 1200" tone="light" parallax />
             </div>
 
             <div className={styles.gallerySecondary} data-gsap="reveal">
-              <EditorialImage mediaKey="aboutStudioSecondary" aspectRatio="4 / 5" tone="stone" parallax />
+              <EditorialImage mediaKey="aboutStudioSecondary" aspectRatio="697 / 860" tone="stone" parallax />
             </div>
 
             <div className={styles.quoteCol} data-gsap="reveal">
@@ -124,6 +156,9 @@ export function AboutPage() {
           </div>
         </div>
       </SectionIndex>
+
+      {/* Contextual Referring Links */}
+      <RelatedPages id="about-related" links={relatedLinks} />
 
       {/* Group CTA Strip */}
       <EditorialCta

@@ -80,7 +80,7 @@
 
 .skipLink {
   position: fixed;
-  inset-block-start: -100px;
+  inset-block-start: 16px;
   inset-inline-start: 16px;
   z-index: var(--z-skip);
   padding: 0.75rem 1.25rem;
@@ -89,11 +89,16 @@
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: inset-block-start 160ms ease;
+  transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 160ms ease, opacity 160ms ease;
 }
 
 .skipLink:focus {
-  inset-block-start: 16px;
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 ::selection {

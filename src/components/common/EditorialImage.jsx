@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { MEDIA_REGISTRY } from '../../data/media';
 import availableAssets from '../../data/availableAssets.json';
 import styles from './EditorialImage.module.css';
@@ -26,11 +26,22 @@ export function EditorialImage({
   };
 
   const fileName = availableAssets[meta.stem];
+  const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [errored, setErrored] = useState(false);
 
   const baseUrl = import.meta.env.BASE_URL || '/';
   const src = fileName ? `${baseUrl}images/${fileName}` : null;
+
+  useEffect(() => {
+    setErrored(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
 
   return (
     <div
@@ -42,6 +53,7 @@ export function EditorialImage({
       <div className={styles.mediaInner} data-gsap="media">
         {src && !errored && (
           <img
+            ref={imgRef}
             src={src}
             alt={altOverride || meta.alt}
             loading={priority ? 'eager' : 'lazy'}

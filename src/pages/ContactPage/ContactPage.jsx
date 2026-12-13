@@ -3,6 +3,10 @@ import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
+import { SOCIAL_URLS } from '../../seo/schemaBuilders';
+import { PAGE_FAQS } from '../../data/faqs';
+import { FaqAccordion } from '../../components/common/FaqAccordion';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import {
   sanitizeSingleLine,
   sanitizeText,
@@ -16,7 +20,7 @@ import { ArrowUpRight } from '../../components/common/ArrowIcon';
 import styles from './ContactPage.module.css';
 
 export function ContactPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, referringPage, toLocalizedPath } = useI18n();
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
 
@@ -70,6 +74,7 @@ export function ContactPage() {
       `Country / Market: ${sanitizeSingleLine(form.country, 80)}`,
       `Email: ${email}`,
       `Nature of Inquiry: ${sanitizeSingleLine(form.nature, 100)}`,
+      `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/contact')}`,
       `Message: ${sanitizeText(form.message, 800)}`
     ];
 
@@ -93,7 +98,9 @@ export function ContactPage() {
 
   const sections = [
     { id: 'contact-hero', name: t('contact.hero.title') },
-    { id: 'contact-form', name: t('contact.formSection.heading') }
+    { id: 'contact-form', name: t('contact.formSection.heading') },
+    { id: 'contact-faq', name: t('faq.heading') },
+    { id: 'contact-related', name: t('nav.exploreHeading') }
   ];
 
   return (
@@ -104,6 +111,9 @@ export function ContactPage() {
         pageType="ContactPage"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        faqs={PAGE_FAQS.contact}
+        imageKey="contactShowroom"
+        relatedPaths={['/partner-with-us', '/services', '/apac-network']}
       />
 
       <div className="container">
@@ -128,7 +138,7 @@ export function ContactPage() {
             </div>
 
             <div className={styles.heroRight} data-gsap="hero">
-              <EditorialImage mediaKey="contactShowroom" aspectRatio="4 / 3" tone="stone" priority parallax />
+              <EditorialImage mediaKey="contactShowroom" aspectRatio="1212 / 960" tone="stone" priority parallax />
             </div>
           </div>
         </div>
@@ -145,6 +155,24 @@ export function ContactPage() {
               </h2>
               <p className={styles.metaDetails}>{t('contact.formSection.detailsLine1')}</p>
               <p className={styles.metaDetails}>{t('contact.formSection.detailsLine2')}</p>
+              <div className={styles.socialLinksRow}>
+                <a
+                  href={SOCIAL_URLS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                >
+                  {t('nav.links.instagram')}
+                </a>
+                <a
+                  href={SOCIAL_URLS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                >
+                  {t('nav.links.linkedin')}
+                </a>
+              </div>
             </div>
 
             <form className={styles.formRight} onSubmit={handleSubmit} noValidate data-gsap="reveal">
@@ -290,6 +318,17 @@ export function ContactPage() {
           </div>
         </div>
       </SectionIndex>
+
+      <FaqAccordion id="contact-faq" faqs={PAGE_FAQS.contact} />
+
+      <RelatedPages
+        id="contact-related"
+        links={[
+          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' },
+          { label: t('nav.links.services'), to: '/services' },
+          { label: t('nav.links.apacNetwork'), to: '/apac-network' }
+        ]}
+      />
     </>
   );
 }

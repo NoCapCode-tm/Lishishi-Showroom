@@ -13,6 +13,16 @@ export const PAGE_FAQS = {
       a: 'We maintain an intentionally selective portfolio of independent luxury labels defined by enduring craftsmanship, distinct aesthetic point of view, commercial readiness, and strong alignment with APAC consumer tastes.'
     }
   ],
+  about: [
+    {
+      q: 'Who is the founder of Lishishi Showroom?',
+      a: 'Lishishi Showroom was founded by Ashlee Yoon, drawing on her luxury industry background across Gucci, Valentino, and Milanese wholesale leadership as APAC Manager Sales Assistant at 247 Showroom.'
+    },
+    {
+      q: 'How does Lishishi Showroom approach luxury brand expansion in Asia-Pacific?',
+      a: 'Rather than rushing broad distribution, Lishishi aligns brand identity, cultural translation, and selective retail placement across 14 Asia-Pacific markets to build enduring desire and full-price performance.'
+    }
+  ],
   services: [
     {
       q: 'Does Lishishi Showroom handle both market entry strategy and seasonal wholesale?',
@@ -41,6 +51,26 @@ export const PAGE_FAQS = {
     {
       q: 'Are partnership inquiries kept confidential?',
       a: 'Every application is reviewed personally and in strict confidence by our leadership team.'
+    }
+  ],
+  brands: [
+    {
+      q: 'How are brands curated for the Lishishi Showroom portfolio?',
+      a: 'Lishishi Showroom accepts a limited roster of European and international independent luxury houses distinguished by material integrity, clear aesthetic perspective, and readiness for Asia-Pacific flagship department stores and concept boutiques.'
+    },
+    {
+      q: 'Can retail buyers request seasonal line sheets or private appointments?',
+      a: 'Yes. Verified department store buyers and independent boutique directors can arrange seasonal Seoul showroom previews or digital lookbook appointments via Contact.'
+    }
+  ],
+  contact: [
+    {
+      q: 'Where is Lishishi Showroom located and how do showroom appointments work?',
+      a: 'Lishishi Showroom is based in Seoul, South Korea, hosting private seasonal buying, press, and brand representation meetings strictly by appointment.'
+    },
+    {
+      q: 'How can press, buyers, or luxury brands reach Lishishi Showroom directly?',
+      a: 'Reach Founder & Director Ashlee Yoon at ashlee.yoon@lishishishowroom.com, via our Contact inquiry form, or connect on LinkedIn and Instagram.'
     }
   ]
 };

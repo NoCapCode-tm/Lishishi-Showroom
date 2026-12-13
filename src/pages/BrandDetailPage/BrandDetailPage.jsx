@@ -1,12 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
-import { SeoHead } from '../../seo/SeoHead';
+import { SeoHead, resolveOgImage } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandDetailSchema } from '../../seo/schemaBuilders';
 import { BRANDS, getBrandBySlug } from '../../data/brands';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { NotFoundPage } from '../NotFoundPage/NotFoundPage';
 import styles from './BrandDetailPage.module.css';
@@ -30,19 +31,31 @@ export function BrandDetailPage() {
     { name: brand.name, url: toLocalizedPath(`/brands/${brand.slug}`) }
   ];
 
+  const relatedLinks = [
+    { label: t('nav.links.brands'), to: '/brands' },
+    { label: t('nav.links.services'), to: '/services' },
+    { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+    { label: t('nav.links.partnerWithUs'), to: `/partner-with-us?brand=${encodeURIComponent(brand.slug)}` }
+  ];
+
   const sections = [
     { id: 'brand-hero', name: brand.name },
     { id: 'brand-story', name: t('brands.detail.storyEyebrow') },
     { id: 'brand-collection', name: brand.collectionHeading },
     { id: 'brand-specs', name: t('brands.detail.positioningLabel') },
     { id: 'brand-related', name: t('brands.detail.relatedHeading') },
+    { id: 'brand-nav-links', name: t('nav.exploreHeading') },
     { id: 'brand-cta', name: t('cta.brandWholesale', { brand: brand.name }) }
   ];
 
+  const ogImg = resolveOgImage(brand.heroMediaKey);
   const brandSchema = buildBrandDetailSchema(
     `${BASE_DOMAIN}${toLocalizedPath(`/brands/${brand.slug}`)}`,
-    brand
+    brand,
+    ogImg.url
   );
+
+  const storyRatios = brand.storyMediaAspectRatios || ['1146 / 1140', '4 / 5'];
 
   return (
     <>
@@ -50,8 +63,10 @@ export function BrandDetailPage() {
         title={`${brand.name} | ${t('brand.name')}`}
         description={`${brand.originCategory} — ${brand.cardSummary} ${brand.storyLead}`}
         pageType="ItemPage"
+        imageKey={brand.heroMediaKey}
         sections={sections}
         breadcrumbs={breadcrumbs}
+        relatedPaths={relatedLinks.map((l) => l.to)}
         extraSchemas={[brandSchema]}
       />
 
@@ -62,7 +77,14 @@ export function BrandDetailPage() {
       {/* Full-Bleed Brand Hero */}
       <SectionIndex id="brand-hero" name={brand.name} labelledBy="brand-hero-title" className={styles.heroSection}>
         <div className={styles.heroBg}>
-          <EditorialImage mediaKey={brand.heroMediaKey} aspectRatio="16 / 8.5" tone="charcoal" priority parallax />
+          <EditorialImage
+            mediaKey={brand.heroMediaKey}
+            aspectRatio="3069 / 1304"
+            tone="charcoal"
+            objectPosition="center center"
+            priority
+            parallax
+          />
           <div className={styles.heroScrim} />
         </div>
         <div className={`container ${styles.heroOverlay}`}>
@@ -104,10 +126,22 @@ export function BrandDetailPage() {
           <div className={styles.collectionGrid}>
             <div className={styles.collectionMediaPair} data-gsap="stagger">
               <div className={styles.mediaLarge} data-gsap-item>
-                <EditorialImage mediaKey={brand.storyMediaKeys[0]} aspectRatio="4 / 5" tone="light" parallax />
+                <EditorialImage
+                  mediaKey={brand.storyMediaKeys[0]}
+                  aspectRatio={storyRatios[0]}
+                  tone="light"
+                  objectPosition="center 20%"
+                  parallax
+                />
               </div>
               <div className={styles.mediaSmall} data-gsap-item>
-                <EditorialImage mediaKey={brand.storyMediaKeys[1]} aspectRatio="4 / 5" tone="light" parallax />
+                <EditorialImage
+                  mediaKey={brand.storyMediaKeys[1]}
+                  aspectRatio={storyRatios[1]}
+                  tone="light"
+                  objectPosition="center 20%"
+                  parallax
+                />
               </div>
             </div>
 
@@ -163,7 +197,13 @@ export function BrandDetailPage() {
                 className={styles.relatedCard}
                 data-gsap-item
               >
-                <EditorialImage mediaKey={rel.cardMediaKey} aspectRatio="16 / 10" tone="light" parallax />
+                <EditorialImage
+                  mediaKey={rel.cardMediaKey}
+                  aspectRatio="1430 / 1160"
+                  tone="light"
+                  objectPosition="center 20%"
+                  parallax
+                />
                 <div className={styles.relatedMeta}>
                   <h3 className={`serifHeading ${styles.relatedName}`}>{rel.name}</h3>
                   <p className={styles.relatedOrigin}>{rel.originCategory}</p>
@@ -173,6 +213,9 @@ export function BrandDetailPage() {
           </div>
         </div>
       </SectionIndex>
+
+      {/* Contextual Referring Links */}
+      <RelatedPages id="brand-nav-links" links={relatedLinks} />
 
       {/* Wholesale CTA */}
       <EditorialCta

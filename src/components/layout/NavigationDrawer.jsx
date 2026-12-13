@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
 import { useI18n } from '../../i18n/I18nContext';
+import { SOCIAL_URLS } from '../../seo/schemaBuilders';
 import { LishishiLogoMark, ArrowUpRight } from '../common/ArrowIcon';
 import styles from './NavigationDrawer.module.css';
 
@@ -252,9 +253,27 @@ export function NavigationDrawer({ isOpen, initialTab = 'menu', onClose }) {
 
           <div className={styles.showroomNote} data-drawer-item>
             <p className={styles.tagline}>{t('brand.tagline')}</p>
-            <a href={`mailto:${t('brand.email')}`} className={styles.emailLink}>
-              {t('brand.email')}
-            </a>
+            <div className={styles.secondaryRow}>
+              <a href={`mailto:${t('brand.email')}`} className={styles.emailLink}>
+                {t('brand.email')}
+              </a>
+              <a
+                href={SOCIAL_URLS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.emailLink}
+              >
+                {t('nav.links.instagram')} ↗
+              </a>
+              <a
+                href={SOCIAL_URLS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.emailLink}
+              >
+                {t('nav.links.linkedin')} ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>

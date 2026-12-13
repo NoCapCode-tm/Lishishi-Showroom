@@ -1,12 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
-import { SeoHead } from '../../seo/SeoHead';
+import { SeoHead, resolveOgImage } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildArticleSchema } from '../../seo/schemaBuilders';
 import { getInsightBySlug } from '../../data/insights';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import { NotFoundPage } from '../NotFoundPage/NotFoundPage';
@@ -30,13 +31,16 @@ export function InsightDetailPage() {
   const sections = [
     { id: 'insight-header', name: article.title },
     { id: 'insight-body', name: article.sections[0]?.heading || article.title },
+    { id: 'insight-related', name: t('nav.exploreHeading') },
     { id: 'insight-cta', name: t('cta.homeHeading') }
   ];
 
+  const ogImg = resolveOgImage(article.mediaKey);
   const articleSchema = buildArticleSchema(
     `${BASE_DOMAIN}${toLocalizedPath(`/insights/${article.slug}`)}`,
     article,
-    locale
+    locale,
+    ogImg.url
   );
 
   return (
@@ -48,6 +52,8 @@ export function InsightDetailPage() {
         ogType="article"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        imageKey={article.mediaKey}
+        relatedPaths={['/insights', '/brands', '/partner-with-us']}
         extraSchemas={[articleSchema]}
       />
 
@@ -73,7 +79,14 @@ export function InsightDetailPage() {
           </div>
 
           <div className={styles.heroMediaWrap}>
-            <EditorialImage mediaKey={article.mediaKey} aspectRatio="16 / 8.5" tone="stone" priority parallax />
+            <EditorialImage
+              mediaKey={article.mediaKey}
+              aspectRatio="1430 / 1000"
+              objectPosition="center 15%"
+              tone="stone"
+              priority
+              parallax
+            />
           </div>
         </SectionIndex>
 
@@ -123,6 +136,15 @@ export function InsightDetailPage() {
           </div>
         </SectionIndex>
       </article>
+
+      <RelatedPages
+        id="insight-related"
+        links={[
+          { label: t('nav.links.insights'), to: '/insights' },
+          { label: t('nav.links.brands'), to: '/brands' },
+          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+        ]}
+      />
 
       {/* Group CTA Strip */}
       <EditorialCta

@@ -15,11 +15,12 @@ import {
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './PartnerPage.module.css';
 
 export function PartnerPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, referringPage, toLocalizedPath } = useI18n();
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
 
@@ -80,6 +81,7 @@ export function PartnerPage() {
       `Email: ${email}`,
       `Current Markets: ${sanitizeSingleLine(form.currentMarkets, 140)}`,
       `Expansion Goals: ${sanitizeSingleLine(form.expansionGoals, 160)}`,
+      `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/partner-with-us')}`,
       `Message: ${sanitizeText(form.message, 800)}`
     ];
 
@@ -113,9 +115,14 @@ export function PartnerPage() {
         title={t('partner.seoTitle')}
         description={t('partner.seoDescription')}
         pageType="WebPage"
-        sections={sections}
+        sections={[
+          ...sections,
+          { id: 'partner-related', name: t('nav.exploreHeading') }
+        ]}
         breadcrumbs={breadcrumbs}
         faqs={PAGE_FAQS.partner}
+        imageKey="partnerHero"
+        relatedPaths={['/services', '/apac-network', '/contact']}
       />
 
       <div className="container">
@@ -125,8 +132,16 @@ export function PartnerPage() {
       {/* Studio Banner Hero */}
       <SectionIndex id="partner-hero" name={t('partner.hero.title')} labelledBy="partner-hero-title" className={styles.heroSection}>
         <div className={styles.heroBg}>
-          <EditorialImage mediaKey="partnerHero" aspectRatio="16 / 8" tone="stone" priority parallax />
+          <EditorialImage
+            mediaKey="partnerHero"
+            aspectRatio="3068 / 1262"
+            objectPosition="center center"
+            tone="stone"
+            priority
+            parallax
+          />
         </div>
+        <div className={styles.heroMobileVeil} aria-hidden="true" />
         <div className={`container ${styles.heroOverlay}`}>
           <h1 id="partner-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
             {t('partner.hero.title')}
@@ -342,6 +357,15 @@ export function PartnerPage() {
       </SectionIndex>
 
       <FaqAccordion id="partner-faq" faqs={PAGE_FAQS.partner} />
+
+      <RelatedPages
+        id="partner-related"
+        links={[
+          { label: t('nav.links.services'), to: '/services' },
+          { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+          { label: t('nav.links.contact'), to: '/contact' }
+        ]}
+      />
     </>
   );
 }

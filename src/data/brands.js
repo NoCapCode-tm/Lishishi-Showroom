@@ -18,6 +18,7 @@ export const BRANDS = [
     collectionBody:
       'Each seasonal release balances delicate hand-finished surface work with fluid tailoring designed for warm-climate sophistication.',
     storyMediaKeys: ['brandMaisonViureStory1', 'brandMaisonViureStory2'],
+    storyMediaAspectRatios: ['1146 / 1140', '717 / 1018'],
     positioning: 'Accessible haute resort & eveningwear',
     materials: 'French silk organza, corded lace & fluid cupro',
     apacPresence: 'Singapore · Tokyo · Sydney · Bangkok',
@@ -43,6 +44,7 @@ export const BRANDS = [
     collectionBody:
       'Rooted in sustainable sourcing and spun in family-owned Italian workshops, each piece celebrates natural palette, dense double-face warmth and quiet proportion.',
     storyMediaKeys: ['brandLishishiCashmereStory1', 'brandLishishiCashmereStory2'],
+    storyMediaAspectRatios: ['1146 / 1140', '717 / 717'],
     positioning: 'Quiet heritage luxury knitwear & outerwear',
     materials: '100% Grade-A Mongolian cashmere, undyed & Piedmont spun',
     apacPresence: 'Seoul · Tokyo · Shanghai · Hong Kong',
@@ -69,6 +71,7 @@ export const BRANDS = [
     collectionBody:
       'Each collection examines how heavyweight suiting interacts with concrete light and human posture, creating timeless urban armor.',
     storyMediaKeys: ['aboutStudioSecondary', 'aboutHero'],
+    storyMediaAspectRatios: ['697 / 860', '3069 / 1304'],
     positioning: 'Avant-garde architectural tailoring',
     materials: 'High-twist virgin wool, bonded gabardine & brushed flannel',
     apacPresence: 'Seoul · Tokyo · Melbourne · Taipei',
@@ -94,6 +97,7 @@ export const BRANDS = [
     collectionBody:
       'Intentionally tight seasonal assortments let buyers invest deeply in signature blazers, fluid shirting and timeless evening trousers.',
     storyMediaKeys: ['brandStudioOcaCard', 'homeFounderPortrait'],
+    storyMediaAspectRatios: ['1057 / 1160', '1280 / 1260'],
     positioning: 'Modern cross-cultural ready-to-wear',
     materials: 'Italian barathea wool, mulberry silk & organic poplin',
     apacPresence: 'Seoul · Singapore · Hong Kong · Bangkok',
@@ -119,6 +123,7 @@ export const BRANDS = [
     collectionBody:
       'By focusing strictly on monochrome contrasts and refined collar geometry, Ligne Sept achieves effortless presence in any room.',
     storyMediaKeys: ['brandLigneSeptCard', 'aboutStudioMain'],
+    storyMediaAspectRatios: ['1430 / 1160', '995 / 1200'],
     positioning: 'Sculptural monochrome eveningwear',
     materials: 'Heavy silk duchesse, double wool crepe & silk organza',
     apacPresence: 'Tokyo · Hong Kong · Taipei · Sydney',

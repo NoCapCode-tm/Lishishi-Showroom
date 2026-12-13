@@ -169,7 +169,7 @@
 }
 
 .langMeta {
-  font-size: 9.5px;
+  font-size: var(--text-micro);
   letter-spacing: 0.14em;
   opacity: 0.62;
   margin-top: 2px;
@@ -189,7 +189,7 @@
   min-height: 44px;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--color-border-dark);
-  font-size: 11px;
+  font-size: clamp(10.5px, 0.78vw, 13.5px);
   text-align: start;
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }

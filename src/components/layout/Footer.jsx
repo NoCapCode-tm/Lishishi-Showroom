@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { SOCIAL_URLS } from '../../seo/schemaBuilders';
 import { FooterLanguageSelect } from './FooterLanguageSelect';
 import styles from './Footer.module.css';
 
@@ -89,7 +90,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/"
+                  href={SOCIAL_URLS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.footerLink}
@@ -99,7 +100,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/"
+                  href={SOCIAL_URLS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.footerLink}

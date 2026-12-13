@@ -1,10 +1,10 @@
 .heroSection {
   position: relative;
-  min-height: clamp(360px, 46vw, 660px);
+  min-height: clamp(320px, 42.5vw, 66rem);
   background: linear-gradient(180deg, #eae8e1 0%, #f4f2ec 100%);
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .heroBg {
@@ -15,16 +15,22 @@
 
 .heroBg > div {
   height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.heroMobileVeil {
+  display: none;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-block: clamp(3rem, 6vw, 6rem);
+  padding-top: clamp(1.5rem, 3.2vw, 4.25rem);
+  padding-bottom: clamp(2rem, 5vw, 5rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 4vw, 4.5rem);
+  gap: clamp(1.5rem, 4.5vw, 5.5rem);
 }
 
 .heroTitle {
@@ -33,7 +39,7 @@
 }
 
 .heroCaptionBlock {
-  max-width: 34ch;
+  max-width: 30ch;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -77,10 +83,10 @@
 
 .capabilityRow {
   display: grid;
-  grid-template-columns: minmax(210px, 1.3fr) repeat(3, minmax(150px, 1fr)) 36px;
-  gap: clamp(1rem, 2.2vw, 2.4rem);
+  grid-template-columns: minmax(13rem, 1.3fr) repeat(3, minmax(9rem, 1fr)) 2.5rem;
+  gap: clamp(1rem, 2.2vw, 2.5rem);
   align-items: start;
-  padding-block: clamp(1.5rem, 2.4vw, 2.3rem);
+  padding-block: clamp(1.5rem, 2.4vw, 2.5rem);
   border-top: 1px solid var(--color-border-light);
   transition: background-color var(--transition-fast);
 }
@@ -107,7 +113,7 @@
 }
 
 .svcTitle {
-  font-size: clamp(1.3rem, 1.55vw, 1.65rem);
+  font-size: clamp(1.3rem, 1.55vw, 1.85rem);
 }
 
 .rowCol {
@@ -117,7 +123,7 @@
 }
 
 .colLabel {
-  font-size: 9px;
+  font-size: var(--text-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
@@ -165,6 +171,25 @@
   .rowAction {
     grid-column: 1 / -1;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .heroSection {
+    min-height: 340px;
+    align-items: center;
+  }
+
+  .heroMobileVeil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(244, 242, 236, 0.78) 0%,
+      rgba(244, 242, 236, 0.58) 55%,
+      rgba(244, 242, 236, 0.85) 100%
+    );
   }
 }
 

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
+import { PAGE_FAQS } from '../../data/faqs';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { ArrowRight } from '../../components/common/ArrowIcon';
@@ -36,8 +37,11 @@ export function HomePage() {
         title={t('home.seoTitle')}
         description={t('home.seoDescription')}
         pageType="WebPage"
+        imageKey="homeHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        faqs={PAGE_FAQS.home}
+        relatedPaths={['/about', '/services', '/brands', '/apac-network', '/insights', '/partner-with-us']}
       />
 
       {/* Section 1: Seamless Editorial Hero */}

@@ -4,9 +4,12 @@ import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandsListSchema } from '../../seo/schemaBuilders';
 import { BRANDS } from '../../data/brands';
+import { PAGE_FAQS } from '../../data/faqs';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { FaqAccordion } from '../../components/common/FaqAccordion';
+import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './BrandsPage.module.css';
 
@@ -18,9 +21,18 @@ export function BrandsPage() {
     { name: t('nav.links.brands'), url: toLocalizedPath('/brands') }
   ];
 
+  const relatedLinks = [
+    { label: t('nav.links.services'), to: '/services' },
+    { label: t('nav.links.apacNetwork'), to: '/apac-network' },
+    { label: t('nav.links.retailPartners'), to: '/retail-partners' },
+    { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+  ];
+
   const sections = [
     { id: 'brands-hero', name: t('brands.hero.title') },
     { id: 'brands-portfolio', name: t('nav.links.brands') },
+    { id: 'brands-faq', name: t('faq.heading') },
+    { id: 'brands-related', name: t('nav.exploreHeading') },
     { id: 'brands-cta', name: t('cta.brandsHeading') }
   ];
 
@@ -32,8 +44,11 @@ export function BrandsPage() {
         title={t('brands.seoTitle')}
         description={t('brands.seoDescription')}
         pageType="CollectionPage"
+        imageKey="brandMaisonViureGrid"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        faqs={PAGE_FAQS.brands}
+        relatedPaths={relatedLinks.map((l) => l.to)}
         extraSchemas={[listSchema]}
       />
 
@@ -76,8 +91,9 @@ export function BrandsPage() {
                     <div className={styles.cardMedia}>
                       <EditorialImage
                         mediaKey={brand.cardMediaKey}
-                        aspectRatio={isOffsetRight ? '4 / 5' : '5 / 4'}
+                        aspectRatio={isOffsetRight ? '1057 / 1160' : '1430 / 1160'}
                         tone="stone"
+                        objectPosition="center 20%"
                         parallax
                       />
                     </div>
@@ -94,6 +110,12 @@ export function BrandsPage() {
           </div>
         </div>
       </SectionIndex>
+
+      {/* AEO / GEO FAQs */}
+      <FaqAccordion id="brands-faq" faqs={PAGE_FAQS.brands} />
+
+      {/* Contextual Referring Links */}
+      <RelatedPages id="brands-related" links={relatedLinks} />
 
       {/* Bottom Duo CTA */}
       <EditorialCta

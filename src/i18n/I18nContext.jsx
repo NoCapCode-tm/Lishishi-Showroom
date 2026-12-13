@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useCallback } from 'react';
+import { createContext, useContext, useEffect, useMemo, useCallback, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_MAP } from './locales';
 import { getRegionalProfile } from './regionalSeo';
@@ -24,6 +24,27 @@ export function I18nProvider({ children }) {
     () => parseLocalizedPath(location.pathname),
     [location.pathname]
   );
+
+  // Track in-app referring path safely (plus external document.referrer host/path when present)
+  const prevPathRef = useRef(location.pathname);
+  const [referringPage, setReferringPage] = useState(() => {
+    if (typeof document !== 'undefined' && document.referrer) {
+      try {
+        const refUrl = new URL(document.referrer);
+        return `${refUrl.origin}${refUrl.pathname}`;
+      } catch {
+        return '';
+      }
+    }
+    return '';
+  });
+
+  useEffect(() => {
+    if (prevPathRef.current !== location.pathname) {
+      setReferringPage(prevPathRef.current);
+      prevPathRef.current = location.pathname;
+    }
+  }, [location.pathname]);
 
   const locale = routeInfo.locale || DEFAULT_LOCALE;
   const localeMeta = LOCALE_MAP.get(locale) || LOCALE_MAP.get(DEFAULT_LOCALE);
@@ -92,6 +113,7 @@ export function I18nProvider({ children }) {
       regionProfile,
       prefix: routeInfo.prefix,
       basePath: routeInfo.basePath,
+      referringPage,
       t,
       toLocalizedPath,
       switchLocale,
@@ -105,6 +127,7 @@ export function I18nProvider({ children }) {
       regionProfile,
       routeInfo.prefix,
       routeInfo.basePath,
+      referringPage,
       t,
       toLocalizedPath,
       switchLocale,
