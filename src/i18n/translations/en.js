@@ -7,7 +7,19 @@ export const en = {
     tagline: 'Western luxury. Across Asia-Pacific.',
     email: 'ashlee.yoon@lishishishowroom.com',
     locationLine: 'SEOUL · ASIA-PACIFIC',
-    copyright: '© 2026 LISHISHI SHOWROOM'
+    copyright: '© 2026 LISHISHI SHOWROOM',
+    developedBy: 'DEVELOPED BY NOCAPCODE.INC',
+    footer: {
+      connectShareHeading: 'CONNECT & SHARE',
+      linkedinShowroom: 'LinkedIn — Lishishi Showroom',
+      instagramHandle: 'Instagram — @lishishishowroom',
+      linkedinFounder: 'LinkedIn — Haie Jung Yoon',
+      seoulShowroomHeading: 'SEOUL SHOWROOM',
+      locationValue: 'SEOUL, SOUTH KOREA',
+      telText: 'TEL: 010-4362-5038 (01043625038)',
+      telHref: 'tel:+821043625038',
+      licenseText: 'LICENSE NO: 251-49-01004'
+    }
   },
   nav: {
     menuLabel: 'Menu',
@@ -27,6 +39,7 @@ export const en = {
       brands: 'Brands',
       apacNetwork: 'APAC Network',
       partnerWithUs: 'Partner With Us',
+      partnerShort: 'Partner',
       retailPartners: 'Retail Partners',
       collaborate: 'Collaborate',
       contact: 'Contact',

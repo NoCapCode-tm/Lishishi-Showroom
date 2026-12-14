@@ -4,7 +4,8 @@ import { BRANDS } from '../data/brands';
 
 export const SOCIAL_URLS = {
   instagram: 'https://www.instagram.com/lishishishowroom/',
-  linkedin: 'https://www.linkedin.com/company/lishishi-showroom'
+  linkedin: 'https://www.linkedin.com/company/lishishi-showroom',
+  founderLinkedin: 'https://www.linkedin.com/in/haie-jung-yoon-451798151/'
 };
 
 export function buildOrganizationSchema(regionProfile) {
@@ -30,18 +31,22 @@ export function buildOrganizationSchema(regionProfile) {
       height: 512
     },
     email: 'ashlee.yoon@lishishishowroom.com',
+    telephone: '+82-10-4362-5038',
     founder: {
       '@type': 'Person',
       '@id': `${BASE_DOMAIN}/about/founder#founder`,
       name: 'Ashlee Yoon',
       jobTitle: 'Founder & Director',
       email: 'ashlee.yoon@lishishishowroom.com',
+      telephone: '+82-10-4362-5038',
+      sameAs: [SOCIAL_URLS.founderLinkedin],
       worksFor: { '@id': `${BASE_DOMAIN}/#organization` }
     },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'brand representation and wholesale inquiries',
       email: 'ashlee.yoon@lishishishowroom.com',
+      telephone: '+82-10-4362-5038',
       areaServed,
       availableLanguage: [
         'English', 'Korean', 'Japanese', 'Chinese', 'Arabic',

@@ -53,9 +53,6 @@ export function FooterLanguageSelect() {
     { scope: containerRef, dependencies: [open] }
   );
 
-  const coreLocales = locales.filter((l) => l.phase === 1);
-  const phaseTwoLocales = locales.filter((l) => l.phase === 2);
-
   const handleSelect = (code) => {
     setOpen(false);
     switchLocale(code);
@@ -105,58 +102,29 @@ export function FooterLanguageSelect() {
           role="listbox"
           aria-label={t('nav.languageLabel')}
         >
-          <div className={styles.group}>
-            <p className={styles.groupHeading}>{t('nav.phaseOneLabel')}</p>
-            <div className={styles.optionsGrid}>
-              {coreLocales.map((loc) => {
-                const isActive = loc.code === locale;
-                return (
-                  <button
-                    key={loc.code}
-                    type="button"
-                    role="option"
-                    aria-selected={isActive}
-                    data-lang-opt
-                    lang={loc.code}
-                    dir={loc.dir}
-                    onClick={() => handleSelect(loc.code)}
-                    className={`${styles.option} ${isActive ? styles.optionActive : ''}`}
-                  >
-                    <span className={styles.optionNative}>{loc.nativeLabel}</span>
-                    <span className={styles.optionMeta}>
-                      {loc.code.toUpperCase()}
-                      {loc.dir === 'rtl' ? ' · RTL' : ''}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className={styles.divider} />
-
-          <div className={styles.group}>
-            <p className={styles.groupHeading}>{t('nav.phaseTwoLabel')}</p>
-            <div className={styles.optionsGrid}>
-              {phaseTwoLocales.map((loc) => {
-                const isActive = loc.code === locale;
-                return (
-                  <button
-                    key={loc.code}
-                    type="button"
-                    role="option"
-                    aria-selected={isActive}
-                    data-lang-opt
-                    lang={loc.code}
-                    onClick={() => handleSelect(loc.code)}
-                    className={`${styles.option} ${isActive ? styles.optionActive : ''}`}
-                  >
-                    <span className={styles.optionNative}>{loc.nativeLabel}</span>
-                    <span className={styles.optionMeta}>{loc.code.toUpperCase()}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className={styles.optionsGrid}>
+            {locales.map((loc) => {
+              const isActive = loc.code === locale;
+              return (
+                <button
+                  key={loc.code}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  data-lang-opt
+                  lang={loc.code}
+                  dir={loc.dir}
+                  onClick={() => handleSelect(loc.code)}
+                  className={`${styles.option} ${isActive ? styles.optionActive : ''}`}
+                >
+                  <span className={styles.optionNative}>{loc.nativeLabel}</span>
+                  <span className={styles.optionMeta}>
+                    {loc.code.toUpperCase()}
+                    {loc.dir === 'rtl' ? ' · RTL' : ''}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

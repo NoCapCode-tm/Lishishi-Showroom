@@ -9,20 +9,69 @@ export function Footer() {
 
   return (
     <footer className={styles.footer} id="site-footer" data-section-name="Footer">
-      <div className="container">
+      <div className={`container ${styles.footerInner}`}>
+        {/* Top Row: Brand Wordmark + Statement */}
         <div className={styles.topRow} data-gsap="reveal">
-          <div className={styles.brandBlock}>
-            <p className={styles.brandName}>{t('brand.shortName')}</p>
-            <p className={styles.brandSub}>{t('brand.subApac')}</p>
-          </div>
+          <Link to={toLocalizedPath('/')} className={styles.brandBlock}>
+            <span className={styles.brandName}>{t('brand.shortName')}</span>
+            <span className={styles.brandSub}>{t('brand.subApac')}</span>
+          </Link>
           <p className={styles.statement}>{t('brand.tagline')}</p>
         </div>
 
         <div className={styles.rule} data-gsap="line" />
 
+        {/* Middle Row: 4-Column Grid matching Final Footer Design */}
         <div className={styles.navRow} data-gsap="stagger">
-          <div className={styles.spacer} aria-hidden="true" />
+          {/* Column 1: Connect & Share + Seoul Showroom Details */}
+          <div className={`${styles.navCol} ${styles.contactCol}`} data-gsap-item>
+            <p className={styles.colHeading}>{t('brand.footer.connectShareHeading')}</p>
+            <ul className={styles.linkList}>
+              <li>
+                <a
+                  href={SOCIAL_URLS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerLink}
+                >
+                  {t('brand.footer.linkedinShowroom')}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_URLS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerLink}
+                >
+                  {t('brand.footer.instagramHandle')}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_URLS.founderLinkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerLink}
+                >
+                  {t('brand.footer.linkedinFounder')}
+                </a>
+              </li>
+            </ul>
 
+            <p className={`${styles.colHeading} ${styles.subHeading}`}>
+              {t('brand.footer.seoulShowroomHeading')}
+            </p>
+            <address className={styles.addressBlock}>
+              <p className={styles.addressLine}>{t('brand.footer.locationValue')}</p>
+              <a href={t('brand.footer.telHref')} className={styles.footerLink}>
+                {t('brand.footer.telText')}
+              </a>
+              <p className={styles.addressLine}>{t('brand.footer.licenseText')}</p>
+            </address>
+          </div>
+
+          {/* Column 2: Explore */}
           <div className={styles.navCol} data-gsap-item>
             <p className={styles.colHeading}>{t('nav.exploreHeading')}</p>
             <ul className={styles.linkList}>
@@ -49,6 +98,7 @@ export function Footer() {
             </ul>
           </div>
 
+          {/* Column 3: Connect */}
           <div className={styles.navCol} data-gsap-item>
             <p className={styles.colHeading}>{t('nav.connectHeading')}</p>
             <ul className={styles.linkList}>
@@ -75,17 +125,13 @@ export function Footer() {
             </ul>
           </div>
 
+          {/* Column 4: Journal */}
           <div className={styles.navCol} data-gsap-item>
             <p className={styles.colHeading}>{t('nav.journalHeading')}</p>
             <ul className={styles.linkList}>
               <li>
                 <Link to={toLocalizedPath('/insights')} className={styles.footerLink}>
                   {t('nav.links.insights')}
-                </Link>
-              </li>
-              <li>
-                <Link to={toLocalizedPath('/case-studies')} className={styles.footerLink}>
-                  {t('nav.links.caseStudies')}
                 </Link>
               </li>
               <li>
@@ -114,8 +160,9 @@ export function Footer() {
 
         <div className={styles.rule} data-gsap="line" />
 
+        {/* Bottom Meta Row */}
         <div className={styles.bottomBar} data-gsap="reveal">
-          <a href={`mailto:${t('brand.email')}`} className={styles.bottomMeta}>
+          <a href={`mailto:${t('brand.email')}`} className={`${styles.bottomMeta} ${styles.emailMeta}`}>
             {t('brand.email').toUpperCase()}
           </a>
 
@@ -124,7 +171,10 @@ export function Footer() {
             <FooterLanguageSelect />
           </div>
 
-          <p className={styles.bottomMeta}>{t('brand.copyright')}</p>
+          <div className={styles.legalStack}>
+            <p className={styles.bottomMeta}>{t('brand.copyright')}</p>
+            <p className={styles.bottomCredit}>{t('brand.developedBy')}</p>
+          </div>
         </div>
       </div>
     </footer>

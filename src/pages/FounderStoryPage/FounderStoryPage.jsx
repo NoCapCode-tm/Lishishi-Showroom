@@ -1,6 +1,7 @@
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
+import { SOCIAL_URLS } from '../../seo/schemaBuilders';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { PAGE_FAQS } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
@@ -41,6 +42,7 @@ export function FounderStoryPage() {
     name: 'Ashlee Yoon',
     jobTitle: 'Founder & Director',
     email: 'ashlee.yoon@lishishishowroom.com',
+    sameAs: [SOCIAL_URLS.founderLinkedin],
     worksFor: { '@id': `${BASE_DOMAIN}/#organization` },
     description: t('about.biography.lead')
   };
