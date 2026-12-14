@@ -1,4 +1,4 @@
-name: Deploy Preview to GitHub Pages
+name: Deploy Production to GitHub Pages
 
 on:
   push:
@@ -10,12 +10,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: gh-pages-preview
+  group: gh-pages-production
   cancel-in-progress: false
 
 jobs:
   build-and-deploy:
-    name: Build and Deploy to pre.lishishishowroom.com
+    name: Build and Deploy to lishishishowroom.com
     runs-on: ubuntu-latest
 
     steps:
@@ -65,7 +65,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
-          cname: pre.lishishishowroom.com
+          cname: lishishishowroom.com
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
-          commit_message: "chore(deploy): preview build for pre.lishishishowroom.com (${{ github.sha }})"
+          commit_message: "chore(deploy): production build for lishishishowroom.com (${{ github.sha }})"
