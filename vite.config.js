@@ -41,7 +41,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           react: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          gsap: ['gsap', '@gsap/react']
+          gsap: ['gsap', '@gsap/react'],
+          'world-map': ['dotted-map/without-countries', 'proj4']
         }
       }
     }

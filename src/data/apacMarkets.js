@@ -9,7 +9,8 @@ export const APAC_MARKETS = [
     portfolio: 'Curated portfolio access',
     opportunities: 'Department stores · boutiques',
     keyCities: 'Seoul · Busan · Daegu',
-    coords: { x: 82, y: 40 }
+    coords: { x: 82, y: 40 },
+    latLng: { lat: 37.5665, lng: 126.978 }
   },
   {
     id: 'japan',
@@ -21,7 +22,8 @@ export const APAC_MARKETS = [
     portfolio: 'Seasonal wholesale & pop-ups',
     opportunities: 'Select boutiques · Tokyo & Osaka flags',
     keyCities: 'Tokyo · Osaka · Kyoto',
-    coords: { x: 86, y: 41 }
+    coords: { x: 86, y: 41 },
+    latLng: { lat: 35.6762, lng: 139.6503 }
   },
   {
     id: 'china',
@@ -33,7 +35,8 @@ export const APAC_MARKETS = [
     portfolio: 'Phased market-entry curation',
     opportunities: 'Tier-1 luxury malls · digital flagships',
     keyCities: 'Shanghai · Beijing · Chengdu',
-    coords: { x: 76, y: 42 }
+    coords: { x: 76, y: 42 },
+    latLng: { lat: 34.3416, lng: 108.9398 }
   },
   {
     id: 'hong-kong',
@@ -45,7 +48,8 @@ export const APAC_MARKETS = [
     portfolio: 'Direct flagship & showroom previews',
     opportunities: 'Luxury retail · private client salons',
     keyCities: 'Central · Tsim Sha Tsui',
-    coords: { x: 78, y: 48 }
+    coords: { x: 78, y: 48 },
+    latLng: { lat: 22.3193, lng: 114.1694 }
   },
   {
     id: 'taiwan',
@@ -57,7 +61,8 @@ export const APAC_MARKETS = [
     portfolio: 'Curated assortment placement',
     opportunities: 'Boutiques · Taipei luxury retail',
     keyCities: 'Taipei · Taichung',
-    coords: { x: 81, y: 47 }
+    coords: { x: 81, y: 47 },
+    latLng: { lat: 25.033, lng: 121.5654 }
   },
   {
     id: 'singapore',
@@ -69,7 +74,8 @@ export const APAC_MARKETS = [
     portfolio: 'Curated portfolio & trunk shows',
     opportunities: 'Flagships · luxury concept stores',
     keyCities: 'Orchard · Marina Bay',
-    coords: { x: 75, y: 60 }
+    coords: { x: 75, y: 60 },
+    latLng: { lat: 1.3521, lng: 103.8198 }
   },
   {
     id: 'thailand',
@@ -81,7 +87,8 @@ export const APAC_MARKETS = [
     portfolio: 'Resort & eveningwear specialist access',
     opportunities: 'Luxury malls · Bangkok boutiques',
     keyCities: 'Bangkok · Phuket',
-    coords: { x: 73, y: 53 }
+    coords: { x: 73, y: 53 },
+    latLng: { lat: 13.7563, lng: 100.5018 }
   },
   {
     id: 'indonesia',
@@ -93,7 +100,8 @@ export const APAC_MARKETS = [
     portfolio: 'Selective capsule placement',
     opportunities: 'Jakarta boutiques · Bali resort salons',
     keyCities: 'Jakarta · Bali',
-    coords: { x: 78, y: 65 }
+    coords: { x: 78, y: 65 },
+    latLng: { lat: -6.2088, lng: 106.8456 }
   },
   {
     id: 'vietnam',
@@ -105,7 +113,8 @@ export const APAC_MARKETS = [
     portfolio: 'Phased market introduction',
     opportunities: 'Boutiques · Ho Chi Minh & Hanoi luxury',
     keyCities: 'Ho Chi Minh City · Hanoi',
-    coords: { x: 75, y: 53 }
+    coords: { x: 75, y: 53 },
+    latLng: { lat: 15.8, lng: 108.2 }
   },
   {
     id: 'philippines',
@@ -117,7 +126,8 @@ export const APAC_MARKETS = [
     portfolio: 'Curated seasonal edits',
     opportunities: 'Manila flagship boutiques',
     keyCities: 'Manila · Makati',
-    coords: { x: 81, y: 54 }
+    coords: { x: 81, y: 54 },
+    latLng: { lat: 14.5995, lng: 120.9842 }
   },
   {
     id: 'malaysia',
@@ -129,7 +139,8 @@ export const APAC_MARKETS = [
     portfolio: 'Curated portfolio access',
     opportunities: 'Luxury malls · curated retail',
     keyCities: 'Kuala Lumpur',
-    coords: { x: 74, y: 58 }
+    coords: { x: 74, y: 58 },
+    latLng: { lat: 4.5, lng: 101.8 }
   },
   {
     id: 'australia',
@@ -141,7 +152,8 @@ export const APAC_MARKETS = [
     portfolio: 'Counter-seasonal capsule strategy',
     opportunities: 'Independent boutiques · luxury e-tail',
     keyCities: 'Sydney · Melbourne',
-    coords: { x: 85, y: 78 }
+    coords: { x: 85, y: 78 },
+    latLng: { lat: -33.8688, lng: 151.2093 }
   },
   {
     id: 'new-zealand',
@@ -153,7 +165,8 @@ export const APAC_MARKETS = [
     portfolio: 'Focused seasonal assortment',
     opportunities: 'Auckland & Wellington independents',
     keyCities: 'Auckland · Wellington',
-    coords: { x: 92, y: 83 }
+    coords: { x: 92, y: 83 },
+    latLng: { lat: -36.8485, lng: 174.7633 }
   },
   {
     id: 'india',
@@ -165,11 +178,12 @@ export const APAC_MARKETS = [
     portfolio: 'Targeted brand introductions',
     opportunities: 'Mumbai & Delhi concept destinations',
     keyCities: 'Mumbai · New Delhi',
-    coords: { x: 64, y: 49 }
+    coords: { x: 64, y: 49 },
+    latLng: { lat: 19.076, lng: 72.8777 }
   }
 ];
 
 export const ORIGIN_PINS = [
-  { id: 'us', label: 'United States', coords: { x: 18, y: 39 } },
-  { id: 'eu-uk', label: 'EU & UK', coords: { x: 46, y: 31 } }
+  { id: 'us', label: 'United States', coords: { x: 18, y: 39 }, latLng: { lat: 39.8283, lng: -98.5795 } },
+  { id: 'eu-uk', label: 'EU & UK', coords: { x: 46, y: 31 }, latLng: { lat: 48.8566, lng: 2.3522 } }
 ];

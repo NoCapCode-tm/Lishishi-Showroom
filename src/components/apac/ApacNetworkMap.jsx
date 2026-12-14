@@ -1,45 +1,61 @@
 import { useState, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import DottedMap from 'dotted-map/without-countries';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
 import { APAC_MARKETS, ORIGIN_PINS } from '../../data/apacMarkets';
+import worldMapData from '../../data/worldMap.json';
 import { useI18n } from '../../i18n/I18nContext';
 import { ArrowUpRight } from '../common/ArrowIcon';
 import styles from './ApacNetworkMap.module.css';
 
-// Stylized world landmass coordinate polygons (0-100 grid) to generate crisp dotted matrix
-const CONTINENT_RECTS = [
-  // North America
-  [10, 22, 26, 36], [14, 15, 29, 24], [18, 36, 25, 44], [21, 44, 24, 48],
-  // Greenland
-  [33, 10, 41, 18],
-  // South America
-  [25, 51, 33, 66], [27, 66, 32, 82],
-  // Europe
-  [44, 18, 56, 35], [42, 24, 45, 34],
-  // Africa
-  [44, 39, 58, 54], [48, 54, 57, 72],
-  // Asia (North, Central, East, South)
-  [57, 17, 88, 36], [58, 36, 85, 49], [61, 46, 70, 56], [71, 49, 80, 58],
-  // Southeast Asia archipelago
-  [74, 59, 83, 66],
-  // Australia & NZ
-  [80, 70, 90, 81], [91, 80, 94, 86]
-];
+function buildDottedWorldGeometry() {
+  const map = new DottedMap({ map: worldMapData });
+  const { width, height } = map.image;
 
-function generateWorldDots() {
-  const dots = [];
-  for (let y = 10; y <= 88; y += 2.3) {
-    for (let x = 8; x <= 95; x += 1.9) {
-      const inside = CONTINENT_RECTS.some(
-        ([x1, y1, x2, y2]) => x >= x1 && x <= x2 && y >= y1 && y <= y2
-      );
-      if (inside) {
-        dots.push({ x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) });
-      }
-    }
-  }
-  return dots;
+  const toPct = (pt) => ({
+    x: Number(((pt.x / width) * 100).toFixed(2)),
+    y: Number(((pt.y / height) * 100).toFixed(2))
+  });
+
+  const marketNodes = APAC_MARKETS.map((market) => {
+    const projected = map.getPin(market.latLng);
+    return {
+      ...market,
+      svgPoint: projected ? { x: projected.x, y: projected.y } : null,
+      pct: projected ? toPct(projected) : market.coords
+    };
+  });
+
+  const originNodes = ORIGIN_PINS.map((pin) => {
+    const projected = map.getPin(pin.latLng);
+    return {
+      ...pin,
+      svgPoint: projected ? { x: projected.x, y: projected.y } : null,
+      pct: projected ? toPct(projected) : pin.coords
+    };
+  });
+
+  const seoulHub = marketNodes[0]?.svgPoint;
+  const tradeArcs = originNodes
+    .filter((o) => o.svgPoint && seoulHub)
+    .map((origin) => {
+      const midX = ((origin.svgPoint.x + seoulHub.x) / 2).toFixed(2);
+      const peakY = (Math.min(origin.svgPoint.y, seoulHub.y) - height * 0.16).toFixed(2);
+      return {
+        id: origin.id,
+        d: `M ${origin.svgPoint.x} ${origin.svgPoint.y} Q ${midX} ${peakY} ${seoulHub.x} ${seoulHub.y}`
+      };
+    });
+
+  return {
+    width,
+    height,
+    dots: map.getPoints(),
+    marketNodes,
+    originNodes,
+    tradeArcs
+  };
 }
 
 export function ApacNetworkMap() {
@@ -47,9 +63,9 @@ export function ApacNetworkMap() {
   const [selectedId, setSelectedId] = useState(APAC_MARKETS[0].id);
   const panelRef = useRef(null);
 
-  const worldDots = useMemo(() => generateWorldDots(), []);
+  const world = useMemo(() => buildDottedWorldGeometry(), []);
   const selectedMarket =
-    APAC_MARKETS.find((m) => m.id === selectedId) || APAC_MARKETS[0];
+    world.marketNodes.find((m) => m.id === selectedId) || world.marketNodes[0];
 
   useGSAP(
     () => {
@@ -66,43 +82,44 @@ export function ApacNetworkMap() {
   return (
     <div className={styles.wrapper}>
       <div className={styles.mapCard} data-gsap="reveal">
-        <div className={styles.mapCanvas}>
+        <div
+          className={styles.mapCanvas}
+          style={{ aspectRatio: `${world.width} / ${world.height}` }}
+        >
           <svg
-            viewBox="0 0 100 95"
+            viewBox={`0 0 ${world.width} ${world.height}`}
             className={styles.worldSvg}
             role="img"
             aria-label={t('apacNetwork.hero.title')}
           >
-            {worldDots.map((dot, idx) => (
+            {world.dots.map((dot, idx) => (
               <circle
                 key={idx}
                 cx={dot.x}
                 cy={dot.y}
-                r="0.46"
+                r="0.33"
                 className={styles.dot}
               />
             ))}
 
             {/* subtle trade connection arcs from US / EU-UK to Seoul */}
-            <path
-              d="M 18 39 Q 50 18 82 40"
-              className={styles.tradeArc}
-              fill="none"
-            />
-            <path
-              d="M 46 31 Q 64 21 82 40"
-              className={styles.tradeArc}
-              fill="none"
-            />
+            {world.tradeArcs.map((arc) => (
+              <path
+                key={arc.id}
+                d={arc.d}
+                className={styles.tradeArc}
+                fill="none"
+              />
+            ))}
           </svg>
 
-          {ORIGIN_PINS.map((pin) => (
+          {world.originNodes.map((pin) => (
             <div
               key={pin.id}
               className={styles.originPill}
               style={{
-                left: `${pin.coords.x}%`,
-                top: `${pin.coords.y}%`
+                left: `${pin.pct.x}%`,
+                top: `${pin.pct.y}%`
               }}
             >
               <span className={styles.originDot} />
@@ -110,7 +127,7 @@ export function ApacNetworkMap() {
             </div>
           ))}
 
-          {APAC_MARKETS.map((market) => {
+          {world.marketNodes.map((market) => {
             const isSelected = market.id === selectedMarket.id;
             return (
               <button
@@ -121,8 +138,8 @@ export function ApacNetworkMap() {
                   isSelected ? styles.marketDotActive : ''
                 }`}
                 style={{
-                  left: `${market.coords.x}%`,
-                  top: `${market.coords.y}%`
+                  left: `${market.pct.x}%`,
+                  top: `${market.pct.y}%`
                 }}
                 aria-label={market.name}
                 aria-pressed={isSelected}
