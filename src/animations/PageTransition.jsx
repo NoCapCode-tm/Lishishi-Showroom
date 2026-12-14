@@ -1,19 +1,46 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion, refreshScrollTriggers } from './gsapConfig';
+
+function scrollWindowToTopInstant() {
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
 
 export function PageTransition({ children }) {
   const location = useLocation();
   const wrapperRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    if (location.hash) {
+      const targetId = decodeURIComponent(location.hash.slice(1));
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      } else {
+        scrollWindowToTopInstant();
+      }
+    } else {
+      scrollWindowToTopInstant();
+    }
+
     const timer = setTimeout(() => {
       refreshScrollTriggers();
     }, 120);
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [location.pathname, location.search, location.hash, location.key]);
 
   useGSAP(
     () => {
