@@ -19,6 +19,7 @@ import { EditorialImage } from '../../components/common/EditorialImage';
 import { ArrowUpRight } from '../../components/common/ArrowIcon';
 import styles from './ContactPage.module.css';
 import axios from 'axios';
+import { API_URL } from '../../../config';
 
 export function ContactPage() {
   const { t, locale, referringPage, toLocalizedPath } = useI18n();
@@ -71,7 +72,7 @@ export function ContactPage() {
     }
 
     try {
-      const response = await axios.post(`http://localhost:5000/api/v1/admin/contact`,{
+      const response = await axios.post(`${API_URL}/api/v1/admin/contact`,{
         name:name,
         email:email,
         country:form.country,

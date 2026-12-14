@@ -19,6 +19,7 @@ import { RelatedPages } from '../../components/common/RelatedPages';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './PartnerPage.module.css';
 import axios from 'axios';
+import { API_URL } from '../../../config';
 
 export function PartnerPage() {
   const { t, locale, referringPage, toLocalizedPath } = useI18n();
@@ -75,7 +76,7 @@ export function PartnerPage() {
     }
 
      try {
-      const response = await axios.post(`http://localhost:5000/api/v1/admin/service-request`,{
+      const response = await axios.post(`${API_URL}/api/v1/admin/service-request`,{
         brand:brandName,
         email:email,
         country:form.country,
