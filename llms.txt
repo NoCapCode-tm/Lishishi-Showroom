@@ -11,8 +11,9 @@
 - Languages Supported: 15 (en, ko, ja, zh-Hans, zh-Hant, ar [RTL], fr, de, it, es, id, th, vi, nl, pt)
 
 ## Core Pages & Regional Hubs
-- [Home](https://lishishishowroom.com/): Practice overview, approach, APAC network, and founder introduction.
-- [About & Founder](https://lishishishowroom.com/about): Founder biography shaped across Gucci, Valentino, and 247 Showroom Milan.
+- [Home](https://lishishishowroom.com/): Flagship overview, gateway to APAC, capabilities, featured brands, and founder expertise.
+- [About](https://lishishishowroom.com/about): Practice overview, approach, APAC network, and leadership perspective.
+- [Founder Story](https://lishishishowroom.com/about/founder): Founder biography of Ashlee Yoon shaped across Gucci, Valentino, and 247 Showroom Milan.
 - [Services](https://lishishishowroom.com/services): Eight connected APAC expansion capabilities.
 - [Brands](https://lishishishowroom.com/brands): Curated luxury brand portfolio.
 - [APAC Network](https://lishishishowroom.com/apac-network): Coverage across 14 priority Asia-Pacific markets.
