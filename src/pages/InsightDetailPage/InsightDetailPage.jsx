@@ -7,6 +7,7 @@ import { getLocalizedInsightBySlug } from '../../data/insights';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
+import { FaqAccordion } from '../../components/common/FaqAccordion';
 import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { ArrowRight } from '../../components/common/ArrowIcon';
@@ -31,6 +32,7 @@ export function InsightDetailPage() {
   const sections = [
     { id: 'insight-header', name: article.title },
     { id: 'insight-body', name: article.sections[0]?.heading || article.title },
+    ...(article.faqs?.length ? [{ id: 'insight-faq', name: t('faq.heading') }] : []),
     { id: 'insight-related', name: t('nav.exploreHeading') },
     { id: 'insight-cta', name: t('cta.homeHeading') }
   ];
@@ -52,8 +54,9 @@ export function InsightDetailPage() {
         ogType="article"
         sections={sections}
         breadcrumbs={breadcrumbs}
+        faqs={article.faqs || []}
         imageKey={article.mediaKey}
-        relatedPaths={['/insights', '/brands', '/partner-with-us']}
+        relatedPaths={['/insights', '/directory', '/fashion-weeks', '/brands']}
         extraSchemas={[articleSchema]}
       />
 
@@ -97,6 +100,20 @@ export function InsightDetailPage() {
               {article.leadQuote}
             </p>
 
+            {Array.isArray(article.specs) && article.specs.length > 0 && (
+              <div className={styles.specsBox} data-gsap="reveal">
+                <p className="eyebrow">{t('insights.detail.specsHeading')}</p>
+                <dl className={styles.specsList}>
+                  {article.specs.map((spec) => (
+                    <div key={spec.label} className={styles.specRow}>
+                      <dt className={styles.specLabel}>{spec.label}</dt>
+                      <dd className={styles.specValue}>{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+
             {article.sections.map((sec, idx) => (
               <div key={idx} className={styles.contentBlock} data-gsap="reveal">
                 <h2 id={idx === 0 ? 'insight-body-heading' : undefined} className={`serifHeading ${styles.subHeading}`}>
@@ -137,12 +154,15 @@ export function InsightDetailPage() {
         </SectionIndex>
       </article>
 
+      {article.faqs?.length > 0 && <FaqAccordion id="insight-faq" faqs={article.faqs} />}
+
       <RelatedPages
         id="insight-related"
         links={[
           { label: t('nav.links.insights'), to: '/insights' },
-          { label: t('nav.links.brands'), to: '/brands' },
-          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+          { label: t('nav.links.directory'), to: '/directory' },
+          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' },
+          { label: t('nav.links.brands'), to: '/brands' }
         ]}
       />
 

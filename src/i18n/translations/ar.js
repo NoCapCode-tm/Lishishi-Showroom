@@ -1,4 +1,4 @@
-﻿export const ar = {
+export const ar = {
   "brand": {
     "name": "Lishishi Showroom",
     "shortName": "LISHISHI",
@@ -42,11 +42,12 @@
       "collaborate": "المشاريع المشتركة",
       "contact": "اتصل بنا",
       "insights": "رؤى السوق",
-      "caseStudies": "دراسات الحالة",
       "instagram": "Instagram",
       "linkedin": "LinkedIn",
       "founderStory": "قصة المؤسِّسة",
-      "partnerShort": "شراكة"
+      "partnerShort": "شراكة",
+      "directory": "الدليل",
+      "fashionWeeks": "أسابيع الموضة"
     },
     "breadcrumbs": {
       "home": "الرئيسية"
@@ -253,7 +254,9 @@
       "materialsLabel": "الخامات والحرفية",
       "presenceLabel": "الحضور الحالي في آسيا والمحيط الهادئ",
       "relatedEyebrow": "اكتشف المزيد",
-      "relatedHeading": "علامات ذات صلة."
+      "relatedHeading": "علامات ذات صلة.",
+      "heritageLabel": "الإرث والحرفية",
+      "lookbookLabel": "ملامح التشكيلة الموسمية"
     }
   },
   "apacNetwork": {
@@ -310,9 +313,18 @@
       "retailTrends": "اتجاهات التجزئة",
       "brandLaunches": "إطلاق العلامات",
       "industry": "الصناعة",
-      "growthStories": "قصص النمو"
+      "growthStories": "قصص النمو",
+      "materialGuides": "أدلة الخامات"
     },
-    "backToInsights": "جميع الرؤى"
+    "backToInsights": "جميع الرؤى",
+    "publisherHub": {
+      "eyebrow": "المنصة التحريرية والدليل",
+      "directoryCta": "استكشف دليل 8 مدن فاخرة",
+      "fashionWeeksCta": "عرض تقويم أسابيع الموضة"
+    },
+    "detail": {
+      "specsHeading": "المعايير الفنية"
+    }
   },
   "partner": {
     "seoTitle": "تعاون معنا | استفسار تمثيل العلامات — Lishishi Showroom",
@@ -388,13 +400,6 @@
       "eyebrow": "التعاون",
       "title": "تحالفات استراتيجية مبنية على الحرفية المشتركة.",
       "lead": "إلى جانب مواسم الجملة، تنسق ليشيشي عروضاً خاصة وإصدارات ثقافية عبر عواصم آسيا والمحيط الهادئ."
-    },
-    "caseStudies": {
-      "seoTitle": "دراسات الحالة | Lishishi Showroom",
-      "seoDescription": "قصص نجاح دخول العلامات الفاخرة إلى أسواق آسيا والمحيط الهادئ.",
-      "eyebrow": "دراسات الحالة",
-      "title": "إطلاقات مدروسة باستدامة ملموسة.",
-      "lead": "مسارات سوقية توضح كيف تصنع الرصانة والذكاء الثقافي طلباً طويل الأمد."
     }
   },
   "faq": {
@@ -408,5 +413,43 @@
     "title": "هذا المسار خارج مجموعتنا الحالية.",
     "body": "عد إلى صالة العرض الرئيسية أو استكشف شبكتنا ومحفظة العلامات.",
     "backHome": "العودة للرئيسية"
+  },
+  "directory": {
+    "seoTitle": "دليل متاجر وبوتيكات الفخامة في آسيا ودبي | Lishishi Showroom",
+    "seoDescription": "أدلة تحريرية لأبرز المتاجر الكبرى والبوتيكات في سيول وطوكيو وشنغهاي وسنغافورة وهونغ كونغ وبانكوك وسيدني ودبي.",
+    "eyebrow": "دليل التجزئة الفاخرة",
+    "title": "أبرز وجهات الفخامة في آسيا ودبي.",
+    "lead": "أدلة مدن مفصلة تستعرض الأحياء الفاخرة والمتاجر الكبرى ومواسم الشراء والمناخ.",
+    "districtsHeading": "الأحياء الفاخرة الرئيسية",
+    "institutionsHeading": "المتاجر الكبرى ومساحات العرض",
+    "buyingHeading": "إيقاع الشراء والجملة",
+    "climateHeading": "ملاحظات المناخ والتنسيق",
+    "exploreMarket": "استكشف صفحة السوق",
+    "backToDirectory": "العودة للدليل",
+    "viewCityGuide": "اقرأ دليل المدينة"
+  },
+  "fashionWeeks": {
+    "seoTitle": "تقويم أسابيع الموضة والمشترين | Lishishi Showroom",
+    "seoDescription": "مواعيد صالات العرض لأسابيع الموضة في باريس وميلانو وسيول وطوكيو وشنغهاي.",
+    "eyebrow": "تقويم أسابيع الموضة",
+    "title": "مواسم العروض ونوافذ الشراء العالمية.",
+    "lead": "دليل عملي لتنظيم المواعيد وقوائم الأسعار بين أوروبا وآسيا والمحيط الهادئ.",
+    "filters": {
+      "all": "جميع المدن",
+      "europe": "أوروبا",
+      "apac": "آسيا والمحيط الهادئ",
+      "allSeasons": "كل المواسم",
+      "aw": "خريف/شتاء",
+      "ss": "ربيع/صيف"
+    },
+    "awLabel": "نافذة خريف/شتاء",
+    "ssLabel": "نافذة ربيع/صيف",
+    "districtsLabel": "مناطق الصالات",
+    "focusLabel": "تركيز الصالة",
+    "buyersLabel": "ملف المشترين",
+    "leadTimeLabel": "مهلة الحجز المسبق",
+    "tipsLabel": "ملاحظات تنفيذية",
+    "checklistEyebrow": "الجاهزية الموسمية",
+    "checklistHeading": "قائمة التحضير من 4 خطوات"
   }
 };

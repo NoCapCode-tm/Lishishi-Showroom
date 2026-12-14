@@ -99,9 +99,10 @@ export function ApacNetworkPage() {
       <RelatedPages
         id="apac-related"
         links={[
+          { label: t('nav.links.directory'), to: '/directory' },
+          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' },
           { label: t('nav.links.services'), to: '/services' },
-          { label: t('nav.links.brands'), to: '/brands' },
-          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+          { label: t('nav.links.brands'), to: '/brands' }
         ]}
       />
 

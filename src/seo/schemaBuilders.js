@@ -265,3 +265,65 @@ export function buildFaqSchema(canonicalUrl, faqs = []) {
     }))
   };
 }
+
+export function buildDirectoryListSchema(canonicalUrl, cities = [], toLocalizedPath) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${canonicalUrl}#directory-list`,
+    name: 'APAC & Dubai Luxury Boutique & Department Store Directory',
+    itemListElement: cities.map((city, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'Guide',
+        name: city.heroTitle,
+        description: city.summary,
+        url: `${BASE_DOMAIN}${toLocalizedPath ? toLocalizedPath(`/directory/${city.slug}`) : `/directory/${city.slug}`}`
+      }
+    }))
+  };
+}
+
+export function buildCityGuideSchema(canonicalUrl, guide, locale, imageUrl) {
+  return {
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#city-guide`,
+    headline: guide.heroTitle,
+    description: guide.summary,
+    inLanguage: locale,
+    articleSection: 'Luxury Retail Directory',
+    image: imageUrl || undefined,
+    about: {
+      '@type': 'City',
+      name: guide.city,
+      containedInPlace: {
+        '@type': 'Country',
+        name: guide.country
+      }
+    },
+    author: { '@id': `${BASE_DOMAIN}/#organization` },
+    publisher: { '@id': `${BASE_DOMAIN}/#organization` },
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` }
+  };
+}
+
+export function buildFashionWeeksSchema(canonicalUrl, weeks = []) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${canonicalUrl}#fashion-weeks-list`,
+    name: 'Global Fashion Week & Showroom Buyer Calendars',
+    itemListElement: weeks.map((fw, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: fw.name,
+        description: `${fw.awWindow} (AW) / ${fw.ssWindow} (SS). ${fw.showroomFocus}`,
+        locationCreated: {
+          '@type': 'City',
+          name: fw.city
+        }
+      }
+    }))
+  };
+}

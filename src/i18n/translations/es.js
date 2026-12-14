@@ -1,4 +1,4 @@
-﻿export const es = {
+export const es = {
   "brand": {
     "name": "Lishishi Showroom",
     "shortName": "LISHISHI",
@@ -42,11 +42,12 @@
       "collaborate": "Colaborar",
       "contact": "Contacto",
       "insights": "Insights",
-      "caseStudies": "Casos de Estudio",
       "instagram": "Instagram",
       "linkedin": "LinkedIn",
       "founderStory": "Historia de la fundadora",
-      "partnerShort": "Asociarse"
+      "partnerShort": "Asociarse",
+      "directory": "Directorio",
+      "fashionWeeks": "Semanas de la Moda"
     },
     "breadcrumbs": {
       "home": "Inicio"
@@ -253,7 +254,9 @@
       "materialsLabel": "Materiales y oficio",
       "presenceLabel": "Presencia APAC actual",
       "relatedEyebrow": "DESCUBRIR MÁS",
-      "relatedHeading": "Marcas relacionadas."
+      "relatedHeading": "Marcas relacionadas.",
+      "heritageLabel": "Heritage",
+      "lookbookLabel": "Seasonal Lookbook Notes"
     }
   },
   "apacNetwork": {
@@ -310,9 +313,18 @@
       "retailTrends": "TENDENCIAS RETAIL",
       "brandLaunches": "LANZAMIENTOS",
       "industry": "INDUSTRIA",
-      "growthStories": "HISTORIAS"
+      "growthStories": "HISTORIAS",
+      "materialGuides": "GUÍAS DE MATERIALES"
     },
-    "backToInsights": "TODOS LOS INSIGHTS"
+    "backToInsights": "TODOS LOS INSIGHTS",
+    "publisherHub": {
+      "eyebrow": "PUBLISHER & DIRECTORY",
+      "directoryCta": "Explore 8-City Luxury Directory",
+      "fashionWeeksCta": "View Fashion Week Buyer Calendar"
+    },
+    "detail": {
+      "specsHeading": "Technical Benchmark"
+    }
   },
   "partner": {
     "seoTitle": "Asóciate | Solicitud de Representación — Lishishi Showroom",
@@ -388,13 +400,6 @@
       "eyebrow": "COLABORAR",
       "title": "Alianzas estratégicas basadas en el oficio compartido.",
       "lead": "Más allá del wholesale estacional, Lishishi coordina trunk shows privados y avances de prensa en capitales clave."
-    },
-    "caseStudies": {
-      "seoTitle": "Casos de Estudio | Lishishi Showroom",
-      "seoDescription": "Trayectorias de entrada al mercado de lujo en Asia-Pacífico.",
-      "eyebrow": "CASOS DE ESTUDIO",
-      "title": "Lanzamientos meditados con permanencia comprobada.",
-      "lead": "Casos reales que ilustran cómo la selección cultural y retail construye demanda duradera."
     }
   },
   "faq": {
@@ -408,5 +413,43 @@
     "title": "Esta ruta está fuera de nuestra colección actual.",
     "body": "Regresa al showroom principal o explora nuestra red APAC.",
     "backHome": "VOLVER AL INICIO"
+  },
+  "directory": {
+    "seoTitle": "APAC & Dubai Luxury Boutique & Department Store Directory | Lishishi Showroom",
+    "seoDescription": "Curated editorial guides to top luxury department stores, concept boutiques, and buying districts across Seoul, Tokyo, Shanghai, Singapore, Hong Kong, Bangkok, Sydney, and Dubai.",
+    "eyebrow": "LUXURY RETAIL DIRECTORY",
+    "title": "Key Luxury Doors Across APAC & Dubai.",
+    "lead": "City-by-city editorial guides mapping premier department stores, independent concept boutiques, buying windows, and climate considerations.",
+    "districtsHeading": "Priority Luxury Districts",
+    "institutionsHeading": "Anchor Department Stores & Concept Spaces",
+    "buyingHeading": "Wholesale & Buying Cadence",
+    "climateHeading": "Climate & Merchandising Notes",
+    "exploreMarket": "EXPLORE MARKET HUB",
+    "backToDirectory": "BACK TO DIRECTORY",
+    "viewCityGuide": "READ CITY GUIDE"
+  },
+  "fashionWeeks": {
+    "seoTitle": "Fashion Week & Buyer Calendar: Paris, Milan, Seoul, Tokyo & Shanghai | Lishishi Showroom",
+    "seoDescription": "Seasonal buyer calendars, typical showroom windows, appointment lead times, and checklists for Paris, Milan, Seoul, Tokyo, and Shanghai Fashion Weeks.",
+    "eyebrow": "FASHION WEEK CALENDAR",
+    "title": "Global Runway & Buyer Windows.",
+    "lead": "Evergreen showroom timing across Europe and Asia-Pacific—plan appointments, line sheets, and seasonal follow-up with precision.",
+    "filters": {
+      "all": "ALL CITIES",
+      "europe": "EUROPE",
+      "apac": "APAC",
+      "allSeasons": "ALL SEASONS",
+      "aw": "AW WINDOW",
+      "ss": "SS WINDOW"
+    },
+    "awLabel": "Autumn / Winter Window",
+    "ssLabel": "Spring / Summer Window",
+    "districtsLabel": "Showroom Districts",
+    "focusLabel": "Showroom Focus",
+    "buyersLabel": "Buyer Profile",
+    "leadTimeLabel": "Appointment Lead Time",
+    "tipsLabel": "Buyer Execution Notes",
+    "checklistEyebrow": "SEASONAL READINESS",
+    "checklistHeading": "Four-Step Buyer Calendar Checklist"
   }
 };

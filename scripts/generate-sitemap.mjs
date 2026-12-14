@@ -22,8 +22,7 @@ const CORE_PATHS = [
   '/partner-with-us',
   '/contact',
   '/retail-partners',
-  '/collaborate',
-  '/case-studies'
+  '/collaborate'
 ];
 
 // Deduplicate route prefixes (REGION_ROUTES has both x-default and en mapped to '/')

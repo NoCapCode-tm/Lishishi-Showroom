@@ -27,7 +27,7 @@ export function ServicesPage() {
     { label: t('nav.links.brands'), to: '/brands' },
     { label: t('nav.links.apacNetwork'), to: '/apac-network' },
     { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' },
-    { label: t('nav.links.caseStudies'), to: '/case-studies' }
+    { label: t('nav.links.insights'), to: '/insights' }
   ];
 
   const sections = [

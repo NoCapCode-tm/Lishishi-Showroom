@@ -3,7 +3,6 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { getLocalizedBrands } from '../../data/brands';
-import { getLocalizedInsights } from '../../data/insights';
 import { APAC_MARKETS } from '../../data/apacMarkets';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -15,16 +14,9 @@ import styles from './SecondaryPage.module.css';
 export function SecondaryPage({ variant = 'retailPartners' }) {
   const { t, locale, toLocalizedPath } = useI18n();
   const brands = getLocalizedBrands(locale);
-  const insights = getLocalizedInsights(locale);
   const isRetail = variant === 'retailPartners';
-  const isCollaborate = variant === 'collaborate';
-  const isCaseStudies = variant === 'caseStudies';
 
-  const basePath = isRetail
-    ? '/retail-partners'
-    : isCollaborate
-    ? '/collaborate'
-    : '/case-studies';
+  const basePath = isRetail ? '/retail-partners' : '/collaborate';
 
   const pageTitle = t(`secondary.${variant}.title`);
   const pageLead = t(`secondary.${variant}.lead`);
@@ -42,11 +34,7 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
     { id: 'secondary-cta', name: t('cta.homeHeading') }
   ];
 
-  const mediaKey = isRetail
-    ? 'contactShowroom'
-    : isCollaborate
-    ? 'brandMaisonViureCard'
-    : 'brandAtelierNomaCard';
+  const mediaKey = isRetail ? 'contactShowroom' : 'brandMaisonViureCard';
 
   const relatedLinks = isRetail
     ? [
@@ -54,16 +42,10 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
         { label: t('nav.links.brands'), to: '/brands' },
         { label: t('nav.links.contact'), to: '/contact' }
       ]
-    : isCollaborate
-    ? [
+    : [
         { label: t('nav.links.services'), to: '/services' },
         { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' },
         { label: t('nav.links.contact'), to: '/contact' }
-      ]
-    : [
-        { label: t('nav.links.insights'), to: '/insights' },
-        { label: t('nav.links.brands'), to: '/brands' },
-        { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
       ];
 
   return (
@@ -125,7 +107,7 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
             </div>
           )}
 
-          {isCollaborate && (
+          {!isRetail && (
             <div className={styles.cardsGrid} data-gsap="stagger">
               {brands.slice(0, 3).map((b) => (
                 <Link
@@ -144,30 +126,6 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
                   <p className="eyebrow">{b.originCategory}</p>
                   <h2 className={`serifHeading ${styles.cardTitle}`}>{b.name}</h2>
                   <p className={styles.cardBody}>{b.cardSummary}</p>
-                </Link>
-              ))}
-            </div>
-          )}
-
-          {isCaseStudies && (
-            <div className={styles.cardsGrid} data-gsap="stagger">
-              {insights.slice(0, 3).map((article) => (
-                <Link
-                  key={article.slug}
-                  to={toLocalizedPath(`/insights/${article.slug}`)}
-                  className={styles.highlightCard}
-                  data-gsap-item
-                >
-                  <EditorialImage
-                    mediaKey={article.mediaKey}
-                    aspectRatio="1430 / 1000"
-                    objectPosition="center 15%"
-                    tone="light"
-                    parallax
-                  />
-                  <p className="eyebrow">{article.categoryLabel} · {article.date}</p>
-                  <h2 className={`serifHeading ${styles.cardTitle}`}>{article.title}</h2>
-                  <p className={styles.cardBody}>{article.excerpt}</p>
                 </Link>
               ))}
             </div>

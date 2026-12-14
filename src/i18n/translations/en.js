@@ -44,7 +44,8 @@
       collaborate: 'Collaborate',
       contact: 'Contact',
       insights: 'Insights',
-      caseStudies: 'Case Studies',
+      directory: 'Directory',
+      fashionWeeks: 'Fashion Weeks',
       instagram: 'Instagram',
       linkedin: 'LinkedIn'
     },
@@ -263,6 +264,8 @@
       positioningLabel: 'Market positioning',
       materialsLabel: 'Materials & craft',
       presenceLabel: 'Current APAC presence',
+      heritageLabel: 'Heritage',
+      lookbookLabel: 'Seasonal lookbook notes',
       relatedEyebrow: 'DISCOVER MORE',
       relatedHeading: 'Related brands.'
     }
@@ -324,7 +327,16 @@
       retailTrends: 'RETAIL TRENDS',
       brandLaunches: 'BRAND LAUNCHES',
       industry: 'INDUSTRY',
-      growthStories: 'GROWTH STORIES'
+      growthStories: 'GROWTH STORIES',
+      materialGuides: 'MATERIAL GUIDES'
+    },
+    publisherHub: {
+      eyebrow: 'PUBLISHER & DIRECTORY',
+      directoryCta: 'Explore 8-City Luxury Directory',
+      fashionWeeksCta: 'View Fashion Week Buyer Calendar'
+    },
+    detail: {
+      specsHeading: 'Technical Benchmark'
     },
     backToInsights: 'ALL INSIGHTS'
   },
@@ -409,19 +421,51 @@
       eyebrow: 'COLLABORATE',
       title: 'Strategic alliances built on shared craft.',
       lead: 'Beyond seasonal wholesale, Lishishi coordinates private trunk shows, cultural capsules and curated press previews across priority APAC capitals.'
-    },
-    caseStudies: {
-      seoTitle: 'Case Studies | APAC Luxury Brand Growth — Lishishi Showroom',
-      seoDescription:
-        'Selected regional launches, phased department store placements and cross-cultural brand positioning stories across Asia-Pacific.',
-      eyebrow: 'CASE STUDIES',
-      title: 'Considered launches with measurable endurance.',
-      lead: 'Selected market entry journeys illustrating how restraint, cultural intelligence and curated retail access build lasting demand.'
     }
   },
   faq: {
     eyebrow: 'KEY QUESTIONS',
     heading: 'Clarity on regional expansion.'
+  },
+  directory: {
+    seoTitle: 'APAC & Dubai Luxury Boutique & Department Store Directory | Lishishi Showroom',
+    seoDescription:
+      'Curated editorial guides to top luxury department stores, concept boutiques, and buying districts across Seoul, Tokyo, Shanghai, Singapore, Hong Kong, Bangkok, Sydney, and Dubai.',
+    eyebrow: 'LUXURY RETAIL DIRECTORY',
+    title: 'Key Luxury Doors Across APAC & Dubai.',
+    lead: 'City-by-city editorial guides mapping premier department stores, independent concept boutiques, buying windows, and climate considerations.',
+    districtsHeading: 'Priority Luxury Districts',
+    institutionsHeading: 'Anchor Department Stores & Concept Spaces',
+    buyingHeading: 'Wholesale & Buying Cadence',
+    climateHeading: 'Climate & Merchandising Notes',
+    exploreMarket: 'EXPLORE MARKET HUB',
+    backToDirectory: 'BACK TO DIRECTORY',
+    viewCityGuide: 'READ CITY GUIDE'
+  },
+  fashionWeeks: {
+    seoTitle: 'Fashion Week & Buyer Calendar: Paris, Milan, Seoul, Tokyo & Shanghai | Lishishi Showroom',
+    seoDescription:
+      'Seasonal buyer calendars, typical showroom windows, appointment lead times, and checklists for Paris, Milan, Seoul, Tokyo, and Shanghai Fashion Weeks.',
+    eyebrow: 'FASHION WEEK CALENDAR',
+    title: 'Global Runway & Buyer Windows.',
+    lead: 'Evergreen showroom timing across Europe and Asia-Pacific—plan appointments, line sheets, and seasonal follow-up with precision.',
+    filters: {
+      all: 'ALL CITIES',
+      europe: 'EUROPE',
+      apac: 'APAC',
+      allSeasons: 'ALL SEASONS',
+      aw: 'AW WINDOW',
+      ss: 'SS WINDOW'
+    },
+    awLabel: 'Autumn / Winter Window',
+    ssLabel: 'Spring / Summer Window',
+    districtsLabel: 'Showroom Districts',
+    focusLabel: 'Showroom Focus',
+    buyersLabel: 'Buyer Profile',
+    leadTimeLabel: 'Appointment Lead Time',
+    tipsLabel: 'Buyer Execution Notes',
+    checklistEyebrow: 'SEASONAL READINESS',
+    checklistHeading: 'Four-Step Buyer Calendar Checklist'
   },
   notFound: {
     seoTitle: 'Page Not Found | Lishishi Showroom',

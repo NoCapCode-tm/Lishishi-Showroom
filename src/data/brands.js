@@ -24,6 +24,8 @@ export const BRANDS = [
     positioning: 'Accessible haute resort & eveningwear',
     materials: 'French silk organza, corded lace & fluid cupro',
     apacPresence: 'Singapore · Tokyo · Sydney · Bangkok',
+    heritage: 'Parisian atelier founded on coastal architectural drapery and artisanal lace.',
+    lookbookNotes: 'Key seasonal looks feature sheer glacier-blue organza evening columns, corded lace open-back gowns, and fluid bias-cut resort separates.',
     relatedSlugs: ['lishishi-cashmere', 'atelier-noma'],
     ctaVariant: 'seated'
   },
@@ -50,6 +52,8 @@ export const BRANDS = [
     positioning: 'Quiet heritage luxury knitwear & outerwear',
     materials: '100% Grade-A Mongolian cashmere, undyed & Piedmont spun',
     apacPresence: 'Seoul · Tokyo · Shanghai · Hong Kong',
+    heritage: 'Direct Inner-Asian highland herder partnerships unified with legacy Piedmont spinning.',
+    lookbookNotes: 'Key seasonal looks emphasize undyed double-face cashmere overcoats, lofty 4-ply turtleneck knits, and travel shawls.',
     relatedSlugs: ['maison-viure', 'atelier-noma'],
     ctaVariant: 'steppe',
     ctaMediaKey: 'brandLishishiCashmereCta'
@@ -77,6 +81,8 @@ export const BRANDS = [
     positioning: 'Avant-garde architectural tailoring',
     materials: 'High-twist virgin wool, bonded gabardine & brushed flannel',
     apacPresence: 'Seoul · Tokyo · Melbourne · Taipei',
+    heritage: 'Antwerp-trained tailoring studio focused on sculptural outerwear and quiet uniform.',
+    lookbookNotes: 'Key seasonal looks highlight elongated single-breasted storm coats, sculpted shoulder blazers, and high-twist wide-leg wool trousers.',
     relatedSlugs: ['studio-oca', 'ligne-sept'],
     ctaVariant: 'seated'
   },
@@ -103,6 +109,8 @@ export const BRANDS = [
     positioning: 'Modern cross-cultural ready-to-wear',
     materials: 'Italian barathea wool, mulberry silk & organic poplin',
     apacPresence: 'Seoul · Singapore · Hong Kong · Bangkok',
+    heritage: 'Dual-capital studio uniting Parisian pattern rigor with Seoul contemporary sharpness.',
+    lookbookNotes: 'Key seasonal looks feature razor-cut double-breasted suiting, tonal mulberry silk layering, and fluid evening trousers.',
     relatedSlugs: ['atelier-noma', 'ligne-sept'],
     ctaVariant: 'seated'
   },
@@ -129,6 +137,8 @@ export const BRANDS = [
     positioning: 'Sculptural monochrome eveningwear',
     materials: 'Heavy silk duchesse, double wool crepe & silk organza',
     apacPresence: 'Tokyo · Hong Kong · Taipei · Sydney',
+    heritage: 'Parisian evening house built around seven recurring architectural silhouettes each season.',
+    lookbookNotes: 'Key seasonal looks explore sculpted ivory silk capes, midnight double-wool crepe gowns, and restrained monochrome drapery.',
     relatedSlugs: ['maison-viure', 'atelier-noma'],
     ctaVariant: 'duo'
   }

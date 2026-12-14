@@ -24,7 +24,8 @@ export function InsightsPage() {
     { key: 'RETAIL TRENDS', label: t('insights.filters.retailTrends') },
     { key: 'BRAND LAUNCHES', label: t('insights.filters.brandLaunches') },
     { key: 'INDUSTRY', label: t('insights.filters.industry') },
-    { key: 'GROWTH STORIES', label: t('insights.filters.growthStories') }
+    { key: 'GROWTH STORIES', label: t('insights.filters.growthStories') },
+    { key: 'MATERIAL GUIDES', label: t('insights.filters.materialGuides') }
   ];
 
   const visibleArticles =
@@ -164,9 +165,10 @@ export function InsightsPage() {
       <RelatedPages
         id="insights-related"
         links={[
+          { label: t('nav.links.directory'), to: '/directory' },
+          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' },
           { label: t('nav.links.brands'), to: '/brands' },
-          { label: t('nav.links.apacNetwork'), to: '/apac-network' },
-          { label: t('nav.links.partnerWithUs'), to: '/partner-with-us' }
+          { label: t('nav.links.apacNetwork'), to: '/apac-network' }
         ]}
       />
 

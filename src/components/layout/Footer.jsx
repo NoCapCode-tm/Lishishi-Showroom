@@ -135,6 +135,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to={toLocalizedPath('/directory')} className={styles.footerLink}>
+                  {t('nav.links.directory')}
+                </Link>
+              </li>
+              <li>
+                <Link to={toLocalizedPath('/fashion-weeks')} className={styles.footerLink}>
+                  {t('nav.links.fashionWeeks')}
+                </Link>
+              </li>
+              <li>
                 <a
                   href={SOCIAL_URLS.instagram}
                   target="_blank"

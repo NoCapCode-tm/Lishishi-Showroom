@@ -80,3 +80,46 @@
   display: flex;
   justify-content: center;
 }
+
+.specsBox {
+  margin-block: 0 clamp(2.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  background-color: var(--color-bg-stone);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+  text-align: start;
+}
+
+.specsList {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--color-border-light);
+  align-items: baseline;
+}
+
+@media (max-width: 600px) {
+  .specRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.specLabel {
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.specValue {
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  line-height: 1.55;
+}

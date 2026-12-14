@@ -1,4 +1,4 @@
-﻿export const ko = {
+export const ko = {
   "brand": {
     "name": "Lishishi Showroom",
     "shortName": "LISHISHI",
@@ -42,11 +42,12 @@
       "collaborate": "협업 안내",
       "contact": "문의하기",
       "insights": "인사이트",
-      "caseStudies": "케이스 스터디",
       "instagram": "Instagram",
       "linkedin": "LinkedIn",
       "founderStory": "파운더 스토리",
-      "partnerShort": "파트너십"
+      "partnerShort": "파트너십",
+      "directory": "디렉토리",
+      "fashionWeeks": "패션위크"
     },
     "breadcrumbs": {
       "home": "홈"
@@ -253,7 +254,9 @@
       "materialsLabel": "소재 및 장인정신",
       "presenceLabel": "현재 APAC 입점 현황",
       "relatedEyebrow": "DISCOVER MORE",
-      "relatedHeading": "관련 브랜드."
+      "relatedHeading": "관련 브랜드.",
+      "heritageLabel": "헤리티지",
+      "lookbookLabel": "시즌 룩북 노트"
     }
   },
   "apacNetwork": {
@@ -310,9 +313,18 @@
       "retailTrends": "리테일 트렌드",
       "brandLaunches": "브랜드 론칭",
       "industry": "산업 동향",
-      "growthStories": "성장 스토리"
+      "growthStories": "성장 스토리",
+      "materialGuides": "소재 가이드"
     },
-    "backToInsights": "전체 인사이트"
+    "backToInsights": "전체 인사이트",
+    "publisherHub": {
+      "eyebrow": "퍼블리셔 & 디렉토리",
+      "directoryCta": "8대 도시 럭셔리 디렉토리 보기",
+      "fashionWeeksCta": "패션위크 바이어 캘린더 보기"
+    },
+    "detail": {
+      "specsHeading": "핵심 기술 기준"
+    }
   },
   "partner": {
     "seoTitle": "파트너십 신청 | Lishishi Showroom",
@@ -388,13 +400,6 @@
       "eyebrow": "COLLABORATE",
       "title": "공유된 장인정신 위에 세우는 전략적 연대.",
       "lead": "정규 홀세일 시즌을 넘어 프라이빗 트렁크 쇼와 문화 캡슐, 프레스 프리뷰를 기획합니다."
-    },
-    "caseStudies": {
-      "seoTitle": "케이스 스터디 | Lishishi Showroom",
-      "seoDescription": "APAC 지역 럭셔리 브랜드 론칭 및 유통 확장 사례.",
-      "eyebrow": "CASE STUDIES",
-      "title": "지속 가능한 수요를 만드는 신중한 론칭.",
-      "lead": "절제된 포지셔닝과 문화적 통찰이 어떻게 장기적 수요로 이어지는지 보여주는 대표 사례입니다."
     }
   },
   "faq": {
@@ -408,5 +413,43 @@
     "title": "요청하신 경로를 찾을 수 없습니다.",
     "body": "쇼룸 메인 화면으로 돌아가 APAC 네트워크와 브랜드 포트폴리오를 살펴보세요.",
     "backHome": "홈으로 돌아가기"
+  },
+  "directory": {
+    "seoTitle": "APAC & 두바이 럭셔리 부티크·백화점 디렉토리 | Lishishi Showroom",
+    "seoDescription": "서울(성수·한남·강남), 도쿄(아오야마·긴자·다이칸야마), 상하이, 싱가포르, 홍콩, 방콕, 시드니, 두바이 핵심 리테일 가이드.",
+    "eyebrow": "럭셔리 리테일 디렉토리",
+    "title": "APAC & 두바이 핵심 럭셔리 도어.",
+    "lead": "주요 백화점과 콘셉트 부티크, 바잉 타이밍, 기후별 머천다이징을 도시별로 정리한 에디토리얼 가이드.",
+    "districtsHeading": "핵심 럭셔리 권역",
+    "institutionsHeading": "대표 백화점 & 콘셉트 공간",
+    "buyingHeading": "홀세일 & 바잉 주기",
+    "climateHeading": "기후 & 머천다이징 노트",
+    "exploreMarket": "시장 허브 보기",
+    "backToDirectory": "디렉토리로 돌아가기",
+    "viewCityGuide": "도시 가이드 보기"
+  },
+  "fashionWeeks": {
+    "seoTitle": "패션위크 & 바이어 캘린더: 파리·밀라노·서울·도쿄·상하이 | Lishishi Showroom",
+    "seoDescription": "파리·밀라노·서울·도쿄·상하이 패션위크의 주요 시즌 일정, 쇼룸 예약 리드타임 및 체크리스트.",
+    "eyebrow": "패션위크 캘린더",
+    "title": "글로벌 런웨이 & 바이어 윈도우.",
+    "lead": "유럽과 아시아 태평양 쇼룸 일정을 한눈에 파악하고 예약과 라인시트를 정교하게 준비하세요.",
+    "filters": {
+      "all": "전체 도시",
+      "europe": "유럽",
+      "apac": "APAC",
+      "allSeasons": "전체 시즌",
+      "aw": "AW 시즌",
+      "ss": "SS 시즌"
+    },
+    "awLabel": "AW 윈도우",
+    "ssLabel": "SS 윈도우",
+    "districtsLabel": "쇼룸 권역",
+    "focusLabel": "쇼룸 특징",
+    "buyersLabel": "주요 바이어",
+    "leadTimeLabel": "예약 리드타임",
+    "tipsLabel": "실무 팁",
+    "checklistEyebrow": "시즌 준비",
+    "checklistHeading": "4단계 바이어 체크리스트"
   }
 };

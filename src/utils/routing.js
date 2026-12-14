@@ -12,11 +12,12 @@ export const BASE_PAGE_PATHS = [
   '/brands',
   '/apac-network',
   '/insights',
+  '/directory',
+  '/fashion-weeks',
   '/partner-with-us',
   '/contact',
   '/retail-partners',
-  '/collaborate',
-  '/case-studies'
+  '/collaborate'
 ];
 
 /**

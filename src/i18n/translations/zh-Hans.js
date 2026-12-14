@@ -1,4 +1,4 @@
-﻿export const zhHans = {
+export const zhHans = {
   "brand": {
     "name": "Lishishi Showroom",
     "shortName": "LISHISHI",
@@ -42,11 +42,12 @@
       "collaborate": "战略协作",
       "contact": "联系我们",
       "insights": "行业洞察",
-      "caseStudies": "精选案例",
       "instagram": "Instagram",
       "linkedin": "LinkedIn",
       "founderStory": "创始人故事",
-      "partnerShort": "合作"
+      "partnerShort": "合作",
+      "directory": "城市指南",
+      "fashionWeeks": "时装周日历"
     },
     "breadcrumbs": {
       "home": "首页"
@@ -253,7 +254,9 @@
       "materialsLabel": "材质与工艺",
       "presenceLabel": "当前亚太布局",
       "relatedEyebrow": "DISCOVER MORE",
-      "relatedHeading": "相关品牌。"
+      "relatedHeading": "相关品牌。",
+      "heritageLabel": "品牌传承",
+      "lookbookLabel": "季度造型亮点"
     }
   },
   "apacNetwork": {
@@ -310,9 +313,18 @@
       "retailTrends": "零售趋势",
       "brandLaunches": "品牌发布",
       "industry": "行业观察",
-      "growthStories": "成长故事"
+      "growthStories": "成长故事",
+      "materialGuides": "面料指南"
     },
-    "backToInsights": "返回全部洞察"
+    "backToInsights": "返回全部洞察",
+    "publisherHub": {
+      "eyebrow": "内容与城市目录",
+      "directoryCta": "探索8城奢侈品零售目录",
+      "fashionWeeksCta": "查看时装周买手日历"
+    },
+    "detail": {
+      "specsHeading": "技术基准"
+    }
   },
   "partner": {
     "seoTitle": "品牌合作申请 | Lishishi Showroom",
@@ -388,13 +400,6 @@
       "eyebrow": "COLLABORATE",
       "title": "立足共同工艺美学的多维战略联盟。",
       "lead": "在常规季度订货之外，Lishishi 在亚太重点城市统筹私人鉴赏、文化限定及品牌预览。"
-    },
-    "caseStudies": {
-      "seoTitle": "精选案例 | Lishishi Showroom",
-      "seoDescription": "西方设计师品牌在亚太市场从零到一的区域落位与成长路径。",
-      "eyebrow": "CASE STUDIES",
-      "title": "兼具声望与生命力的审慎发布。",
-      "lead": "真实的市场进入历程，印证克制选品、文化译介与精准零售通道的长期价值。"
     }
   },
   "faq": {
@@ -408,5 +413,43 @@
     "title": "当前系列暂未收录此页面路径。",
     "body": "请返回展厅首页，继续浏览亚太网络与甄选品牌矩阵。",
     "backHome": "返回首页"
+  },
+  "directory": {
+    "seoTitle": "亚太与迪拜奢侈品买手店及百货目录 | Lishishi Showroom",
+    "seoDescription": "首尔、东京、上海、新加坡、香港、曼谷、悉尼与迪拜核心奢侈品百货与概念店指南。",
+    "eyebrow": "奢侈品零售目录",
+    "title": "亚太与迪拜核心零售矩阵。",
+    "lead": "分城市解析顶级百货、买手店集群、订货周期与气候选品要点。",
+    "districtsHeading": "核心奢侈品商圈",
+    "institutionsHeading": "标杆百货与概念空间",
+    "buyingHeading": "批发与订货节奏",
+    "climateHeading": "气候与货盘建议",
+    "exploreMarket": "进入市场主页",
+    "backToDirectory": "返回城市目录",
+    "viewCityGuide": "阅读城市指南"
+  },
+  "fashionWeeks": {
+    "seoTitle": "时装周与买手日历：巴黎·米兰·首尔·东京·上海 | Lishishi Showroom",
+    "seoDescription": "五大国际时装周常规展厅窗口、预约周期与买手准备清单。",
+    "eyebrow": "时装周日历",
+    "title": "全球秀场与买手窗口。",
+    "lead": "掌握欧洲与亚太核心展厅节奏，提前统筹预约与订货资料。",
+    "filters": {
+      "all": "全部城市",
+      "europe": "欧洲",
+      "apac": "亚太",
+      "allSeasons": "全部季节",
+      "aw": "秋冬",
+      "ss": "春夏"
+    },
+    "awLabel": "秋冬窗口",
+    "ssLabel": "春夏窗口",
+    "districtsLabel": "展厅街区",
+    "focusLabel": "展厅重点",
+    "buyersLabel": "买手画像",
+    "leadTimeLabel": "预约周期",
+    "tipsLabel": "执行建议",
+    "checklistEyebrow": "季前筹备",
+    "checklistHeading": "四步买手清单"
   }
 };
