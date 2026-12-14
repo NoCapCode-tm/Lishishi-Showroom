@@ -1,11 +1,13 @@
 /**
  * Regional SEO, Custom Titles, Descriptions, and Schema.org Metadata
  * Tailors title, description, spatialCoverage, areaServed, and audience per route (/us, /eu, /apac, /uk, /kr, etc.).
+ * Keeps canonical English `countryLabel` for Schema.org entity resolution and uses `titleCountryLabel` for localized <title> display.
  */
 
 export const REGIONAL_SEO_PROFILES = {
   global: {
     countryLabel: 'Global',
+    titleCountryLabel: 'Global',
     regionTag: '',
     areaServed: [
       'South Korea', 'Japan', 'China', 'Hong Kong', 'Taiwan',
@@ -19,6 +21,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   us: {
     countryLabel: 'United States',
+    titleCountryLabel: 'US',
     regionTag: 'United States → APAC',
     areaServed: ['United States', 'South Korea', 'Japan', 'China', 'Singapore', 'Australia'],
     spatialCoverage: 'United States & Asia-Pacific',
@@ -29,6 +32,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   ae: {
     countryLabel: 'United Arab Emirates',
+    titleCountryLabel: 'UAE',
     regionTag: 'UAE & Middle East',
     areaServed: ['United Arab Emirates', 'Saudi Arabia', 'South Korea', 'Singapore', 'Japan'],
     spatialCoverage: 'United Arab Emirates',
@@ -39,6 +43,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   au: {
     countryLabel: 'Australia',
+    titleCountryLabel: 'Australia',
     regionTag: 'Australia · Oceania',
     areaServed: ['Australia', 'New Zealand', 'Singapore', 'South Korea', 'Japan'],
     spatialCoverage: 'Australia',
@@ -49,7 +54,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   kr: {
     countryLabel: 'South Korea',
-    regionTag: 'Seoul Flagship Hub',
+    titleCountryLabel: '한국',
+    regionTag: '서울 플래그십 허브',
     areaServed: ['South Korea', 'Japan', 'China', 'Singapore', 'Asia-Pacific'],
     spatialCoverage: 'Seoul, South Korea',
     titleSuffix: 'Lishishi Showroom Korea · 서울 럭셔리 패션 쇼룸',
@@ -59,7 +65,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   jp: {
     countryLabel: 'Japan',
-    regionTag: 'Japan · Tokyo & Osaka',
+    titleCountryLabel: '日本',
+    regionTag: '日本 · 東京・大阪',
     areaServed: ['Japan', 'South Korea', 'Taiwan', 'Singapore'],
     spatialCoverage: 'Japan',
     titleSuffix: 'Lishishi Showroom Japan · 日本ラグジュアリー展開',
@@ -69,7 +76,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   cn: {
     countryLabel: 'China Mainland',
-    regionTag: 'China · Shanghai & Beijing',
+    titleCountryLabel: '中国',
+    regionTag: '中国 · 上海与北京',
     areaServed: ['China', 'Hong Kong', 'Taiwan', 'South Korea'],
     spatialCoverage: 'China Mainland',
     titleSuffix: 'Lishishi Showroom China · 中国奢侈品零售与品牌代理',
@@ -79,17 +87,19 @@ export const REGIONAL_SEO_PROFILES = {
   },
   hk: {
     countryLabel: 'Hong Kong SAR',
-    regionTag: 'Hong Kong Luxury Hub',
+    titleCountryLabel: '香港',
+    regionTag: '香港奢華時尚樞紐',
     areaServed: ['Hong Kong', 'China', 'Taiwan', 'Singapore'],
     spatialCoverage: 'Hong Kong SAR',
-    titleSuffix: 'Lishishi Showroom Hong Kong · 香港奢華時尚展廳',
+    titleSuffix: 'Lishishi Showroom 香港 · 奢華時尚展廳',
     descriptionPrefix:
-      'Serving Hong Kong SAR luxury department stores, heritage multi-brand retailers, and private client salons with curated Western collections.',
+      '為香港頂級百貨、多元品牌精品店及私人客戶沙龍嚴選歐洲與北美奢華時裝系列，提供專業品牌代理與批發合作。',
     ogLocale: 'zh_HK'
   },
   tw: {
     countryLabel: 'Taiwan',
-    regionTag: 'Taiwan · Taipei',
+    titleCountryLabel: '台灣',
+    regionTag: '台灣 · 台北',
     areaServed: ['Taiwan', 'Hong Kong', 'Japan', 'South Korea'],
     spatialCoverage: 'Taiwan',
     titleSuffix: 'Lishishi Showroom Taiwan · 台灣精品時尚代理',
@@ -99,6 +109,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   sg: {
     countryLabel: 'Singapore',
+    titleCountryLabel: 'Singapore',
     regionTag: 'Singapore · ASEAN Hub',
     areaServed: ['Singapore', 'Malaysia', 'Thailand', 'Indonesia', 'Vietnam', 'Philippines'],
     spatialCoverage: 'Singapore',
@@ -109,6 +120,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   nz: {
     countryLabel: 'New Zealand',
+    titleCountryLabel: 'New Zealand',
     regionTag: 'New Zealand',
     areaServed: ['New Zealand', 'Australia', 'Asia-Pacific'],
     spatialCoverage: 'New Zealand',
@@ -119,6 +131,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   id: {
     countryLabel: 'Indonesia',
+    titleCountryLabel: 'Indonesia',
     regionTag: 'Indonesia · Jakarta & Bali',
     areaServed: ['Indonesia', 'Singapore', 'Malaysia', 'Thailand'],
     spatialCoverage: 'Indonesia',
@@ -129,7 +142,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   th: {
     countryLabel: 'Thailand',
-    regionTag: 'Thailand · Bangkok',
+    titleCountryLabel: 'ประเทศไทย',
+    regionTag: 'ประเทศไทย · กรุงเทพฯ',
     areaServed: ['Thailand', 'Singapore', 'Vietnam', 'Indonesia'],
     spatialCoverage: 'Thailand',
     titleSuffix: 'Lishishi Showroom Thailand · ศูนย์กลางลักชัวรีกรุงเทพฯ',
@@ -139,7 +153,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   vn: {
     countryLabel: 'Vietnam',
-    regionTag: 'Vietnam · Ho Chi Minh & Hanoi',
+    titleCountryLabel: 'Việt Nam',
+    regionTag: 'Việt Nam · TP.HCM & Hà Nội',
     areaServed: ['Vietnam', 'Singapore', 'Thailand'],
     spatialCoverage: 'Vietnam',
     titleSuffix: 'Lishishi Showroom Vietnam · Mạng lưới Xa xỉ APAC',
@@ -149,6 +164,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   my: {
     countryLabel: 'Malaysia',
+    titleCountryLabel: 'Malaysia',
     regionTag: 'Malaysia · Kuala Lumpur',
     areaServed: ['Malaysia', 'Singapore', 'Thailand', 'Indonesia'],
     spatialCoverage: 'Malaysia',
@@ -159,6 +175,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   ph: {
     countryLabel: 'Philippines',
+    titleCountryLabel: 'Philippines',
     regionTag: 'Philippines · Manila',
     areaServed: ['Philippines', 'Singapore', 'Hong Kong'],
     spatialCoverage: 'Philippines',
@@ -169,6 +186,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   in: {
     countryLabel: 'India',
+    titleCountryLabel: 'India',
     regionTag: 'India · Mumbai & New Delhi',
     areaServed: ['India', 'United Arab Emirates', 'Singapore'],
     spatialCoverage: 'India',
@@ -179,6 +197,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   apac: {
     countryLabel: 'Rest of APAC Hub',
+    titleCountryLabel: 'APAC',
     regionTag: 'Pan-APAC Regional Hub',
     areaServed: [
       'South Korea', 'Japan', 'China', 'Hong Kong', 'Taiwan',
@@ -193,6 +212,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   uk: {
     countryLabel: 'United Kingdom',
+    titleCountryLabel: 'UK',
     regionTag: 'United Kingdom → APAC',
     areaServed: ['United Kingdom', 'Ireland', 'South Korea', 'Japan', 'Singapore', 'Australia'],
     spatialCoverage: 'United Kingdom',
@@ -203,6 +223,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   ie: {
     countryLabel: 'Ireland',
+    titleCountryLabel: 'Ireland',
     regionTag: 'Ireland → APAC',
     areaServed: ['Ireland', 'United Kingdom', 'Asia-Pacific'],
     spatialCoverage: 'Ireland',
@@ -213,6 +234,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   fr: {
     countryLabel: 'France',
+    titleCountryLabel: 'France',
     regionTag: 'France · Paris → APAC',
     areaServed: ['France', 'Belgium', 'Switzerland', 'South Korea', 'Japan', 'Singapore'],
     spatialCoverage: 'France',
@@ -223,7 +245,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   de: {
     countryLabel: 'Germany',
-    regionTag: 'Germany → APAC',
+    titleCountryLabel: 'Deutschland',
+    regionTag: 'Deutschland → APAC',
     areaServed: ['Germany', 'Austria', 'Switzerland', 'South Korea', 'Japan', 'China'],
     spatialCoverage: 'Germany',
     titleSuffix: 'Lishishi Showroom Deutschland · APAC-Markteintritt',
@@ -233,7 +256,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   it: {
     countryLabel: 'Italy',
-    regionTag: 'Italy · Milan → APAC',
+    titleCountryLabel: 'Italia',
+    regionTag: 'Italia · Milano → APAC',
     areaServed: ['Italy', 'Switzerland', 'South Korea', 'Japan', 'China', 'Singapore'],
     spatialCoverage: 'Italy',
     titleSuffix: 'Lishishi Showroom Italia · Dal Lusso Italiano all’APAC',
@@ -243,7 +267,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   es: {
     countryLabel: 'Spain',
-    regionTag: 'Spain → APAC',
+    titleCountryLabel: 'España',
+    regionTag: 'España → APAC',
     areaServed: ['Spain', 'Portugal', 'South Korea', 'Japan', 'Singapore'],
     spatialCoverage: 'Spain',
     titleSuffix: 'Lishishi Showroom España · Expansión en Asia-Pacífico',
@@ -253,7 +278,8 @@ export const REGIONAL_SEO_PROFILES = {
   },
   nl: {
     countryLabel: 'Netherlands',
-    regionTag: 'Netherlands → APAC',
+    titleCountryLabel: 'Nederland',
+    regionTag: 'Nederland → APAC',
     areaServed: ['Netherlands', 'Belgium', 'South Korea', 'Japan', 'Australia'],
     spatialCoverage: 'Netherlands',
     titleSuffix: 'Lishishi Showroom Nederland · APAC Luxe Expansie',
@@ -263,27 +289,30 @@ export const REGIONAL_SEO_PROFILES = {
   },
   be: {
     countryLabel: 'Belgium',
-    regionTag: 'Belgium · Antwerp & Brussels → APAC',
+    titleCountryLabel: 'Belgique',
+    regionTag: 'Belgique · Anvers & Bruxelles → APAC',
     areaServed: ['Belgium', 'France', 'Netherlands', 'South Korea', 'Japan'],
     spatialCoverage: 'Belgium',
-    titleSuffix: 'Lishishi Showroom Belgium · Antwerp & Belgian Tailoring in APAC',
+    titleSuffix: 'Lishishi Showroom Belgique · Mode Belge en Asie-Pacifique',
     descriptionPrefix:
-      'Bridging Belgian architectural fashion houses with influential concept stores and department stores across Asia-Pacific.',
+      'Accompagnement des maisons belges et anversoises vers les concept stores et grands magasins de référence en Asie-Pacifique.',
     ogLocale: 'fr_BE'
   },
   ch: {
     countryLabel: 'Switzerland',
-    regionTag: 'Switzerland → APAC',
+    titleCountryLabel: 'Schweiz',
+    regionTag: 'Schweiz → APAC',
     areaServed: ['Switzerland', 'Germany', 'France', 'Italy', 'South Korea', 'Japan'],
     spatialCoverage: 'Switzerland',
-    titleSuffix: 'Lishishi Showroom Switzerland · Luxury Representation APAC',
+    titleSuffix: 'Lishishi Showroom Schweiz · Luxus-Repräsentanz APAC',
     descriptionPrefix:
-      'Multilingual luxury fashion representation connecting Swiss brands with high-calibre retail partners across Asia-Pacific.',
+      'Mehrsprachige Luxusmode-Repräsentanz für Schweizer Modehäuser mit erstklassigen Handelspartnern in 14 Märkten im Raum Asien-Pazifik.',
     ogLocale: 'de_CH'
   },
   at: {
     countryLabel: 'Austria',
-    regionTag: 'Austria → APAC',
+    titleCountryLabel: 'Österreich',
+    regionTag: 'Österreich → APAC',
     areaServed: ['Austria', 'Germany', 'Switzerland', 'Asia-Pacific'],
     spatialCoverage: 'Austria',
     titleSuffix: 'Lishishi Showroom Österreich · APAC Expansion',
@@ -293,6 +322,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   pt: {
     countryLabel: 'Portugal',
+    titleCountryLabel: 'Portugal',
     regionTag: 'Portugal → APAC',
     areaServed: ['Portugal', 'Spain', 'South Korea', 'Japan'],
     spatialCoverage: 'Portugal',
@@ -303,6 +333,7 @@ export const REGIONAL_SEO_PROFILES = {
   },
   eu: {
     countryLabel: 'Rest of Europe Hub',
+    titleCountryLabel: 'Europe',
     regionTag: 'European Luxury → APAC Hub',
     areaServed: [
       'Europe', 'France', 'Italy', 'Germany', 'United Kingdom', 'Belgium',
@@ -316,20 +347,71 @@ export const REGIONAL_SEO_PROFILES = {
   }
 };
 
-export function getRegionalProfile(regionSlug, locale) {
-  const base = REGIONAL_SEO_PROFILES[regionSlug] || REGIONAL_SEO_PROFILES.global;
-  let ogLocale = base.ogLocale;
+/**
+ * Secondary-language overrides for bilingual and multilingual regional routes.
+ * Ensures <title>, meta description, og:locale, and regional hero copy always match the active locale.
+ */
+export const REGIONAL_LOCALE_OVERRIDES = {
+  'ae:ar': {
+    titleCountryLabel: 'الإمارات',
+    regionTag: 'الإمارات والشرق الأوسط',
+    titleSuffix: 'Lishishi Showroom الإمارات · تمثيل الأزياء الفاخرة',
+    descriptionPrefix:
+      'تمثيل الأزياء الفاخرة ومواعيد التجزئة الخاصة والتنسيق الإقليمي للعلامات بين دبي وأبوظبي وآسيا والمحيط الهادئ.',
+    ogLocale: 'ar_AE'
+  },
+  'hk:en': {
+    titleCountryLabel: 'Hong Kong',
+    regionTag: 'Hong Kong Luxury Hub',
+    titleSuffix: 'Lishishi Showroom Hong Kong · Luxury Fashion Showroom',
+    descriptionPrefix:
+      'Serving Hong Kong SAR luxury department stores, heritage multi-brand retailers, and private client salons with curated Western collections.',
+    ogLocale: 'en_HK'
+  },
+  'sg:zh-Hans': {
+    titleCountryLabel: '新加坡',
+    regionTag: '新加坡 · 东盟枢纽',
+    titleSuffix: 'Lishishi Showroom 新加坡 · 东南亚奢侈品时尚枢纽',
+    descriptionPrefix:
+      '立足新加坡的区域奢侈品展厅伙伴，连接欧洲度假时装与剪裁品牌及新加坡与东盟旗舰零售目的地。',
+    ogLocale: 'zh_SG'
+  },
+  'be:nl': {
+    titleCountryLabel: 'België',
+    regionTag: 'België · Antwerpen & Brussel → APAC',
+    titleSuffix: 'Lishishi Showroom België · Belgische Mode in APAC',
+    descriptionPrefix:
+      'Vertegenwoordiging voor Belgische en Antwerpse architecturale modehuizen bij toonaangevende conceptstores en warenhuizen in Azië-Pacific.',
+    ogLocale: 'nl_BE'
+  },
+  'ch:fr': {
+    titleCountryLabel: 'Suisse',
+    regionTag: 'Suisse → APAC',
+    titleSuffix: 'Lishishi Showroom Suisse · Représentation de Luxe APAC',
+    descriptionPrefix:
+      'Représentation multilingue de maisons suisses de luxe auprès des meilleurs partenaires retail dans 14 marchés d’Asie-Pacifique.',
+    ogLocale: 'fr_CH'
+  },
+  'ch:it': {
+    titleCountryLabel: 'Svizzera',
+    regionTag: 'Svizzera → APAC',
+    titleSuffix: 'Lishishi Showroom Svizzera · Rappresentanza di Lusso APAC',
+    descriptionPrefix:
+      'Rappresentanza multilingue per le maison svizzere del lusso con partner retail d’eccellenza in 14 mercati dell’Asia-Pacifico.',
+    ogLocale: 'it_CH'
+  }
+};
 
-  if (regionSlug === 'ae' && locale === 'ar') ogLocale = 'ar_AE';
-  if (regionSlug === 'hk' && locale === 'en') ogLocale = 'en_HK';
-  if (regionSlug === 'sg' && locale === 'zh-Hans') ogLocale = 'zh_SG';
-  if (regionSlug === 'be' && locale === 'nl') ogLocale = 'nl_BE';
-  if (regionSlug === 'ch' && locale === 'fr') ogLocale = 'fr_CH';
-  if (regionSlug === 'ch' && locale === 'it') ogLocale = 'it_CH';
+export function getRegionalProfile(regionSlug, locale) {
+  const slug = regionSlug || 'global';
+  const base = REGIONAL_SEO_PROFILES[slug] || REGIONAL_SEO_PROFILES.global;
+  const override = REGIONAL_LOCALE_OVERRIDES[`${slug}:${locale}`] || {};
 
   return {
     ...base,
-    regionSlug: regionSlug || 'global',
-    ogLocale
+    ...override,
+    regionSlug: slug,
+    titleCountryLabel: override.titleCountryLabel || base.titleCountryLabel || base.countryLabel,
+    ogLocale: override.ogLocale || base.ogLocale
   };
 }

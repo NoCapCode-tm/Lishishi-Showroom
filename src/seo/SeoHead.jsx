@@ -46,6 +46,32 @@ export function resolveOgImage(imageKey = 'homeHero') {
     : { url: '', alt: 'Lishishi Showroom' };
 }
 
+function stripBrandFromTitle(rawTitle = '') {
+  const segments = rawTitle
+    .split(/\s*(?:\||—)\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  const withoutBrand = segments.filter(
+    (part) => !/^lishishi showroom$/i.test(part)
+  );
+
+  const cleaned = withoutBrand
+    .map((part) =>
+      part
+        .replace(/\s*[-—·|]\s*lishishi showroom$/i, '')
+        .replace(/^lishishi showroom\s*[-—·|]\s*/i, '')
+        .replace(/\s+brands$/i, (m) => (part.toLowerCase().includes('lishishi showroom') ? '' : m))
+        .replace(/\blishishi showroom\b/gi, '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/^[-—·|:\s]+|[-—·|:\s]+$/g, '')
+        .trim()
+    )
+    .filter(Boolean);
+
+  return cleaned.length > 0 ? cleaned.join(' | ') : rawTitle.trim();
+}
+
 export function SeoHead({
   title,
   description,
@@ -70,16 +96,17 @@ export function SeoHead({
   }, []);
 
   const isRegionalRoute = regionSlug && regionSlug !== 'global';
+  const regionDisplayLabel = regionProfile.titleCountryLabel || regionProfile.countryLabel;
 
   const resolvedTitle = isRegionalRoute
     ? basePath === '/'
       ? `${regionProfile.titleSuffix}`
-      : `${title.replace(/\s*\|\s*Lishishi Showroom$/i, '')} | ${regionProfile.countryLabel} · Lishishi Showroom`
+      : `${stripBrandFromTitle(title)} | ${regionDisplayLabel} · Lishishi Showroom`
     : title;
 
   const resolvedDescription =
-    isRegionalRoute && regionProfile.descriptionPrefix
-      ? `${regionProfile.descriptionPrefix} ${description}`
+    isRegionalRoute && basePath === '/' && regionProfile.descriptionPrefix
+      ? regionProfile.descriptionPrefix
       : description;
 
   const relativeCanonical = buildPathWithPrefix(basePath, prefix);
