@@ -5,25 +5,25 @@
 export const MEDIA_REGISTRY = {
   homeLandingHero: {
     stem: 'home-landing-hero',
-    aspectRatio: '16 / 9',
+    aspectRatio: '3069 / 1304',
     alt: 'Black and white editorial side profile portrait in black turtleneck',
     designRef: 'Home Page — Full-Bleed B&W Hero'
   },
   homeServiceRepresentation: {
     stem: 'home-service-representation',
-    aspectRatio: '4 / 5',
+    aspectRatio: '819 / 1140',
     alt: 'Motion-blurred fashion gallery portrait representing brand stewardship',
     designRef: 'Home Page — Brand Representation Card'
   },
   homeSlideMaisonViure: {
     stem: 'home-slide-maison-viure',
-    aspectRatio: '16 / 9',
+    aspectRatio: '3072 / 1720',
     alt: 'Maison Viure glacier-blue resort gown overlooking sunlit coastal water',
     designRef: 'Home Page — Maison Viure Showcase Slide'
   },
   homeSlideLishishiCashmere: {
     stem: 'home-slide-lishishi-cashmere',
-    aspectRatio: '16 / 9',
+    aspectRatio: '3072 / 1720',
     alt: 'Woman standing beside horse in cream cashmere knitwear against mountain valley',
     designRef: 'Home Page — Lishishi Cashmere Showcase Slide'
   },

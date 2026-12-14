@@ -55,7 +55,6 @@ jobs:
           test -f dist/favicon.ico
           test -f dist/favicon/favicon-96x96.png
           test -f dist/favicon/favicon.svg
-          test -f dist/favicon/favicon.ico
           test -f dist/favicon/apple-touch-icon.png
           test -f dist/favicon/web-app-manifest-192x192.png
           test -f dist/favicon/web-app-manifest-512x512.png

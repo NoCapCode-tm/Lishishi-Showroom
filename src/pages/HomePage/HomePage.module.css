@@ -2,7 +2,7 @@
 .heroSection {
   position: relative;
   width: 100%;
-  min-height: clamp(460px, 56vw, 68rem);
+  min-height: clamp(420px, 42.5vw, 66rem);
   display: flex;
   align-items: flex-end;
   background-color: #151515;

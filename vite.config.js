@@ -39,10 +39,29 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          gsap: ['gsap', '@gsap/react'],
-          'world-map': ['dotted-map/without-countries', 'proj4']
+        manualChunks(id) {
+          if (id.includes('/src/i18n/translations/')) {
+            return 'i18n';
+          }
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/react-router-dom/') ||
+            id.includes('/node_modules/react-helmet-async/')
+          ) {
+            return 'react';
+          }
+          if (id.includes('/node_modules/gsap/') || id.includes('/node_modules/@gsap/')) {
+            return 'gsap';
+          }
+          if (
+            id.includes('/node_modules/dotted-map/') ||
+            id.includes('/node_modules/proj4/') ||
+            id.includes('/src/data/worldMap.json')
+          ) {
+            return 'world-map';
+          }
+          return undefined;
         }
       }
     }
