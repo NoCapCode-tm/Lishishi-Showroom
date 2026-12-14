@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
@@ -26,7 +26,7 @@ export function PartnerPage() {
   const partnerFaqs = getLocalizedFaqs('partner', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
-
+  const [countries, setCountries] = useState([]);
   const initialBrandRef = sanitizeSingleLine(searchParams.get('brand') || searchParams.get('service') || '', 80);
 
   const [form, setForm] = useState({
@@ -47,6 +47,32 @@ export function PartnerPage() {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
+
+  useEffect(() => {
+    fetch(
+      'https://countries.dev/countries?fields=name,alpha2Code,flag&sort=name'
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        setCountries(data);
+  
+        if (marketParam) {
+          const matched = data.find(
+            (country) =>
+              country.name.toLowerCase() === marketParam.toLowerCase() ||
+              country.alpha2Code.toLowerCase() === marketParam.toLowerCase()
+          );
+  
+          if (matched) {
+            setForm((prev) => ({
+              ...prev,
+              country: matched.name,
+            }));
+          }
+        }
+      })
+      .catch((err) => console.error('Country API error:', err));
+  }, []);
 
   const handleSubmit = async(e) => {
     e.preventDefault();
@@ -246,15 +272,21 @@ export function PartnerPage() {
                   <label htmlFor="p-country" className={styles.label}>
                     {t('partner.formSection.fields.country')}
                   </label>
-                  <input
-                    id="p-country"
+                  <select
+                    id="c-country"
                     name="country"
-                    type="text"
-                    maxLength={80}
                     value={form.country}
                     onChange={handleChange}
                     className={styles.input}
-                  />
+                  >
+                    <option value="">Select Country</option>
+                  
+                    {countries.map((country) => (
+                      <option key={country.alpha2Code} value={country.name}>
+                        {country.flag} {country.name}
+                      </option>
+                    ))}
+                                    </select>
                 </div>
                 <div className={styles.fieldGroup}>
                   <label htmlFor="p-category" className={styles.label}>
