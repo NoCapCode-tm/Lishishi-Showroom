@@ -7,7 +7,19 @@ export const MEDIA_REGISTRY = {
     stem: 'home-landing-hero',
     aspectRatio: '3069 / 1304',
     alt: 'Black and white editorial side profile portrait in black turtleneck',
-    designRef: 'Home Page — Full-Bleed B&W Hero'
+    designRef: 'Home Page — Full-Bleed Hero Slide 1'
+  },
+  homeLandingHero2: {
+    stem: 'home-landing-hero-2',
+    aspectRatio: '3069 / 1304',
+    alt: 'Lishishi Showroom editorial campaign hero visual 2',
+    designRef: 'Home Page — Full-Bleed Hero Slide 2'
+  },
+  homeLandingHero3: {
+    stem: 'home-landing-hero-3',
+    aspectRatio: '3069 / 1304',
+    alt: 'Lishishi Showroom editorial campaign hero visual 3',
+    designRef: 'Home Page — Full-Bleed Hero Slide 3'
   },
   homeServiceRepresentation: {
     stem: 'home-service-representation',

@@ -1,12 +1,20 @@
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useGSAP } from '@gsap/react';
+import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { PAGE_FAQS } from '../../data/faqs';
+import { MEDIA_REGISTRY } from '../../data/media';
+import availableAssets from '../../data/availableAssets.json';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { BrandShowcaseSlider } from '../../components/home/BrandShowcaseSlider';
 import { ArrowRight, ArrowUpRight, LishishiLogoMark } from '../../components/common/ArrowIcon';
 import styles from './HomePage.module.css';
+
+const HERO_MEDIA_KEYS = ['homeLandingHero', 'homeLandingHero2', 'homeLandingHero3'];
+const HERO_INTERVAL_MS = 5500;
 
 const SERVICE_CARD_MEDIA = [
   { key: 'homeServiceRepresentation', aspectRatio: '4 / 5', objectPosition: 'center 20%' },
@@ -18,6 +26,42 @@ export function HomePage() {
   const { t, regionSlug, regionProfile, toLocalizedPath } = useI18n();
   const marketCards = t('landing.marketEntry.cards');
   const showcaseSlides = t('landing.showcase.slides');
+  const heroRef = useRef(null);
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  const activeHeroKeys = useMemo(() => {
+    const available = HERO_MEDIA_KEYS.filter((key) => {
+      const stem = MEDIA_REGISTRY[key]?.stem;
+      return Boolean(stem && availableAssets[stem]);
+    });
+    return available.length ? available : ['homeLandingHero'];
+  }, []);
+
+  useEffect(() => {
+    if (activeHeroKeys.length <= 1 || heroPaused || prefersReducedMotion()) return undefined;
+    const timer = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % activeHeroKeys.length);
+    }, HERO_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [activeHeroKeys.length, heroPaused]);
+
+  useGSAP(
+    () => {
+      if (!heroRef.current || prefersReducedMotion() || activeHeroKeys.length <= 1) return;
+      const activeLayer = heroRef.current.querySelector(
+        `[data-hero-slide="${heroIndex}"]`
+      );
+      if (activeLayer) {
+        gsap.fromTo(
+          activeLayer,
+          { scale: 1.045 },
+          { scale: 1, duration: 1.6, ease: 'power2.out', overwrite: 'auto' }
+        );
+      }
+    },
+    { scope: heroRef, dependencies: [heroIndex, activeHeroKeys.length] }
+  );
 
   const breadcrumbs = [{ name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') }];
 
@@ -48,47 +92,103 @@ export function HomePage() {
         relatedPaths={['/about', '/about/founder', '/services', '/brands', '/apac-network', '/partner-with-us']}
       />
 
-      {/* Section 1: Full-Bleed B&W Editorial Hero */}
+      {/* Section 1: Full-Bleed Auto-Shuffling Hero (Images Only, Static Text) */}
       <SectionIndex
         id="home-hero"
         name={t('landing.hero.title')}
         labelledBy="home-hero-title"
         className={styles.heroSection}
       >
-        <div className={styles.heroBg}>
-          <EditorialImage
-            mediaKey="homeLandingHero"
-            aspectRatio="16 / 9"
-            tone="charcoal"
-            objectPosition="center 22%"
-            priority
-            showSlotHint={false}
-          />
-        </div>
-        <div className={styles.heroScrim} aria-hidden="true" />
+        <div
+          ref={heroRef}
+          className={styles.heroStage}
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+          onFocusCapture={() => setHeroPaused(true)}
+          onBlurCapture={() => setHeroPaused(false)}
+        >
+          <div className={styles.heroBg} aria-hidden="true">
+            {activeHeroKeys.map((mediaKey, idx) => {
+              const isActive = idx === heroIndex;
+              return (
+                <div
+                  key={mediaKey}
+                  data-hero-slide={idx}
+                  className={`${styles.heroSlideLayer} ${
+                    isActive ? styles.heroSlideActive : ''
+                  }`}
+                >
+                  <EditorialImage
+                    mediaKey={mediaKey}
+                    aspectRatio="3069 / 1304"
+                    tone="charcoal"
+                    objectPosition="center 22%"
+                    priority={idx === 0}
+                    showSlotHint={false}
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <div className={styles.heroScrim} aria-hidden="true" />
 
-        <div className={`container ${styles.heroOverlay}`}>
-          <div className={styles.heroBottomRow}>
-            <div className={styles.heroCopy} data-gsap="hero">
-              <h1 id="home-hero-title" className={`serifHeading ${styles.heroTitle}`}>
-                {t('landing.hero.title')}
-              </h1>
-              <p className={styles.heroSubtitle} data-speakable="true">
-                {heroSubtitle}
-              </p>
-            </div>
+          <div className={`container ${styles.heroOverlay}`}>
+            <div className={styles.heroBottomRow}>
+              <div className={styles.heroCopy} data-gsap="hero">
+                <h1 id="home-hero-title" className={`serifHeading ${styles.heroTitle}`}>
+                  {t('landing.hero.title')}
+                </h1>
+                <p className={styles.heroSubtitle} data-speakable="true">
+                  {heroSubtitle}
+                </p>
+              </div>
 
-            <div className={styles.heroActions} data-gsap="hero">
-              <Link to={toLocalizedPath('/partner-with-us')} className={styles.heroPrimaryBtn}>
-                <span>{t('cta.partnerWithUs')}</span>
-                <ArrowRight size={13} />
-              </Link>
-              <Link to={toLocalizedPath('/about')} className={styles.heroSecondaryLink}>
-                <span>{t('cta.discoverMore')}</span>
-                <ArrowUpRight size={12} />
-              </Link>
+              <div className={styles.heroActions} data-gsap="hero">
+                <Link to={toLocalizedPath('/partner-with-us')} className={styles.heroPrimaryBtn}>
+                  <span>{t('cta.partnerWithUs')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+                <Link to={toLocalizedPath('/about')} className={styles.heroSecondaryLink}>
+                  <span>{t('cta.discoverMore')}</span>
+                  <ArrowUpRight size={12} />
+                </Link>
+              </div>
             </div>
           </div>
+
+          {activeHeroKeys.length > 1 && (
+            <div className={styles.heroDots} role="tablist" aria-label="Hero images">
+              {activeHeroKeys.map((key, idx) => {
+                const isSelected = idx === heroIndex;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={`Slide ${idx + 1}`}
+                    onClick={() => setHeroIndex(idx)}
+                    className={`${styles.heroDotBtn} ${
+                      isSelected ? styles.heroDotActive : ''
+                    }`}
+                  >
+                    <span className={styles.heroDotTrack} aria-hidden="true">
+                      <span
+                        key={`${key}-${heroIndex}-${heroPaused}`}
+                        className={`${styles.heroDotFill} ${
+                          isSelected && !heroPaused && !prefersReducedMotion()
+                            ? styles.heroDotRunning
+                            : isSelected
+                            ? styles.heroDotStatic
+                            : ''
+                        }`}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </SectionIndex>
 
