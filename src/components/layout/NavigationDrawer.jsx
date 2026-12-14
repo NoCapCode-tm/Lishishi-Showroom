@@ -81,6 +81,7 @@ export function NavigationDrawer({ isOpen, initialTab = 'menu', onClose }) {
   ];
 
   const secondaryLinks = [
+    { label: t('nav.links.founderStory'), to: '/about/founder' },
     { label: t('nav.links.retailPartners'), to: '/retail-partners' },
     { label: t('nav.links.collaborate'), to: '/collaborate' },
     { label: t('nav.links.caseStudies'), to: '/case-studies' }

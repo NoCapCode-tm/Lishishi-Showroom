@@ -22,6 +22,7 @@ export const en = {
     links: {
       home: 'Home',
       about: 'About',
+      founderStory: 'Founder Story',
       services: 'Services',
       brands: 'Brands',
       apacNetwork: 'APAC Network',
@@ -53,7 +54,93 @@ export const en = {
     servicesHeading: 'Tell us where you want your brand to go next.',
     brandsHeading: 'A selective portfolio, built for regional relevance.',
     insightsHeading: 'Perspective creates better market decisions.',
-    brandWholesale: 'Wholesale enquiries for {{brand}}.'
+    brandWholesale: 'Wholesale enquiries for {{brand}}.',
+    discoverMore: 'DISCOVER MORE',
+    viewBrand: 'VIEW BRAND'
+  },
+  landing: {
+    seoTitle: 'Lishishi Showroom | Bridging Global Fashion Houses with the APAC Luxury Market',
+    seoDescription:
+      'Independent Seoul-based luxury fashion showroom connecting European and North American fashion houses with premier retail partners across 14 Asia-Pacific markets.',
+    hero: {
+      title: 'Bridging Global Fashion Houses with the APAC Luxury Market',
+      subtitle:
+        'An independent Seoul showroom connecting European and North American luxury houses with premier Asia-Pacific retail.'
+    },
+    gateway: {
+      eyebrow: 'THE SHOWROOM',
+      heading: 'A Strategic Gateway to APAC',
+      p1: 'Lishishi Showroom is an independent fashion representation practice bridging European and North American luxury houses with Asia-Pacific’s most discerning department stores, concept boutiques, and private client salons.',
+      p2: 'Anchored in Seoul and active across fourteen markets, we align heritage storytelling with local commercial precision so collections resonate without diluting brand equity.',
+      mediaCaption: 'SEOUL SHOWROOM · BY APPOINTMENT',
+      linkLabel: 'DISCOVER MORE'
+    },
+    marketEntry: {
+      eyebrow: 'CAPABILITIES',
+      heading: 'Market Entry, Considered.',
+      intro:
+        'Thoughtful commercial structure guiding luxury labels from initial positioning through enduring regional growth.',
+      cards: [
+        {
+          id: 'representation',
+          num: '01',
+          category: 'REPRESENTATION',
+          title: 'Brand Representation',
+          description: 'Acting as the trusted in-market voice protecting brand codes, image and seasonal storytelling.'
+        },
+        {
+          id: 'wholesale',
+          num: '02',
+          category: 'WHOLESALE',
+          title: 'Distribution & Wholesale',
+          description: 'Disciplined seasonal sell-in, order architecture and placement across premier APAC doors.'
+        },
+        {
+          id: 'expansion',
+          num: '03',
+          category: 'STRATEGY',
+          title: 'Market Expansion',
+          description: 'Phased country-by-country growth shaped around cultural readiness and long-term desirability.'
+        }
+      ]
+    },
+    showcase: {
+      sectionName: 'Featured Portfolio Showcase',
+      slides: [
+        {
+          slug: 'maison-viure',
+          mediaKey: 'homeSlideMaisonViure',
+          eyebrow: 'FEATURED HOUSE · RESORTWEAR',
+          title: 'Maison Viure',
+          subtitle: 'Parisian sensitivity translated into luminous coastal fluidity.',
+          body: 'Sculpted silk organza, fine lace and unhurried silhouettes crafted for warm-climate flagship boutiques and evening destinations across Asia-Pacific.',
+          to: '/brands/maison-viure'
+        },
+        {
+          slug: 'lishishi-cashmere',
+          mediaKey: 'homeSlideLishishiCashmere',
+          eyebrow: 'THE ART OF PURE CASHMERE.',
+          title: 'Lishishi Cashmere',
+          subtitle: 'Born from Mongolian Cashmere. Perfected by Italian Craftsmanship.',
+          body: 'Unrivaled softness meets impeccable tailoring. Lishishi Cashmere redefines modern sophistication through rare raw materials and authentic Italian craftsmanship.',
+          to: '/brands/lishishi-cashmere'
+        }
+      ]
+    },
+    founder: {
+      eyebrow: 'FOUNDER & HERITAGE',
+      heading: 'Built on Luxury Industry Expertise',
+      caption: 'ASHLEE YOON · FOUNDER & DIRECTOR',
+      body: 'Founded by Ashlee Yoon with luxury retail and wholesale foundations across Gucci, Valentino, and 247 Showroom Milan, Lishishi Showroom brings firsthand maison rigor to Asia-Pacific expansion.',
+      note: 'Independent representation, cultural fluency and enduring buyer trust across 14 markets.',
+      linkLabel: 'READ FOUNDER STORY'
+    },
+    cta: {
+      eyebrow: 'BEGIN A CONVERSATION',
+      heading: 'Looking to Expand Into APAC?',
+      body: 'We partner with discerning global luxury houses seeking considered, enduring growth across Asia-Pacific.',
+      buttonLabel: 'PARTNER WITH US'
+    }
   },
   home: {
     seoTitle: 'Lishishi Showroom | Connecting Western Luxury Brands with APAC Retail Excellence',

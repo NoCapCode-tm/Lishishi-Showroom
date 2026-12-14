@@ -1,17 +1,17 @@
+import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { BASE_DOMAIN } from '../../i18n/locales';
 import { PAGE_FAQS } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
+import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './AboutPage.module.css';
 
 export function AboutPage() {
-  const { t, toLocalizedPath } = useI18n();
-  const milestones = t('about.milestones');
+  const { t, regionSlug, regionProfile, toLocalizedPath } = useI18n();
 
   const breadcrumbs = [
     { name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') },
@@ -19,139 +19,152 @@ export function AboutPage() {
   ];
 
   const relatedLinks = [
+    { label: t('nav.links.founderStory'), to: '/about/founder' },
     { label: t('nav.links.services'), to: '/services' },
     { label: t('nav.links.brands'), to: '/brands' },
-    { label: t('nav.links.apacNetwork'), to: '/apac-network' },
-    { label: t('nav.links.contact'), to: '/contact' }
+    { label: t('nav.links.apacNetwork'), to: '/apac-network' }
   ];
 
   const sections = [
-    { id: 'about-hero', name: t('about.hero.title') },
-    { id: 'about-biography', name: t('about.biography.heading') },
-    { id: 'about-milestones', name: t('about.biography.eyebrow') },
-    { id: 'about-philosophy', name: t('about.philosophy.eyebrow') },
+    { id: 'about-hero', name: t('home.hero.title') },
+    { id: 'about-approach', name: t('home.approach.heading') },
+    { id: 'about-network', name: t('home.networkBand.heading') },
+    { id: 'about-founder', name: t('home.founderBand.heading') },
     { id: 'about-related', name: t('nav.exploreHeading') },
     { id: 'about-cta', name: t('cta.homeHeading') }
   ];
 
-  const founderSchema = {
-    '@type': 'Person',
-    '@id': `${BASE_DOMAIN}/about#founder`,
-    name: 'Ashlee Yoon',
-    jobTitle: 'Founder & Director',
-    email: 'ashlee.yoon@lishishishowroom.com',
-    worksFor: { '@id': `${BASE_DOMAIN}/#organization` },
-    description: t('about.biography.lead')
-  };
+  const heroEyebrow =
+    regionSlug !== 'global' && regionProfile?.regionTag
+      ? `${t('home.hero.eyebrow')} · ${regionProfile.regionTag}`
+      : t('home.hero.eyebrow');
+
+  const heroCaption =
+    regionSlug !== 'global' && regionProfile?.descriptionPrefix
+      ? regionProfile.descriptionPrefix
+      : t('home.hero.caption');
 
   return (
     <>
       <SeoHead
-        title={t('about.seoTitle')}
-        description={t('about.seoDescription')}
+        title={`${t('nav.links.about')} | ${t('home.seoTitle')}`}
+        description={t('home.seoDescription')}
         pageType="AboutPage"
-        imageKey="aboutHero"
+        imageKey="homeHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
         faqs={PAGE_FAQS.about}
         relatedPaths={relatedLinks.map((l) => l.to)}
-        extraSchemas={[founderSchema]}
       />
 
       <div className="container">
         <Breadcrumb items={breadcrumbs} />
       </div>
 
-      {/* Hero Full-Bleed Editorial Study */}
-      <SectionIndex id="about-hero" name={t('about.hero.title')} labelledBy="about-hero-title" className={styles.heroSection}>
-        <div className={styles.heroMedia}>
-          <EditorialImage
-            mediaKey="aboutHero"
-            aspectRatio="3069 / 1304"
-            tone="charcoal"
-            objectPosition="center top"
-            priority
-            parallax
-          />
-          <div className={styles.heroScrim} />
-        </div>
-        <div className={styles.heroOverlay}>
-          <div className="container">
-            <p className={`eyebrow ${styles.heroEyebrow}`} data-gsap="hero">
-              {t('about.hero.eyebrow')}
-            </p>
+      {/* Section 1: Seamless Editorial Hero */}
+      <SectionIndex id="about-hero" name={t('home.hero.title')} labelledBy="about-hero-title" className={styles.heroSection}>
+        <div className={styles.heroStage}>
+          <div className={`container ${styles.heroTitleWrap}`}>
             <h1 id="about-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
-              {t('about.hero.title')}
+              {t('home.hero.title')}
             </h1>
+          </div>
+
+          <div className={styles.heroMediaOuter}>
+            <div className={styles.heroMediaInner}>
+              <EditorialImage
+                mediaKey="homeHero"
+                aspectRatio="2.02 / 1"
+                transparentBg
+                objectFit="contain"
+                objectPosition="bottom center"
+                priority
+              />
+            </div>
+          </div>
+
+          <div className={`container ${styles.heroCaptionRow}`}>
+            <div className={styles.heroCaption} data-gsap="hero">
+              <p className="eyebrow">{heroEyebrow}</p>
+              <p className={styles.heroSubcopy} data-speakable="true">
+                {heroCaption}
+              </p>
+            </div>
           </div>
         </div>
       </SectionIndex>
 
-      {/* Biography 3-Column Editorial Band */}
-      <SectionIndex id="about-biography" name={t('about.biography.heading')} labelledBy="about-bio-title" className={styles.bioSection}>
+      {/* Section 2: Our Approach */}
+      <SectionIndex id="about-approach" name={t('home.approach.heading')} labelledBy="about-approach-title" className={styles.approachSection}>
         <div className="container">
-          <div className={styles.bioGrid}>
-            <div className={styles.bioLabelCol} data-gsap="reveal">
-              <p className="eyebrow">{t('about.biography.eyebrow')}</p>
+          <div className={styles.approachGrid}>
+            <div className={styles.approachMediaCol} data-gsap="reveal">
+              <EditorialImage mediaKey="homeApproach" aspectRatio="1276 / 1360" tone="light" parallax />
+              <p className={`eyebrow ${styles.mediaCaption}`}>{t('home.approach.mediaCaption')}</p>
             </div>
 
-            <div className={styles.bioHeadingCol} data-gsap="reveal">
-              <h2 id="about-bio-title" className={`serifHeading ${styles.bioHeading}`}>
-                {t('about.biography.heading')}
+            <div className={styles.approachCopyCol} data-gsap="reveal">
+              <p className="eyebrow">{t('home.approach.eyebrow')}</p>
+              <h2 id="about-approach-title" className={`serifHeading ${styles.sectionHeading}`}>
+                {t('home.approach.heading')}
+              </h2>
+              <p className={styles.bodyText} data-speakable="true">{t('home.approach.p1')}</p>
+              <p className={styles.bodyText}>{t('home.approach.p2')}</p>
+              <div className={styles.linkWrap}>
+                <Link to={toLocalizedPath('/services')} className="editorialLink">
+                  <span>{t('cta.exploreServices')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionIndex>
+
+      {/* Section 3: The APAC Network Stone Band */}
+      <SectionIndex id="about-network" name={t('home.networkBand.heading')} labelledBy="about-network-title" className={styles.networkSection}>
+        <div className="container">
+          <div className={styles.networkGrid}>
+            <div className={styles.networkLeft} data-gsap="reveal">
+              <p className="eyebrow">{t('home.networkBand.eyebrow')}</p>
+              <h2 id="about-network-title" className={`serifHeading ${styles.sectionHeadingLarge}`}>
+                {t('home.networkBand.heading')}
               </h2>
             </div>
 
-            <div className={styles.bioCopyCol} data-gsap="reveal">
-              <p className={styles.bioLead} data-speakable="true">
-                {t('about.biography.lead')}
-              </p>
-              <p className={styles.bioBody}>{t('about.biography.p1')}</p>
-              <p className={styles.bioBody}>{t('about.biography.p2')}</p>
-              <p className={styles.bioBody}>{t('about.biography.p3')}</p>
+            <div className={styles.networkRight} data-gsap="reveal">
+              <p className={styles.bodyText} data-speakable="true">{t('home.networkBand.body')}</p>
+              <div className={styles.linkWrap}>
+                <Link to={toLocalizedPath('/apac-network')} className="editorialLink">
+                  <span>{t('cta.exploreNetwork')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </SectionIndex>
 
-      {/* 4-Column Milestone Strip */}
-      <SectionIndex id="about-milestones" name="Milestones" labelledBy="about-milestones-label" className={styles.milestoneSection}>
+      {/* Section 4: Founder Story Preview */}
+      <SectionIndex id="about-founder" name={t('home.founderBand.heading')} labelledBy="about-founder-title" className={styles.founderSection}>
         <div className="container">
-          <span id="about-milestones-label" className="eyebrow" style={{ display: 'none' }}>
-            Milestones
-          </span>
-          <div className={styles.milestoneGrid} data-gsap="stagger">
-            {Array.isArray(milestones) &&
-              milestones.map((item) => (
-                <article key={item.num} className={styles.milestoneCard} data-gsap-item>
-                  <div className={styles.milestoneRule} data-gsap="line" />
-                  <p className={styles.milestoneNum}>{item.num}</p>
-                  <h3 className={`serifHeading ${styles.milestoneTitle}`}>{item.title}</h3>
-                  <p className={styles.milestoneBody}>{item.body}</p>
-                </article>
-              ))}
-          </div>
-        </div>
-      </SectionIndex>
-
-      {/* Asymmetric Gallery + Philosophy Quote */}
-      <SectionIndex id="about-philosophy" name={t('about.philosophy.eyebrow')} labelledBy="about-philosophy-label" className={styles.philosophySection}>
-        <div className="container">
-          <div className={styles.philosophyGrid}>
-            <div className={styles.galleryPrimary} data-gsap="reveal">
-              <EditorialImage mediaKey="aboutStudioMain" aspectRatio="995 / 1200" tone="light" parallax />
+          <div className={styles.founderGrid}>
+            <div className={styles.founderCopyCol} data-gsap="reveal">
+              <p className="eyebrow">{t('home.founderBand.eyebrow')}</p>
+              <h2 id="about-founder-title" className={`serifHeading ${styles.sectionHeadingLarge}`}>
+                {t('home.founderBand.heading')}
+              </h2>
+              <p className={styles.bodyText} data-speakable="true">{t('home.founderBand.body')}</p>
+              <div className={styles.linkWrap}>
+                <Link to={toLocalizedPath('/about/founder')} className="editorialLink">
+                  <span>{t('cta.readFounderStory')}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
             </div>
 
-            <div className={styles.gallerySecondary} data-gsap="reveal">
-              <EditorialImage mediaKey="aboutStudioSecondary" aspectRatio="697 / 860" tone="stone" parallax />
-            </div>
-
-            <div className={styles.quoteCol} data-gsap="reveal">
-              <p id="about-philosophy-label" className="eyebrow">
-                {t('about.philosophy.eyebrow')}
-              </p>
-              <blockquote className={`serifQuote ${styles.quote}`} data-speakable="true">
-                {t('about.philosophy.quote')}
-              </blockquote>
+            <div className={styles.founderMediaCol} data-gsap="reveal">
+              <EditorialImage mediaKey="homeFounderPortrait" aspectRatio="1 / 1" tone="stone" parallax />
             </div>
           </div>
         </div>
@@ -160,13 +173,13 @@ export function AboutPage() {
       {/* Contextual Referring Links */}
       <RelatedPages id="about-related" links={relatedLinks} />
 
-      {/* Group CTA Strip */}
+      {/* Section 5: CTA Studio Band */}
       <EditorialCta
         id="about-cta"
         heading={t('cta.homeHeading')}
         buttonLabel={t('cta.partnerWithUs')}
         to="/partner-with-us"
-        variant="group"
+        variant="seated"
       />
     </>
   );

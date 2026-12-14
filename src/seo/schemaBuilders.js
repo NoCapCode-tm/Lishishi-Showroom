@@ -32,7 +32,7 @@ export function buildOrganizationSchema(regionProfile) {
     email: 'ashlee.yoon@lishishishowroom.com',
     founder: {
       '@type': 'Person',
-      '@id': `${BASE_DOMAIN}/about#founder`,
+      '@id': `${BASE_DOMAIN}/about/founder#founder`,
       name: 'Ashlee Yoon',
       jobTitle: 'Founder & Director',
       email: 'ashlee.yoon@lishishishowroom.com',

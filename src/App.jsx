@@ -1,8 +1,9 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useI18n } from './i18n/I18nContext';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage/HomePage';
 import { AboutPage } from './pages/AboutPage/AboutPage';
+import { FounderStoryPage } from './pages/FounderStoryPage/FounderStoryPage';
 import { ServicesPage } from './pages/ServicesPage/ServicesPage';
 import { BrandsPage } from './pages/BrandsPage/BrandsPage';
 import { BrandDetailPage } from './pages/BrandDetailPage/BrandDetailPage';
@@ -28,6 +29,8 @@ export default function App() {
       <Routes location={normalizedLocation}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/about/founder" element={<FounderStoryPage />} />
+        <Route path="/about/founder-story" element={<Navigate to="/about/founder" replace />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/brands" element={<BrandsPage />} />
         <Route path="/brands/:slug" element={<BrandDetailPage />} />

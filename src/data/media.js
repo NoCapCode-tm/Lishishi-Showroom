@@ -3,23 +3,47 @@
  * Aspect ratios match the actual uploaded editorial photography dimensions in public/images/.
  */
 export const MEDIA_REGISTRY = {
+  homeLandingHero: {
+    stem: 'home-landing-hero',
+    aspectRatio: '16 / 9',
+    alt: 'Black and white editorial side profile portrait in black turtleneck',
+    designRef: 'Home Page — Full-Bleed B&W Hero'
+  },
+  homeServiceRepresentation: {
+    stem: 'home-service-representation',
+    aspectRatio: '4 / 5',
+    alt: 'Motion-blurred fashion gallery portrait representing brand stewardship',
+    designRef: 'Home Page — Brand Representation Card'
+  },
+  homeSlideMaisonViure: {
+    stem: 'home-slide-maison-viure',
+    aspectRatio: '16 / 9',
+    alt: 'Maison Viure glacier-blue resort gown overlooking sunlit coastal water',
+    designRef: 'Home Page — Maison Viure Showcase Slide'
+  },
+  homeSlideLishishiCashmere: {
+    stem: 'home-slide-lishishi-cashmere',
+    aspectRatio: '16 / 9',
+    alt: 'Woman standing beside horse in cream cashmere knitwear against mountain valley',
+    designRef: 'Home Page — Lishishi Cashmere Showcase Slide'
+  },
   homeHero: {
     stem: 'home-hero-lineup',
     aspectRatio: '6138 / 3032',
     alt: 'Editorial fashion lineup standing behind black gallery stanchions',
-    designRef: 'Home Page — Hero Lineup'
+    designRef: 'About Page — Hero Lineup'
   },
   homeApproach: {
     stem: 'home-approach-motion',
     aspectRatio: '1276 / 1360',
     alt: 'Motion-blurred fashion backstage portrait of seated model in tailored blazer',
-    designRef: 'Home Page — Our Approach'
+    designRef: 'About Page — Our Approach'
   },
   homeFounderPortrait: {
     stem: 'home-founder-portrait',
     aspectRatio: '1280 / 1260',
     alt: 'Editorial portrait in deep navy silk collar',
-    designRef: 'Home Page — Founder Story'
+    designRef: 'Home & About — Founder Story Portrait'
   },
   ctaSeatedWoman: {
     stem: 'cta-seated-woman',

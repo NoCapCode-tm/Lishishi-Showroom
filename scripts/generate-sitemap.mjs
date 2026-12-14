@@ -12,6 +12,7 @@ const outPath = path.join(rootDir, 'public', 'sitemap.xml');
 const CORE_PATHS = [
   '/',
   '/about',
+  '/about/founder',
   '/services',
   '/brands',
   ...BRANDS.map((b) => `/brands/${b.slug}`),
