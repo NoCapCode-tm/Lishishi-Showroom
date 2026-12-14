@@ -8,11 +8,25 @@ import { FaqAccordion } from '../../components/common/FaqAccordion';
 import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './ApacNetworkPage.module.css';
+import { useEffect } from 'react';
+import axios from 'axios';
 
 export function ApacNetworkPage() {
   const { t, locale, toLocalizedPath } = useI18n();
   const apacFaqs = getLocalizedFaqs('apac', locale);
   const regionCards = t('apacNetwork.regions.cards');
+  // const[location,setlocation]=useState([]);
+
+  // useEffect(()=>{
+  //   (async()=>{
+  //     try {
+  //       const response = await axios.get(`http://localhost:5000/api/v1/admin/getlocation`,{withCredentials:true})
+  //       setlocation(response.data.message)
+  //     } catch (error) {
+  //       console.log(error.message)
+  //     }
+  //   })
+  // },[])
 
   const breadcrumbs = [
     { name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') },

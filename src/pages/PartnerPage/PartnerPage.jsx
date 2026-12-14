@@ -18,6 +18,7 @@ import { FaqAccordion } from '../../components/common/FaqAccordion';
 import { RelatedPages } from '../../components/common/RelatedPages';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './PartnerPage.module.css';
+import axios from 'axios';
 
 export function PartnerPage() {
   const { t, locale, referringPage, toLocalizedPath } = useI18n();
@@ -46,7 +47,7 @@ export function PartnerPage() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
 
     const check = guardRef.current.check({ honeypotValue: form.hpTrap });
@@ -73,30 +74,53 @@ export function PartnerPage() {
       return;
     }
 
-    const bodyLines = [
-      `Brand Name: ${brandName}`,
-      `Website: ${website || 'N/A'}`,
-      `Country: ${sanitizeSingleLine(form.country, 80)}`,
-      `Category: ${sanitizeSingleLine(form.category, 80)}`,
-      `Contact Person: ${contactPerson}`,
-      `Email: ${email}`,
-      `Current Markets: ${sanitizeSingleLine(form.currentMarkets, 140)}`,
-      `Expansion Goals: ${sanitizeSingleLine(form.expansionGoals, 160)}`,
-      `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/partner-with-us')}`,
-      `Message: ${sanitizeText(form.message, 800)}`
-    ];
-
-    const mailtoHref = buildSafeMailto(
-      t('brand.email'),
-      `Partner Application — ${brandName}`,
-      bodyLines
-    );
-
-    setStatus({
+     try {
+      const response = await axios.post(`http://localhost:5000/api/v1/admin/service-request`,{
+        brand:brandName,
+        email:email,
+        country:form.country,
+        website:website,
+        contact_person:contactPerson,
+        expansion_goals:form.expansionGoals,
+        current_market:form.currentMarkets,
+        message:form.message,
+        category:form.category
+      },{withCredentials:true})
+       setStatus({
       type: 'success',
-      text: t('partner.formSection.successBody'),
-      mailto: mailtoHref
+      text: response.data.data,
     });
+    } catch (error) {
+        setStatus({
+      type: 'failed',
+      text: error.message,
+    });
+    }
+
+    // const bodyLines = [
+    //   `Brand Name: ${brandName}`,
+    //   `Website: ${website || 'N/A'}`,
+    //   `Country: ${sanitizeSingleLine(form.country, 80)}`,
+    //   `Category: ${sanitizeSingleLine(form.category, 80)}`,
+    //   `Contact Person: ${contactPerson}`,
+    //   `Email: ${email}`,
+    //   `Current Markets: ${sanitizeSingleLine(form.currentMarkets, 140)}`,
+    //   `Expansion Goals: ${sanitizeSingleLine(form.expansionGoals, 160)}`,
+    //   `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/partner-with-us')}`,
+    //   `Message: ${sanitizeText(form.message, 800)}`
+    // ];
+
+    // const mailtoHref = buildSafeMailto(
+    //   t('brand.email'),
+    //   `Partner Application — ${brandName}`,
+    //   bodyLines
+    // );
+
+    // setStatus({
+    //   type: 'success',
+    //   text: t('partner.formSection.successBody'),
+    //   mailto: mailtoHref
+    // });
   };
 
   const breadcrumbs = [

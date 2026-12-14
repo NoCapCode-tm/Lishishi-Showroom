@@ -18,6 +18,7 @@ import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { ArrowUpRight } from '../../components/common/ArrowIcon';
 import styles from './ContactPage.module.css';
+import axios from 'axios';
 
 export function ContactPage() {
   const { t, locale, referringPage, toLocalizedPath } = useI18n();
@@ -44,7 +45,7 @@ export function ContactPage() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
 
     const check = guardRef.current.check({ honeypotValue: form.hpTrap });
@@ -69,27 +70,43 @@ export function ContactPage() {
       return;
     }
 
-    const bodyLines = [
-      `Name: ${name}`,
-      `Company: ${sanitizeSingleLine(form.company, 120)}`,
-      `Country / Market: ${sanitizeSingleLine(form.country, 80)}`,
-      `Email: ${email}`,
-      `Nature of Inquiry: ${sanitizeSingleLine(form.nature, 100)}`,
-      `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/contact')}`,
-      `Message: ${sanitizeText(form.message, 800)}`
-    ];
-
-    const mailtoHref = buildSafeMailto(
-      t('brand.email'),
-      `Showroom Inquiry — ${sanitizeSingleLine(form.nature, 60)}`,
-      bodyLines
-    );
-
-    setStatus({
+    try {
+      const response = await axios.post(`http://localhost:5000/api/v1/admin/contact`,{
+        name:name,
+        email:email,
+        country:form.country,
+        company:form.company,
+        message:form.message,
+        category:form.nature
+      },{withCredentials:true})
+       setStatus({
       type: 'success',
-      text: t('contact.formSection.successBody'),
-      mailto: mailtoHref
+      text: response.data.data,
     });
+    } catch (error) {
+        setStatus({
+      type: 'failed',
+      text: error.message,
+    });
+    }
+
+    // const bodyLines = [
+    //   `Name: ${name}`,
+    //   `Company: ${sanitizeSingleLine(form.company, 120)}`,
+    //   `Country / Market: ${sanitizeSingleLine(form.country, 80)}`,
+    //   `Email: ${email}`,
+    //   `Nature of Inquiry: ${sanitizeSingleLine(form.nature, 100)}`,
+    //   `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/contact')}`,
+    //   `Message: ${sanitizeText(form.message, 800)}`
+    // ];
+
+    // const mailtoHref = buildSafeMailto(
+    //   t('brand.email'),
+    //   `Showroom Inquiry — ${sanitizeSingleLine(form.nature, 60)}`,
+    //   bodyLines
+    // );
+
+   
   };
 
   const breadcrumbs = [
