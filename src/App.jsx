@@ -12,7 +12,8 @@ import { InsightsPage } from './pages/InsightsPage/InsightsPage';
 import { InsightDetailPage } from './pages/InsightDetailPage/InsightDetailPage';
 import { DirectoryPage } from './pages/DirectoryPage/DirectoryPage';
 import { DirectoryDetailPage } from './pages/DirectoryDetailPage/DirectoryDetailPage';
-import { FashionWeeksPage } from './pages/FashionWeeksPage/FashionWeeksPage';
+// Fashion Weeks temporarily hidden — uncomment to re-enable /fashion-weeks
+// import { FashionWeeksPage } from './pages/FashionWeeksPage/FashionWeeksPage';
 import { PartnerPage } from './pages/PartnerPage/PartnerPage';
 import { ContactPage } from './pages/ContactPage/ContactPage';
 import { SecondaryPage } from './pages/SecondaryPage/SecondaryPage';
@@ -42,7 +43,8 @@ export default function App() {
         <Route path="/insights/:slug" element={<InsightDetailPage />} />
         <Route path="/directory" element={<DirectoryPage />} />
         <Route path="/directory/:slug" element={<DirectoryDetailPage />} />
-        <Route path="/fashion-weeks" element={<FashionWeeksPage />} />
+        {/* Fashion Weeks temporarily hidden — uncomment to re-enable /fashion-weeks */}
+        {/* <Route path="/fashion-weeks" element={<FashionWeeksPage />} /> */}
         <Route path="/partner-with-us" element={<PartnerPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/retail-partners" element={<SecondaryPage variant="retailPartners" />} />

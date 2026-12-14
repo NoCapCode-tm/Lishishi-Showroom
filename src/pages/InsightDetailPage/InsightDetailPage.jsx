@@ -56,7 +56,7 @@ export function InsightDetailPage() {
         breadcrumbs={breadcrumbs}
         faqs={article.faqs || []}
         imageKey={article.mediaKey}
-        relatedPaths={['/insights', '/directory', '/fashion-weeks', '/brands']}
+        relatedPaths={['/insights', '/directory', /* '/fashion-weeks', */ '/brands']}
         extraSchemas={[articleSchema]}
       />
 
@@ -161,7 +161,7 @@ export function InsightDetailPage() {
         links={[
           { label: t('nav.links.insights'), to: '/insights' },
           { label: t('nav.links.directory'), to: '/directory' },
-          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' },
+          // { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' }, // temporarily hidden
           { label: t('nav.links.brands'), to: '/brands' }
         ]}
       />

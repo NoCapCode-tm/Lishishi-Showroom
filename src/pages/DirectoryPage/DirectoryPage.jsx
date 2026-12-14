@@ -67,10 +67,10 @@ export function DirectoryPage() {
         title={t('directory.seoTitle')}
         description={t('directory.seoDescription')}
         pageType="CollectionPage"
-        imageKey="contactShowroom"
+        imageKey="directorySeoul"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        relatedPaths={['/apac-network', '/fashion-weeks', '/insights', '/brands']}
+        relatedPaths={['/apac-network', /* '/fashion-weeks', */ '/insights', '/brands']}
         extraSchemas={[listSchema]}
       />
 
@@ -144,7 +144,7 @@ export function DirectoryPage() {
       <RelatedPages
         id="directory-related"
         links={[
-          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' },
+          // { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' }, // temporarily hidden
           { label: t('nav.links.apacNetwork'), to: '/apac-network' },
           { label: t('nav.links.insights'), to: '/insights' },
           { label: t('nav.links.brands'), to: '/brands' }

@@ -212,6 +212,39 @@
       2560
     ]
   },
+  "directory-seoul": {
+    "width": 1344,
+    "height": 756,
+    "src": "/images/opt/directory-seoul-1344.webp",
+    "srcset": "/images/opt/directory-seoul-800.webp 800w, /images/opt/directory-seoul-1344.webp 1344w",
+    "og": "/images/opt/directory-seoul-og.jpg",
+    "widths": [
+      800,
+      1344
+    ]
+  },
+  "directory-shanghai": {
+    "width": 1344,
+    "height": 756,
+    "src": "/images/opt/directory-shanghai-1344.webp",
+    "srcset": "/images/opt/directory-shanghai-800.webp 800w, /images/opt/directory-shanghai-1344.webp 1344w",
+    "og": "/images/opt/directory-shanghai-og.jpg",
+    "widths": [
+      800,
+      1344
+    ]
+  },
+  "directory-tokyo": {
+    "width": 1344,
+    "height": 756,
+    "src": "/images/opt/directory-tokyo-1344.webp",
+    "srcset": "/images/opt/directory-tokyo-800.webp 800w, /images/opt/directory-tokyo-1344.webp 1344w",
+    "og": "/images/opt/directory-tokyo-og.jpg",
+    "widths": [
+      800,
+      1344
+    ]
+  },
   "home-approach-motion": {
     "width": 1276,
     "height": 1360,

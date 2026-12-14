@@ -177,6 +177,23 @@ export function BrandDetailPage() {
               <p className={styles.specText}>{brand.apacPresence}</p>
             </div>
           </div>
+
+          {(brand.heritage || brand.lookbookNotes) && (
+            <div className={styles.dossierRow} data-gsap="stagger">
+              {brand.heritage && (
+                <div className={styles.specCol} data-gsap-item>
+                  <h3 className={`serifHeading ${styles.specTitle}`}>{t('brands.detail.heritageLabel')}</h3>
+                  <p className={styles.specText}>{brand.heritage}</p>
+                </div>
+              )}
+              {brand.lookbookNotes && (
+                <div className={styles.specCol} data-gsap-item>
+                  <h3 className={`serifHeading ${styles.specTitle}`}>{t('brands.detail.lookbookLabel')}</h3>
+                  <p className={styles.specText}>{brand.lookbookNotes}</p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </SectionIndex>
 

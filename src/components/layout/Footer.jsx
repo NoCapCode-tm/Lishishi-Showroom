@@ -139,11 +139,12 @@ export function Footer() {
                   {t('nav.links.directory')}
                 </Link>
               </li>
-              <li>
+              {/* Fashion Weeks temporarily hidden — uncomment to re-enable */}
+              {/* <li>
                 <Link to={toLocalizedPath('/fashion-weeks')} className={styles.footerLink}>
                   {t('nav.links.fashionWeeks')}
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <a
                   href={SOCIAL_URLS.instagram}

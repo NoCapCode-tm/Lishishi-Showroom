@@ -166,7 +166,7 @@ export function InsightsPage() {
         id="insights-related"
         links={[
           { label: t('nav.links.directory'), to: '/directory' },
-          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' },
+          // { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' }, // temporarily hidden
           { label: t('nav.links.brands'), to: '/brands' },
           { label: t('nav.links.apacNetwork'), to: '/apac-network' }
         ]}

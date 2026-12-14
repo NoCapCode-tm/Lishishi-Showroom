@@ -7,7 +7,7 @@ export const DIRECTORY_CITIES = [
     country: 'South Korea',
     regionGroup: 'North Asia',
     marketRoute: '/kr',
-    mediaKey: 'contactShowroom',
+    mediaKey: 'directorySeoul',
     heroTitle: 'Seoul Luxury Boutique & Department Store Guide',
     subtitle: 'Seongsu, Hannam & Gangnam — Asia’s cultural velocity capital for independent luxury.',
     summary:
@@ -78,7 +78,7 @@ export const DIRECTORY_CITIES = [
     country: 'Japan',
     regionGroup: 'North Asia',
     marketRoute: '/jp',
-    mediaKey: 'brandAtelierNomaCard',
+    mediaKey: 'directoryTokyo',
     heroTitle: 'Tokyo Luxury Boutique & Department Store Guide',
     subtitle: 'Aoyama, Ginza & Daikanyama — exacting craft literacy and heritage retail.',
     summary:
@@ -149,7 +149,7 @@ export const DIRECTORY_CITIES = [
     country: 'China Mainland',
     regionGroup: 'North Asia',
     marketRoute: '/cn',
-    mediaKey: 'brandLigneSeptCard',
+    mediaKey: 'directoryShanghai',
     heroTitle: 'Shanghai Luxury Boutique & Department Store Guide',
     subtitle: 'Jing’an, Xintiandi & West Bund — scale, storytelling & showroom energy.',
     summary:

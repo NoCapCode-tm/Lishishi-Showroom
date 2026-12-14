@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { BASE_DOMAIN, REGION_ROUTES, HREFLANG_ALTERNATES } from '../src/i18n/locales.js';
 import { BRANDS } from '../src/data/brands.js';
 import { INSIGHTS } from '../src/data/insights.js';
+import { DIRECTORY_CITIES } from '../src/data/directory.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -19,6 +20,9 @@ const CORE_PATHS = [
   '/apac-network',
   '/insights',
   ...INSIGHTS.map((a) => `/insights/${a.slug}`),
+  '/directory',
+  ...DIRECTORY_CITIES.map((c) => `/directory/${c.slug}`),
+  // '/fashion-weeks', // temporarily hidden — uncomment to re-enable
   '/partner-with-us',
   '/contact',
   '/retail-partners',

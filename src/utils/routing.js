@@ -13,7 +13,7 @@ export const BASE_PAGE_PATHS = [
   '/apac-network',
   '/insights',
   '/directory',
-  '/fashion-weeks',
+  // '/fashion-weeks', // temporarily hidden — uncomment to re-enable
   '/partner-with-us',
   '/contact',
   '/retail-partners',

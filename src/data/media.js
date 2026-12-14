@@ -194,5 +194,23 @@ export const MEDIA_REGISTRY = {
     aspectRatio: '16 / 10',
     alt: 'Dramatic chiaroscuro architectural lattice shadow framing evening look',
     designRef: 'Insights Page — Maison Viure Arrives in Singapore'
+  },
+  directorySeoul: {
+    stem: 'directory-seoul',
+    aspectRatio: '1344 / 756',
+    alt: 'Sunlit minimalist concrete luxury fashion showroom opening onto a quiet courtyard in Seoul Seongsu-dong',
+    designRef: 'Directory — Seoul City Guide'
+  },
+  directoryTokyo: {
+    stem: 'directory-tokyo',
+    aspectRatio: '1344 / 756',
+    alt: 'Minimalist Tokyo Minami-Aoyama luxury boutique facade in honed limestone and pale hinoki cedar slats',
+    designRef: 'Directory — Tokyo City Guide'
+  },
+  directoryShanghai: {
+    stem: 'directory-shanghai',
+    aspectRatio: '1344 / 756',
+    alt: 'Restored grey-brick shikumen courtyard luxury fashion salon in Shanghai Xintiandi',
+    designRef: 'Directory — Shanghai City Guide'
   }
 };

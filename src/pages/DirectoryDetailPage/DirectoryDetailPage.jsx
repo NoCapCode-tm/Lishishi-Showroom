@@ -62,7 +62,7 @@ export function DirectoryDetailPage() {
         sections={sections}
         breadcrumbs={breadcrumbs}
         faqs={guide.faqs || []}
-        relatedPaths={['/directory', '/fashion-weeks', '/apac-network', '/insights']}
+        relatedPaths={['/directory', /* '/fashion-weeks', */ '/apac-network', '/insights']}
         extraSchemas={[citySchema]}
       />
 
@@ -180,8 +180,8 @@ export function DirectoryDetailPage() {
       <RelatedPages
         id="city-related"
         links={[
-          ...otherCities.map((c) => ({ label: c.city, to: `/directory/${c.slug}` })),
-          { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' }
+          ...otherCities.map((c) => ({ label: c.city, to: `/directory/${c.slug}` }))
+          // { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' } // temporarily hidden
         ]}
       />
 
