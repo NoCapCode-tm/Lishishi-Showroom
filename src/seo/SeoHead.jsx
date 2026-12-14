@@ -4,6 +4,7 @@ import { BASE_DOMAIN, HREFLANG_ALTERNATES, LOCALES } from '../i18n/locales';
 import { useI18n } from '../i18n/I18nContext';
 import { MEDIA_REGISTRY } from '../data/media';
 import availableAssets from '../data/availableAssets.json';
+import optimizedAssets from '../data/optimizedAssets.json';
 import { buildPathWithPrefix } from '../utils/routing';
 import {
   buildOrganizationSchema,
@@ -15,11 +16,25 @@ import {
 
 export function resolveOgImage(imageKey = 'homeHero') {
   const meta = MEDIA_REGISTRY[imageKey] || MEDIA_REGISTRY.homeHero;
+  const opt = optimizedAssets[meta?.stem];
+  if (opt?.og) {
+    return {
+      url: `${BASE_DOMAIN}${opt.og}`,
+      alt: meta.alt
+    };
+  }
   const fileName = availableAssets[meta?.stem];
   if (fileName) {
     return {
       url: `${BASE_DOMAIN}/images/${fileName}`,
       alt: meta.alt
+    };
+  }
+  const fallbackOpt = optimizedAssets[MEDIA_REGISTRY.homeHero.stem];
+  if (fallbackOpt?.og) {
+    return {
+      url: `${BASE_DOMAIN}${fallbackOpt.og}`,
+      alt: MEDIA_REGISTRY.homeHero.alt
     };
   }
   const fallbackHero = availableAssets[MEDIA_REGISTRY.homeHero.stem];

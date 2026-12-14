@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { MEDIA_REGISTRY } from '../../data/media';
 import availableAssets from '../../data/availableAssets.json';
+import optimizedAssets from '../../data/optimizedAssets.json';
 import styles from './EditorialImage.module.css';
 
 export function EditorialImage({
@@ -11,6 +12,7 @@ export function EditorialImage({
   tone = 'stone',
   objectFit = 'cover',
   objectPosition = 'center',
+  sizes = '100vw',
   priority = false,
   parallax = false,
   transparentBg = false,
@@ -25,23 +27,29 @@ export function EditorialImage({
     designRef: mediaKey
   };
 
+  const opt = optimizedAssets[meta.stem];
   const fileName = availableAssets[meta.stem];
   const imgRef = useRef(null);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(Boolean(priority && (opt?.src || fileName)));
   const [errored, setErrored] = useState(false);
 
   const baseUrl = import.meta.env.BASE_URL || '/';
-  const src = fileName ? `${baseUrl}images/${fileName}` : null;
+  const src = opt?.src
+    ? `${baseUrl}${opt.src.replace(/^\//, '')}`
+    : fileName
+    ? `${baseUrl}images/${fileName}`
+    : null;
+  const srcSet = opt?.srcset || undefined;
 
   useEffect(() => {
     setErrored(false);
     const el = imgRef.current;
     if (el && el.complete && el.naturalWidth > 0) {
       setLoaded(true);
-    } else {
+    } else if (!priority) {
       setLoaded(false);
     }
-  }, [src]);
+  }, [src, priority]);
 
   return (
     <div
@@ -55,9 +63,14 @@ export function EditorialImage({
           <img
             ref={imgRef}
             src={src}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
+            width={opt?.width || undefined}
+            height={opt?.height || undefined}
             alt={altOverride || meta.alt}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
+            fetchpriority={priority ? 'high' : undefined}
             onError={() => setErrored(true)}
             onLoad={() => setLoaded(true)}
             style={{ objectFit, objectPosition }}

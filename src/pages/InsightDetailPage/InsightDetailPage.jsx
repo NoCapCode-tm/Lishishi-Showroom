@@ -3,7 +3,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead, resolveOgImage } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildArticleSchema } from '../../seo/schemaBuilders';
-import { getInsightBySlug } from '../../data/insights';
+import { getLocalizedInsightBySlug } from '../../data/insights';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -16,7 +16,7 @@ import styles from './InsightDetailPage.module.css';
 export function InsightDetailPage() {
   const { slug } = useParams();
   const { t, locale, toLocalizedPath } = useI18n();
-  const article = getInsightBySlug(slug);
+  const article = getLocalizedInsightBySlug(slug, locale);
 
   if (!article) {
     return <NotFoundPage />;

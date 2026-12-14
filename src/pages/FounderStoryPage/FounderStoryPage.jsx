@@ -3,7 +3,7 @@ import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { SOCIAL_URLS } from '../../seo/schemaBuilders';
 import { BASE_DOMAIN } from '../../i18n/locales';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { RelatedPages } from '../../components/common/RelatedPages';
@@ -11,7 +11,8 @@ import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './FounderStoryPage.module.css';
 
 export function FounderStoryPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
+  const aboutFaqs = getLocalizedFaqs('about', locale);
   const milestones = t('about.milestones');
 
   const breadcrumbs = [
@@ -56,7 +57,7 @@ export function FounderStoryPage() {
         imageKey="aboutHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.about}
+        faqs={aboutFaqs}
         relatedPaths={relatedLinks.map((l) => l.to)}
         extraSchemas={[founderSchema]}
       />

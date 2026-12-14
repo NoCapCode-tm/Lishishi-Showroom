@@ -1,3 +1,5 @@
+import { LOCALIZED_BRANDS } from './localized/brands.i18n.js';
+
 export const BRANDS = [
   {
     slug: 'maison-viure',
@@ -134,4 +136,17 @@ export const BRANDS = [
 
 export function getBrandBySlug(slug) {
   return BRANDS.find((b) => b.slug === slug);
+}
+
+export function getLocalizedBrands(locale = 'en') {
+  const dict = LOCALIZED_BRANDS[locale];
+  if (!dict) return BRANDS;
+  return BRANDS.map((brand) => (dict[brand.slug] ? { ...brand, ...dict[brand.slug] } : brand));
+}
+
+export function getLocalizedBrandBySlug(slug, locale = 'en') {
+  const base = getBrandBySlug(slug);
+  if (!base) return undefined;
+  const override = LOCALIZED_BRANDS[locale]?.[slug];
+  return override ? { ...base, ...override } : base;
 }

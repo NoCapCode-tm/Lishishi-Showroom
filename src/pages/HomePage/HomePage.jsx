@@ -5,7 +5,7 @@ import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { MEDIA_REGISTRY } from '../../data/media';
 import availableAssets from '../../data/availableAssets.json';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -23,7 +23,8 @@ const SERVICE_CARD_MEDIA = [
 ];
 
 export function HomePage() {
-  const { t, regionSlug, regionProfile, toLocalizedPath } = useI18n();
+  const { t, locale, regionSlug, regionProfile, toLocalizedPath } = useI18n();
+  const homeFaqs = getLocalizedFaqs('home', locale);
   const marketCards = t('landing.marketEntry.cards');
   const showcaseSlides = t('landing.showcase.slides');
   const heroRef = useRef(null);
@@ -88,7 +89,7 @@ export function HomePage() {
         imageKey="homeLandingHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.home}
+        faqs={homeFaqs}
         relatedPaths={['/about', '/about/founder', '/services', '/brands', '/apac-network', '/partner-with-us']}
       />
 

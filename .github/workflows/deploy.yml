@@ -37,13 +37,20 @@ jobs:
           fi
           chmod -R +x node_modules/.bin
 
-      - name: Sync assets, generate sitemap, and build production bundle
+      - name: Optimize images, sync assets, generate sitemap, build, and prerender all routes
         run: npm run build
 
-      - name: Verify SPA fallback, SEO assets, favicons, and CNAME in dist
+      - name: Verify prerendered routes, SPA fallback, optimized media, SEO assets, favicons, and CNAME in dist
         run: |
           rm -f dist/favicon.zip
           test -f dist/index.html
+          test -f dist/au.html
+          test -f dist/au/index.html
+          test -f dist/kr.html
+          test -f dist/ae/ar.html
+          test -f dist/brands/maison-viure.html
+          test -f dist/images/opt/home-landing-hero-1440.webp
+          test -f dist/images/opt/home-landing-hero-og.jpg
           test -f dist/404.html
           test -f dist/CNAME
           test -f dist/spa-redirect.js

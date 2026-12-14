@@ -29,41 +29,46 @@ function injectProductionSecurityMeta() {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: '/',
   plugins: [react(), injectProductionSecurityMeta()],
+  ssr: {
+    noExternal: ['react-helmet-async']
+  },
   build: {
-    outDir: 'dist',
+    outDir: isSsrBuild ? 'dist-ssr' : 'dist',
     sourcemap: false,
     minify: 'esbuild',
     cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('/src/i18n/translations/')) {
-            return 'i18n';
+    rollupOptions: isSsrBuild
+      ? {}
+      : {
+          output: {
+            manualChunks(id) {
+              if (id.includes('/src/i18n/translations/')) {
+                return 'i18n';
+              }
+              if (
+                id.includes('/node_modules/react/') ||
+                id.includes('/node_modules/react-dom/') ||
+                id.includes('/node_modules/react-router-dom/') ||
+                id.includes('/node_modules/react-helmet-async/')
+              ) {
+                return 'react';
+              }
+              if (id.includes('/node_modules/gsap/') || id.includes('/node_modules/@gsap/')) {
+                return 'gsap';
+              }
+              if (
+                id.includes('/node_modules/dotted-map/') ||
+                id.includes('/node_modules/proj4/') ||
+                id.includes('/src/data/worldMap.json')
+              ) {
+                return 'world-map';
+              }
+              return undefined;
+            }
           }
-          if (
-            id.includes('/node_modules/react/') ||
-            id.includes('/node_modules/react-dom/') ||
-            id.includes('/node_modules/react-router-dom/') ||
-            id.includes('/node_modules/react-helmet-async/')
-          ) {
-            return 'react';
-          }
-          if (id.includes('/node_modules/gsap/') || id.includes('/node_modules/@gsap/')) {
-            return 'gsap';
-          }
-          if (
-            id.includes('/node_modules/dotted-map/') ||
-            id.includes('/node_modules/proj4/') ||
-            id.includes('/src/data/worldMap.json')
-          ) {
-            return 'world-map';
-          }
-          return undefined;
         }
-      }
-    }
   }
-});
+}));

@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-ssr/
 .vite/
+public/images/opt/
 
 # Environment & secrets
 .env

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { RelatedPages } from '../../components/common/RelatedPages';
@@ -11,7 +11,8 @@ import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './AboutPage.module.css';
 
 export function AboutPage() {
-  const { t, regionSlug, regionProfile, toLocalizedPath } = useI18n();
+  const { t, locale, regionSlug, regionProfile, toLocalizedPath } = useI18n();
+  const aboutFaqs = getLocalizedFaqs('about', locale);
 
   const breadcrumbs = [
     { name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') },
@@ -53,7 +54,7 @@ export function AboutPage() {
         imageKey="homeHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.about}
+        faqs={aboutFaqs}
         relatedPaths={relatedLinks.map((l) => l.to)}
       />
 

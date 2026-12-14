@@ -1,3 +1,5 @@
+import { LOCALIZED_FAQS } from './localized/faqs.i18n.js';
+
 export const PAGE_FAQS = {
   home: [
     {
@@ -74,3 +76,7 @@ export const PAGE_FAQS = {
     }
   ]
 };
+
+export function getLocalizedFaqs(pageKey, locale = 'en') {
+  return LOCALIZED_FAQS[locale]?.[pageKey] || PAGE_FAQS[pageKey] || [];
+}

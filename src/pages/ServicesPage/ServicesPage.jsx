@@ -4,7 +4,7 @@ import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildServicesSchema } from '../../seo/schemaBuilders';
 import { SERVICES } from '../../data/services';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -15,7 +15,8 @@ import { ArrowUpRight } from '../../components/common/ArrowIcon';
 import styles from './ServicesPage.module.css';
 
 export function ServicesPage() {
-  const { t, regionProfile, toLocalizedPath } = useI18n();
+  const { t, locale, regionProfile, toLocalizedPath } = useI18n();
+  const serviceFaqs = getLocalizedFaqs('services', locale);
 
   const breadcrumbs = [
     { name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') },
@@ -51,7 +52,7 @@ export function ServicesPage() {
         imageKey="servicesHero"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.services}
+        faqs={serviceFaqs}
         relatedPaths={relatedLinks.map((l) => l.to)}
         extraSchemas={[servicesSchema]}
       />
@@ -143,7 +144,7 @@ export function ServicesPage() {
       </SectionIndex>
 
       {/* AEO / GEO FAQs */}
-      <FaqAccordion id="services-faq" faqs={PAGE_FAQS.services} />
+      <FaqAccordion id="services-faq" faqs={serviceFaqs} />
 
       {/* Contextual Referring Links */}
       <RelatedPages id="services-related" links={relatedLinks} />

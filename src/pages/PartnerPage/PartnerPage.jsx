@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import {
   sanitizeSingleLine,
   sanitizeText,
@@ -20,7 +20,8 @@ import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './PartnerPage.module.css';
 
 export function PartnerPage() {
-  const { t, referringPage, toLocalizedPath } = useI18n();
+  const { t, locale, referringPage, toLocalizedPath } = useI18n();
+  const partnerFaqs = getLocalizedFaqs('partner', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
 
@@ -120,7 +121,7 @@ export function PartnerPage() {
           { id: 'partner-related', name: t('nav.exploreHeading') }
         ]}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.partner}
+        faqs={partnerFaqs}
         imageKey="partnerHero"
         relatedPaths={['/services', '/apac-network', '/contact']}
       />
@@ -356,7 +357,7 @@ export function PartnerPage() {
         </div>
       </SectionIndex>
 
-      <FaqAccordion id="partner-faq" faqs={PAGE_FAQS.partner} />
+      <FaqAccordion id="partner-faq" faqs={partnerFaqs} />
 
       <RelatedPages
         id="partner-related"

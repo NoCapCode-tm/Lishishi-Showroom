@@ -4,7 +4,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { SOCIAL_URLS } from '../../seo/schemaBuilders';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
 import { RelatedPages } from '../../components/common/RelatedPages';
 import {
@@ -20,7 +20,8 @@ import { ArrowUpRight } from '../../components/common/ArrowIcon';
 import styles from './ContactPage.module.css';
 
 export function ContactPage() {
-  const { t, referringPage, toLocalizedPath } = useI18n();
+  const { t, locale, referringPage, toLocalizedPath } = useI18n();
+  const contactFaqs = getLocalizedFaqs('contact', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
 
@@ -111,7 +112,7 @@ export function ContactPage() {
         pageType="ContactPage"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.contact}
+        faqs={contactFaqs}
         imageKey="contactShowroom"
         relatedPaths={['/partner-with-us', '/services', '/apac-network']}
       />
@@ -319,7 +320,7 @@ export function ContactPage() {
         </div>
       </SectionIndex>
 
-      <FaqAccordion id="contact-faq" faqs={PAGE_FAQS.contact} />
+      <FaqAccordion id="contact-faq" faqs={contactFaqs} />
 
       <RelatedPages
         id="contact-related"

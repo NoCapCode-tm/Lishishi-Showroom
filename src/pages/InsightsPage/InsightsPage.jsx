@@ -5,7 +5,7 @@ import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { INSIGHTS } from '../../data/insights';
+import { getLocalizedInsights } from '../../data/insights';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { RelatedPages } from '../../components/common/RelatedPages';
@@ -13,7 +13,8 @@ import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './InsightsPage.module.css';
 
 export function InsightsPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
+  const insights = getLocalizedInsights(locale);
   const [activeFilter, setActiveFilter] = useState('ALL');
   const gridRef = useRef(null);
 
@@ -28,8 +29,8 @@ export function InsightsPage() {
 
   const visibleArticles =
     activeFilter === 'ALL'
-      ? INSIGHTS
-      : INSIGHTS.filter((item) => item.category === activeFilter);
+      ? insights
+      : insights.filter((item) => item.category === activeFilter);
 
   const leadArticle = visibleArticles[0];
   const secondaryArticles = visibleArticles.slice(1);

@@ -1,0 +1,344 @@
+{
+  "about-founder-hero": {
+    "width": 3069,
+    "height": 1304,
+    "src": "/images/opt/about-founder-hero-1440.webp",
+    "srcset": "/images/opt/about-founder-hero-800.webp 800w, /images/opt/about-founder-hero-1440.webp 1440w, /images/opt/about-founder-hero-2560.webp 2560w",
+    "og": "/images/opt/about-founder-hero-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "about-silhouette-profile": {
+    "width": 697,
+    "height": 860,
+    "src": "/images/opt/about-silhouette-profile-697.webp",
+    "srcset": "/images/opt/about-silhouette-profile-697.webp 697w",
+    "og": "/images/opt/about-silhouette-profile-og.jpg",
+    "widths": [
+      697
+    ]
+  },
+  "about-studio-portrait": {
+    "width": 995,
+    "height": 1200,
+    "src": "/images/opt/about-studio-portrait-995.webp",
+    "srcset": "/images/opt/about-studio-portrait-800.webp 800w, /images/opt/about-studio-portrait-995.webp 995w",
+    "og": "/images/opt/about-studio-portrait-og.jpg",
+    "widths": [
+      800,
+      995
+    ]
+  },
+  "brand-atelier-noma-card": {
+    "width": 1430,
+    "height": 1160,
+    "src": "/images/opt/brand-atelier-noma-card-1430.webp",
+    "srcset": "/images/opt/brand-atelier-noma-card-800.webp 800w, /images/opt/brand-atelier-noma-card-1430.webp 1430w",
+    "og": "/images/opt/brand-atelier-noma-card-og.jpg",
+    "widths": [
+      800,
+      1430
+    ]
+  },
+  "brand-ligne-sept-card": {
+    "width": 1430,
+    "height": 1160,
+    "src": "/images/opt/brand-ligne-sept-card-1430.webp",
+    "srcset": "/images/opt/brand-ligne-sept-card-800.webp 800w, /images/opt/brand-ligne-sept-card-1430.webp 1430w",
+    "og": "/images/opt/brand-ligne-sept-card-og.jpg",
+    "widths": [
+      800,
+      1430
+    ]
+  },
+  "brand-lishishi-cashmere-card": {
+    "width": 1057,
+    "height": 1160,
+    "src": "/images/opt/brand-lishishi-cashmere-card-1057.webp",
+    "srcset": "/images/opt/brand-lishishi-cashmere-card-800.webp 800w, /images/opt/brand-lishishi-cashmere-card-1057.webp 1057w",
+    "og": "/images/opt/brand-lishishi-cashmere-card-og.jpg",
+    "widths": [
+      800,
+      1057
+    ]
+  },
+  "brand-lishishi-cashmere-cta": {
+    "width": 3068,
+    "height": 1000,
+    "src": "/images/opt/brand-lishishi-cashmere-cta-1440.webp",
+    "srcset": "/images/opt/brand-lishishi-cashmere-cta-800.webp 800w, /images/opt/brand-lishishi-cashmere-cta-1440.webp 1440w, /images/opt/brand-lishishi-cashmere-cta-2560.webp 2560w",
+    "og": "/images/opt/brand-lishishi-cashmere-cta-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "brand-lishishi-cashmere-hero": {
+    "width": 3068,
+    "height": 1356,
+    "src": "/images/opt/brand-lishishi-cashmere-hero-1440.webp",
+    "srcset": "/images/opt/brand-lishishi-cashmere-hero-800.webp 800w, /images/opt/brand-lishishi-cashmere-hero-1440.webp 1440w, /images/opt/brand-lishishi-cashmere-hero-2560.webp 2560w",
+    "og": "/images/opt/brand-lishishi-cashmere-hero-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "brand-lishishi-cashmere-story-1": {
+    "width": 1146,
+    "height": 1140,
+    "src": "/images/opt/brand-lishishi-cashmere-story-1-1146.webp",
+    "srcset": "/images/opt/brand-lishishi-cashmere-story-1-800.webp 800w, /images/opt/brand-lishishi-cashmere-story-1-1146.webp 1146w",
+    "og": "/images/opt/brand-lishishi-cashmere-story-1-og.jpg",
+    "widths": [
+      800,
+      1146
+    ]
+  },
+  "brand-lishishi-cashmere-story-2": {
+    "width": 717,
+    "height": 717,
+    "src": "/images/opt/brand-lishishi-cashmere-story-2-717.webp",
+    "srcset": "/images/opt/brand-lishishi-cashmere-story-2-717.webp 717w",
+    "og": "/images/opt/brand-lishishi-cashmere-story-2-og.jpg",
+    "widths": [
+      717
+    ]
+  },
+  "brand-maison-viure-card": {
+    "width": 1430,
+    "height": 1160,
+    "src": "/images/opt/brand-maison-viure-card-1430.webp",
+    "srcset": "/images/opt/brand-maison-viure-card-800.webp 800w, /images/opt/brand-maison-viure-card-1430.webp 1430w",
+    "og": "/images/opt/brand-maison-viure-card-og.jpg",
+    "widths": [
+      800,
+      1430
+    ]
+  },
+  "brand-maison-viure-hero": {
+    "width": 3069,
+    "height": 1304,
+    "src": "/images/opt/brand-maison-viure-hero-1440.webp",
+    "srcset": "/images/opt/brand-maison-viure-hero-800.webp 800w, /images/opt/brand-maison-viure-hero-1440.webp 1440w, /images/opt/brand-maison-viure-hero-2560.webp 2560w",
+    "og": "/images/opt/brand-maison-viure-hero-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "brand-maison-viure-story-1": {
+    "width": 1146,
+    "height": 1140,
+    "src": "/images/opt/brand-maison-viure-story-1-1146.webp",
+    "srcset": "/images/opt/brand-maison-viure-story-1-800.webp 800w, /images/opt/brand-maison-viure-story-1-1146.webp 1146w",
+    "og": "/images/opt/brand-maison-viure-story-1-og.jpg",
+    "widths": [
+      800,
+      1146
+    ]
+  },
+  "brand-maison-viure-story-2": {
+    "width": 717,
+    "height": 1018,
+    "src": "/images/opt/brand-maison-viure-story-2-717.webp",
+    "srcset": "/images/opt/brand-maison-viure-story-2-717.webp 717w",
+    "og": "/images/opt/brand-maison-viure-story-2-og.jpg",
+    "widths": [
+      717
+    ]
+  },
+  "brand-studio-oca-card": {
+    "width": 1057,
+    "height": 1160,
+    "src": "/images/opt/brand-studio-oca-card-1057.webp",
+    "srcset": "/images/opt/brand-studio-oca-card-800.webp 800w, /images/opt/brand-studio-oca-card-1057.webp 1057w",
+    "og": "/images/opt/brand-studio-oca-card-og.jpg",
+    "widths": [
+      800,
+      1057
+    ]
+  },
+  "contact-seoul-showroom": {
+    "width": 1212,
+    "height": 960,
+    "src": "/images/opt/contact-seoul-showroom-1212.webp",
+    "srcset": "/images/opt/contact-seoul-showroom-800.webp 800w, /images/opt/contact-seoul-showroom-1212.webp 1212w",
+    "og": "/images/opt/contact-seoul-showroom-og.jpg",
+    "widths": [
+      800,
+      1212
+    ]
+  },
+  "cta-group-lineup": {
+    "width": 3071,
+    "height": 1178,
+    "src": "/images/opt/cta-group-lineup-1440.webp",
+    "srcset": "/images/opt/cta-group-lineup-800.webp 800w, /images/opt/cta-group-lineup-1440.webp 1440w, /images/opt/cta-group-lineup-2560.webp 2560w",
+    "og": "/images/opt/cta-group-lineup-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "cta-seated-woman": {
+    "width": 3069,
+    "height": 1026,
+    "src": "/images/opt/cta-seated-woman-1440.webp",
+    "srcset": "/images/opt/cta-seated-woman-800.webp 800w, /images/opt/cta-seated-woman-1440.webp 1440w, /images/opt/cta-seated-woman-2560.webp 2560w",
+    "og": "/images/opt/cta-seated-woman-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "cta-standing-duo": {
+    "width": 3068,
+    "height": 1014,
+    "src": "/images/opt/cta-standing-duo-1440.webp",
+    "srcset": "/images/opt/cta-standing-duo-800.webp 800w, /images/opt/cta-standing-duo-1440.webp 1440w, /images/opt/cta-standing-duo-2560.webp 2560w",
+    "og": "/images/opt/cta-standing-duo-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "home-approach-motion": {
+    "width": 1276,
+    "height": 1360,
+    "src": "/images/opt/home-approach-motion-1276.webp",
+    "srcset": "/images/opt/home-approach-motion-800.webp 800w, /images/opt/home-approach-motion-1276.webp 1276w",
+    "og": "/images/opt/home-approach-motion-og.jpg",
+    "widths": [
+      800,
+      1276
+    ]
+  },
+  "home-founder-portrait": {
+    "width": 1280,
+    "height": 1260,
+    "src": "/images/opt/home-founder-portrait-1280.webp",
+    "srcset": "/images/opt/home-founder-portrait-800.webp 800w, /images/opt/home-founder-portrait-1280.webp 1280w",
+    "og": "/images/opt/home-founder-portrait-og.jpg",
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "home-hero-lineup": {
+    "width": 6138,
+    "height": 3032,
+    "src": "/images/opt/home-hero-lineup-1440.webp",
+    "srcset": "/images/opt/home-hero-lineup-800.webp 800w, /images/opt/home-hero-lineup-1440.webp 1440w, /images/opt/home-hero-lineup-2560.webp 2560w",
+    "og": "/images/opt/home-hero-lineup-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "home-landing-hero-2": {
+    "width": 3069,
+    "height": 1304,
+    "src": "/images/opt/home-landing-hero-2-1440.webp",
+    "srcset": "/images/opt/home-landing-hero-2-800.webp 800w, /images/opt/home-landing-hero-2-1440.webp 1440w, /images/opt/home-landing-hero-2-2560.webp 2560w",
+    "og": "/images/opt/home-landing-hero-2-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "home-landing-hero-3": {
+    "width": 3068,
+    "height": 1304,
+    "src": "/images/opt/home-landing-hero-3-1440.webp",
+    "srcset": "/images/opt/home-landing-hero-3-800.webp 800w, /images/opt/home-landing-hero-3-1440.webp 1440w, /images/opt/home-landing-hero-3-2560.webp 2560w",
+    "og": "/images/opt/home-landing-hero-3-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "home-landing-hero": {
+    "width": 3069,
+    "height": 1304,
+    "src": "/images/opt/home-landing-hero-1440.webp",
+    "srcset": "/images/opt/home-landing-hero-800.webp 800w, /images/opt/home-landing-hero-1440.webp 1440w, /images/opt/home-landing-hero-2560.webp 2560w",
+    "og": "/images/opt/home-landing-hero-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "home-service-representation": {
+    "width": 819,
+    "height": 1140,
+    "src": "/images/opt/home-service-representation-819.webp",
+    "srcset": "/images/opt/home-service-representation-800.webp 800w, /images/opt/home-service-representation-819.webp 819w",
+    "og": "/images/opt/home-service-representation-og.jpg",
+    "widths": [
+      800,
+      819
+    ]
+  },
+  "home-slide-lishishi-cashmere": {
+    "width": 3072,
+    "height": 1720,
+    "src": "/images/opt/home-slide-lishishi-cashmere-1440.webp",
+    "srcset": "/images/opt/home-slide-lishishi-cashmere-800.webp 800w, /images/opt/home-slide-lishishi-cashmere-1440.webp 1440w, /images/opt/home-slide-lishishi-cashmere-2560.webp 2560w",
+    "og": "/images/opt/home-slide-lishishi-cashmere-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "home-slide-maison-viure": {
+    "width": 3072,
+    "height": 1720,
+    "src": "/images/opt/home-slide-maison-viure-1440.webp",
+    "srcset": "/images/opt/home-slide-maison-viure-800.webp 800w, /images/opt/home-slide-maison-viure-1440.webp 1440w, /images/opt/home-slide-maison-viure-2560.webp 2560w",
+    "og": "/images/opt/home-slide-maison-viure-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "partner-hero-stride": {
+    "width": 3068,
+    "height": 1262,
+    "src": "/images/opt/partner-hero-stride-1440.webp",
+    "srcset": "/images/opt/partner-hero-stride-800.webp 800w, /images/opt/partner-hero-stride-1440.webp 1440w, /images/opt/partner-hero-stride-2560.webp 2560w",
+    "og": "/images/opt/partner-hero-stride-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
+  "services-bag-hero": {
+    "width": 3068,
+    "height": 1304,
+    "src": "/images/opt/services-bag-hero-1440.webp",
+    "srcset": "/images/opt/services-bag-hero-800.webp 800w, /images/opt/services-bag-hero-1440.webp 1440w, /images/opt/services-bag-hero-2560.webp 2560w",
+    "og": "/images/opt/services-bag-hero-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  }
+}

@@ -13,6 +13,9 @@ function scrollWindowToTopInstant() {
   document.body.scrollTop = 0;
 }
 
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export function PageTransition({ children }) {
   const location = useLocation();
   const wrapperRef = useRef(null);
@@ -23,7 +26,7 @@ export function PageTransition({ children }) {
     }
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (location.hash) {
       const targetId = decodeURIComponent(location.hash.slice(1));
       const targetEl = document.getElementById(targetId);

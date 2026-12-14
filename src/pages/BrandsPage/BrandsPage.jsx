@@ -3,8 +3,8 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandsListSchema } from '../../seo/schemaBuilders';
-import { BRANDS } from '../../data/brands';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedBrands } from '../../data/brands';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -14,7 +14,9 @@ import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './BrandsPage.module.css';
 
 export function BrandsPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
+  const brands = getLocalizedBrands(locale);
+  const brandFaqs = getLocalizedFaqs('brands', locale);
 
   const breadcrumbs = [
     { name: t('nav.breadcrumbs.home'), url: toLocalizedPath('/') },
@@ -47,7 +49,7 @@ export function BrandsPage() {
         imageKey="brandMaisonViureGrid"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.brands}
+        faqs={brandFaqs}
         relatedPaths={relatedLinks.map((l) => l.to)}
         extraSchemas={[listSchema]}
       />
@@ -79,7 +81,7 @@ export function BrandsPage() {
           </span>
 
           <div className={styles.staggerGrid} data-gsap="stagger">
-            {BRANDS.map((brand, idx) => {
+            {brands.map((brand, idx) => {
               const isOffsetRight = idx % 2 === 1;
               return (
                 <article
@@ -112,7 +114,7 @@ export function BrandsPage() {
       </SectionIndex>
 
       {/* AEO / GEO FAQs */}
-      <FaqAccordion id="brands-faq" faqs={PAGE_FAQS.brands} />
+      <FaqAccordion id="brands-faq" faqs={brandFaqs} />
 
       {/* Contextual Referring Links */}
       <RelatedPages id="brands-related" links={relatedLinks} />

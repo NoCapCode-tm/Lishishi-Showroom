@@ -1,7 +1,7 @@
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { PAGE_FAQS } from '../../data/faqs';
+import { getLocalizedFaqs } from '../../data/faqs';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { ApacNetworkMap } from '../../components/apac/ApacNetworkMap';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
@@ -10,7 +10,8 @@ import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './ApacNetworkPage.module.css';
 
 export function ApacNetworkPage() {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
+  const apacFaqs = getLocalizedFaqs('apac', locale);
   const regionCards = t('apacNetwork.regions.cards');
 
   const breadcrumbs = [
@@ -35,7 +36,7 @@ export function ApacNetworkPage() {
         pageType="WebPage"
         sections={sections}
         breadcrumbs={breadcrumbs}
-        faqs={PAGE_FAQS.apac}
+        faqs={apacFaqs}
         imageKey="ctaStandingDuo"
         relatedPaths={['/services', '/brands', '/partner-with-us']}
       />
@@ -93,7 +94,7 @@ export function ApacNetworkPage() {
       </SectionIndex>
 
       {/* AEO / GEO FAQs */}
-      <FaqAccordion id="apac-faq" faqs={PAGE_FAQS.apac} />
+      <FaqAccordion id="apac-faq" faqs={apacFaqs} />
 
       <RelatedPages
         id="apac-related"

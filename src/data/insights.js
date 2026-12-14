@@ -1,3 +1,5 @@
+import { LOCALIZED_INSIGHTS } from './localized/insights.i18n.js';
+
 export const INSIGHTS = [
   {
     slug: 'new-luxury-customer-apac',
@@ -158,4 +160,17 @@ export const INSIGHTS = [
 
 export function getInsightBySlug(slug) {
   return INSIGHTS.find((item) => item.slug === slug);
+}
+
+export function getLocalizedInsights(locale = 'en') {
+  const dict = LOCALIZED_INSIGHTS[locale];
+  if (!dict) return INSIGHTS;
+  return INSIGHTS.map((item) => (dict[item.slug] ? { ...item, ...dict[item.slug] } : item));
+}
+
+export function getLocalizedInsightBySlug(slug, locale = 'en') {
+  const base = getInsightBySlug(slug);
+  if (!base) return undefined;
+  const override = LOCALIZED_INSIGHTS[locale]?.[slug];
+  return override ? { ...base, ...override } : base;
 }

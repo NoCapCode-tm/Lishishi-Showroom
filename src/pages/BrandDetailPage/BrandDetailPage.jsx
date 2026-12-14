@@ -3,7 +3,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead, resolveOgImage } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandDetailSchema } from '../../seo/schemaBuilders';
-import { BRANDS, getBrandBySlug } from '../../data/brands';
+import { getLocalizedBrands, getLocalizedBrandBySlug } from '../../data/brands';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -14,15 +14,16 @@ import styles from './BrandDetailPage.module.css';
 
 export function BrandDetailPage() {
   const { slug } = useParams();
-  const { t, toLocalizedPath } = useI18n();
-  const brand = getBrandBySlug(slug);
+  const { t, locale, toLocalizedPath } = useI18n();
+  const allBrands = getLocalizedBrands(locale);
+  const brand = getLocalizedBrandBySlug(slug, locale);
 
   if (!brand) {
     return <NotFoundPage />;
   }
 
   const relatedBrands = brand.relatedSlugs
-    .map((rSlug) => BRANDS.find((b) => b.slug === rSlug))
+    .map((rSlug) => allBrands.find((b) => b.slug === rSlug))
     .filter(Boolean);
 
   const breadcrumbs = [

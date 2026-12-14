@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { BRANDS } from '../../data/brands';
-import { INSIGHTS } from '../../data/insights';
+import { getLocalizedBrands } from '../../data/brands';
+import { getLocalizedInsights } from '../../data/insights';
 import { APAC_MARKETS } from '../../data/apacMarkets';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -13,7 +13,9 @@ import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './SecondaryPage.module.css';
 
 export function SecondaryPage({ variant = 'retailPartners' }) {
-  const { t, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
+  const brands = getLocalizedBrands(locale);
+  const insights = getLocalizedInsights(locale);
   const isRetail = variant === 'retailPartners';
   const isCollaborate = variant === 'collaborate';
   const isCaseStudies = variant === 'caseStudies';
@@ -125,7 +127,7 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
 
           {isCollaborate && (
             <div className={styles.cardsGrid} data-gsap="stagger">
-              {BRANDS.slice(0, 3).map((b) => (
+              {brands.slice(0, 3).map((b) => (
                 <Link
                   key={b.slug}
                   to={toLocalizedPath(`/brands/${b.slug}`)}
@@ -149,7 +151,7 @@ export function SecondaryPage({ variant = 'retailPartners' }) {
 
           {isCaseStudies && (
             <div className={styles.cardsGrid} data-gsap="stagger">
-              {INSIGHTS.slice(0, 3).map((article) => (
+              {insights.slice(0, 3).map((article) => (
                 <Link
                   key={article.slug}
                   to={toLocalizedPath(`/insights/${article.slug}`)}
