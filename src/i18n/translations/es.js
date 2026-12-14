@@ -1,4 +1,4 @@
-export const es = {
+﻿export const es = {
   "brand": {
     "name": "Lishishi Showroom",
     "shortName": "LISHISHI",
@@ -8,7 +8,7 @@ export const es = {
     "email": "ashlee.yoon@lishishishowroom.com",
     "locationLine": "SEOUL · ASIA-PACIFIC",
     "copyright": "© 2026 LISHISHI SHOWROOM",
-    "developedBy": "DEVELOPED BY NOCAPCODE.INC",
+    "developedByLabel": "DEVELOPED BY",
     "footer": {
       "connectShareHeading": "CONECTAR Y REDES",
       "linkedinShowroom": "LinkedIn — Lishishi Showroom",

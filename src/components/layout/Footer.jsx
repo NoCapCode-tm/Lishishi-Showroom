@@ -173,7 +173,17 @@ export function Footer() {
 
           <div className={styles.legalStack}>
             <p className={styles.bottomMeta}>{t('brand.copyright')}</p>
-            <p className={styles.bottomCredit}>{t('brand.developedBy')}</p>
+            <p className={styles.bottomCredit}>
+              {t('brand.developedByLabel')}{' '}
+              <a
+                href="https://nocapcode.cloud"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.creditLink}
+              >
+                NoCapCode Inc.
+              </a>
+            </p>
           </div>
         </div>
       </div>

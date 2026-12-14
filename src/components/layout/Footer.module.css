@@ -177,6 +177,21 @@
   color: rgba(255, 255, 255, 0.36);
 }
 
+.creditLink {
+  text-transform: none;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.56);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.creditLink:hover {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.72);
+}
+
 @media (max-width: 1020px) {
   .statement {
     text-align: start;

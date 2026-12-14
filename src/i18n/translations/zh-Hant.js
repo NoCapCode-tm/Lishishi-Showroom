@@ -1,4 +1,4 @@
-export const zhHant = {
+﻿export const zhHant = {
   "brand": {
     "name": "Lishishi Showroom",
     "shortName": "LISHISHI",
@@ -8,7 +8,7 @@ export const zhHant = {
     "email": "ashlee.yoon@lishishishowroom.com",
     "locationLine": "SEOUL · ASIA-PACIFIC",
     "copyright": "© 2026 LISHISHI SHOWROOM",
-    "developedBy": "DEVELOPED BY NOCAPCODE.INC",
+    "developedByLabel": "DEVELOPED BY",
     "footer": {
       "connectShareHeading": "聯繫與社群",
       "linkedinShowroom": "LinkedIn — Lishishi Showroom",
