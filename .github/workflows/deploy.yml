@@ -38,6 +38,8 @@ jobs:
           chmod -R +x node_modules/.bin
 
       - name: Optimize images, sync assets, generate sitemap, build, and prerender all routes
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://lishishi-showroom-ss.onrender.com' }}
         run: npm run build
 
       - name: Verify prerendered routes, SPA fallback, optimized media, SEO assets, favicons, and CNAME in dist

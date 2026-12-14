@@ -20,86 +20,10 @@
   z-index: 0;
 }
 
-.heroSlideLayer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-  will-change: opacity, transform;
-  z-index: 0;
-}
-
-.heroSlideActive {
-  opacity: 1;
-  z-index: 1;
-}
-
-.heroSlideLayer > div {
+.heroBg > div {
   height: 100%;
   width: 100%;
   aspect-ratio: auto !important;
-}
-
-.heroDots {
-  position: absolute;
-  inset-inline-start: 50%;
-  bottom: clamp(0.85rem, 1.5vw, 1.5rem);
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-[dir='rtl'] .heroDots {
-  transform: translateX(50%);
-}
-
-.heroDotBtn {
-  width: clamp(32px, 3vw, 48px);
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-}
-
-.heroDotTrack {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 1.5px;
-  background-color: rgba(255, 255, 255, 0.3);
-  overflow: hidden;
-}
-
-.heroDotFill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-color: #ffffff;
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-[dir='rtl'] .heroDotFill {
-  transform-origin: right center;
-}
-
-.heroDotStatic {
-  transform: scaleX(1);
-}
-
-.heroDotRunning {
-  animation: heroDotProgress 5.5s linear forwards;
-}
-
-@keyframes heroDotProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 
 .heroScrim {

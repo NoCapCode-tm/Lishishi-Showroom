@@ -1,18 +1,34 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-function injectProductionSecurityMeta() {
+const DEFAULT_API_URL = 'https://lishishi-showroom-ss.onrender.com';
+
+function resolveApiOrigin(rawUrl) {
+  if (!rawUrl) return '';
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.origin;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+function injectProductionSecurityMeta(apiOrigin) {
   return {
     name: 'inject-production-security-meta',
     apply: 'build',
     transformIndexHtml(html) {
+      const connectSrc = apiOrigin ? `connect-src 'self' ${apiOrigin}` : "connect-src 'self'";
       const csp = [
         "default-src 'self'",
         "script-src 'self'",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com",
         "img-src 'self' data:",
-        "connect-src 'self'",
+        connectSrc,
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self' mailto:"
@@ -29,46 +45,51 @@ function injectProductionSecurityMeta() {
   };
 }
 
-export default defineConfig(({ isSsrBuild }) => ({
-  base: '/',
-  plugins: [react(), injectProductionSecurityMeta()],
-  ssr: {
-    noExternal: ['react-helmet-async']
-  },
-  build: {
-    outDir: isSsrBuild ? 'dist-ssr' : 'dist',
-    sourcemap: false,
-    minify: 'esbuild',
-    cssCodeSplit: true,
-    rollupOptions: isSsrBuild
-      ? {}
-      : {
-          output: {
-            manualChunks(id) {
-              if (id.includes('/src/i18n/translations/')) {
-                return 'i18n';
+export default defineConfig(({ mode, isSsrBuild }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  const apiOrigin = resolveApiOrigin(env.VITE_API_URL || process.env.VITE_API_URL || DEFAULT_API_URL);
+
+  return {
+    base: '/',
+    plugins: [react(), injectProductionSecurityMeta(apiOrigin)],
+    ssr: {
+      noExternal: ['react-helmet-async']
+    },
+    build: {
+      outDir: isSsrBuild ? 'dist-ssr' : 'dist',
+      sourcemap: false,
+      minify: 'esbuild',
+      cssCodeSplit: true,
+      rollupOptions: isSsrBuild
+        ? {}
+        : {
+            output: {
+              manualChunks(id) {
+                if (id.includes('/src/i18n/translations/')) {
+                  return 'i18n';
+                }
+                if (
+                  id.includes('/node_modules/react/') ||
+                  id.includes('/node_modules/react-dom/') ||
+                  id.includes('/node_modules/react-router-dom/') ||
+                  id.includes('/node_modules/react-helmet-async/')
+                ) {
+                  return 'react';
+                }
+                if (id.includes('/node_modules/gsap/') || id.includes('/node_modules/@gsap/')) {
+                  return 'gsap';
+                }
+                if (
+                  id.includes('/node_modules/dotted-map/') ||
+                  id.includes('/node_modules/proj4/') ||
+                  id.includes('/src/data/worldMap.json')
+                ) {
+                  return 'world-map';
+                }
+                return undefined;
               }
-              if (
-                id.includes('/node_modules/react/') ||
-                id.includes('/node_modules/react-dom/') ||
-                id.includes('/node_modules/react-router-dom/') ||
-                id.includes('/node_modules/react-helmet-async/')
-              ) {
-                return 'react';
-              }
-              if (id.includes('/node_modules/gsap/') || id.includes('/node_modules/@gsap/')) {
-                return 'gsap';
-              }
-              if (
-                id.includes('/node_modules/dotted-map/') ||
-                id.includes('/node_modules/proj4/') ||
-                id.includes('/src/data/worldMap.json')
-              ) {
-                return 'world-map';
-              }
-              return undefined;
             }
           }
-        }
-  }
-}));
+    }
+  };
+});

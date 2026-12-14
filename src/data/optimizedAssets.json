@@ -165,6 +165,17 @@
       1057
     ]
   },
+  "brandMaisonViureCard": {
+    "width": 1402,
+    "height": 1122,
+    "src": "/images/opt/brandMaisonViureCard-1402.webp",
+    "srcset": "/images/opt/brandMaisonViureCard-800.webp 800w, /images/opt/brandMaisonViureCard-1402.webp 1402w",
+    "og": "/images/opt/brandMaisonViureCard-og.jpg",
+    "widths": [
+      800,
+      1402
+    ]
+  },
   "contact-seoul-showroom": {
     "width": 1212,
     "height": 960,
@@ -273,30 +284,6 @@
     "src": "/images/opt/home-hero-lineup-1440.webp",
     "srcset": "/images/opt/home-hero-lineup-800.webp 800w, /images/opt/home-hero-lineup-1440.webp 1440w, /images/opt/home-hero-lineup-2560.webp 2560w",
     "og": "/images/opt/home-hero-lineup-og.jpg",
-    "widths": [
-      800,
-      1440,
-      2560
-    ]
-  },
-  "home-landing-hero-2": {
-    "width": 3069,
-    "height": 1304,
-    "src": "/images/opt/home-landing-hero-2-1440.webp",
-    "srcset": "/images/opt/home-landing-hero-2-800.webp 800w, /images/opt/home-landing-hero-2-1440.webp 1440w, /images/opt/home-landing-hero-2-2560.webp 2560w",
-    "og": "/images/opt/home-landing-hero-2-og.jpg",
-    "widths": [
-      800,
-      1440,
-      2560
-    ]
-  },
-  "home-landing-hero-3": {
-    "width": 3068,
-    "height": 1304,
-    "src": "/images/opt/home-landing-hero-3-1440.webp",
-    "srcset": "/images/opt/home-landing-hero-3-800.webp 800w, /images/opt/home-landing-hero-3-1440.webp 1440w, /images/opt/home-landing-hero-3-2560.webp 2560w",
-    "og": "/images/opt/home-landing-hero-3-og.jpg",
     "widths": [
       800,
       1440,

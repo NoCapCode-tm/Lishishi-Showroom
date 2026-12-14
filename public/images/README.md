@@ -6,9 +6,7 @@ No code changes are needed after adding these files.
 
 | Filename Stem | Design Page & Section | Recommended Aspect Ratio |
 |---|---|---|
-| `home-landing-hero` | Home (`/`) — Hero Background Slide 1 (already added) | `3069×1304` (~`21:9` / `16:7` Landscape) |
-| `home-landing-hero-2` | **NEW** Home (`/`) — Hero Background Slide 2 (auto-shuffles once added) | `3069×1304` (~`21:9` / `16:7` Landscape) |
-| `home-landing-hero-3` | **NEW** Home (`/`) — Hero Background Slide 3 (auto-shuffles once added) | `3069×1304` (~`21:9` / `16:7` Landscape) |
+| `home-landing-hero` | Home (`/`) — Static Full-Bleed Hero Background | `3069×1304` (~`21:9` / `16:7` Landscape) |
 | `home-service-representation` | **NEW** Home (`/`) — Market Entry Card 01 (Motion Gallery Portrait) | `4:5` (Portrait) |
 | `home-slide-maison-viure` | **NEW** Home (`/`) — Shuffling Brand Slide 1 (Maison Viure Coastal) | `16:9` (Landscape) |
 | `home-slide-lishishi-cashmere` | **NEW** Home (`/`) — Shuffling Brand Slide 2 (Lishishi Cashmere Horse & Steppe) | `16:9` (Landscape) |
