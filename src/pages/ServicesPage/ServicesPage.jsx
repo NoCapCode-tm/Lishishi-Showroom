@@ -98,36 +98,38 @@ export function ServicesPage() {
 
           <div className={styles.capabilityList} data-gsap="stagger">
             {SERVICES.map((svc) => (
-              <article key={svc.id} id={svc.id} className={styles.capabilityRow} data-gsap-item>
-                <div className={styles.rowHeader}>
-                  <span className={styles.num}>{svc.num}</span>
-                  <h3 className={`serifHeading ${styles.svcTitle}`}>{svc.title}</h3>
-                </div>
+              <article key={svc.id} id={svc.id} className={styles.capabilityItem} data-gsap-item>
+                <Link
+                  to={toLocalizedPath(`/partner-with-us?service=${encodeURIComponent(svc.id)}`)}
+                  className={styles.capabilityRow}
+                  aria-label={`${svc.title} — ${t('cta.partnerWithUs')}`}
+                >
+                  <div className={styles.rowHeader}>
+                    <span className={styles.num}>{svc.num}</span>
+                    <h3 className={`serifHeading ${styles.svcTitle}`}>{svc.title}</h3>
+                  </div>
 
-                <div className={styles.rowCol}>
-                  <p className={styles.colLabel}>{t('services.practice.colWhat')}</p>
-                  <p className={styles.colText}>{svc.whatItIs}</p>
-                </div>
+                  <div className={styles.rowCol}>
+                    <p className={styles.colLabel}>{t('services.practice.colWhat')}</p>
+                    <p className={styles.colText}>{svc.whatItIs}</p>
+                  </div>
 
-                <div className={styles.rowCol}>
-                  <p className={styles.colLabel}>{t('services.practice.colHow')}</p>
-                  <p className={styles.colText}>{svc.howItWorks}</p>
-                </div>
+                  <div className={styles.rowCol}>
+                    <p className={styles.colLabel}>{t('services.practice.colHow')}</p>
+                    <p className={styles.colText}>{svc.howItWorks}</p>
+                  </div>
 
-                <div className={styles.rowCol}>
-                  <p className={styles.colLabel}>{t('services.practice.colBenefit')}</p>
-                  <p className={styles.colText}>{svc.theBenefit}</p>
-                </div>
+                  <div className={styles.rowCol}>
+                    <p className={styles.colLabel}>{t('services.practice.colBenefit')}</p>
+                    <p className={styles.colText}>{svc.theBenefit}</p>
+                  </div>
 
-                <div className={styles.rowAction}>
-                  <Link
-                    to={toLocalizedPath(`/partner-with-us?service=${encodeURIComponent(svc.id)}`)}
-                    className={styles.arrowAction}
-                    aria-label={`${svc.title} — ${t('cta.partnerWithUs')}`}
-                  >
-                    <ArrowUpRight size={15} />
-                  </Link>
-                </div>
+                  <div className={styles.rowAction} aria-hidden="true">
+                    <span className={styles.arrowAction}>
+                      <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+                </Link>
               </article>
             ))}
           </div>

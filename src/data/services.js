@@ -64,3 +64,20 @@ export const SERVICES = [
     theBenefit: 'Market resonance without compromise.'
   }
 ];
+
+/**
+ * Resolves a `?service=` query parameter (slug id, title, or item number)
+ * to the canonical service title used in PartnerPage's category dropdown.
+ */
+export function resolveServiceCategory(serviceParam) {
+  if (!serviceParam || typeof serviceParam !== 'string') return '';
+  const normalized = serviceParam.trim().toLowerCase();
+  if (!normalized) return '';
+  const matched = SERVICES.find(
+    (svc) =>
+      svc.id.toLowerCase() === normalized ||
+      svc.title.toLowerCase() === normalized ||
+      svc.num.toLowerCase() === normalized
+  );
+  return matched ? matched.title : '';
+}

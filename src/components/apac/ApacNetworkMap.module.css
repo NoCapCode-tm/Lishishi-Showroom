@@ -1,17 +1,17 @@
 .wrapper {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.9fr);
-  gap: clamp(2rem, 4.5vw, 5rem);
+  gap: clamp(2rem, 4.5vw, 5.5rem);
   align-items: center;
 }
 
 .mapCard {
   background-color: var(--color-white);
-  border: 1px solid var(--color-border-light);
-  padding: clamp(1rem, 2.2vw, 2rem);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  padding: clamp(1rem, 2.4vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: clamp(1rem, 1.5vw, 1.65rem);
 }
 
 .mapCanvas {
@@ -19,7 +19,7 @@
   width: 100%;
   aspect-ratio: 142 / 68;
   direction: ltr;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .worldSvg {
@@ -31,41 +31,11 @@
   fill: rgba(20, 20, 20, 0.24);
 }
 
-.tradeArc {
-  stroke: rgba(20, 20, 20, 0.16);
-  stroke-width: 0.34;
-  stroke-dasharray: 1.1 1.1;
-}
-
-.originPill {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.65rem;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border-light);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  font-size: clamp(9.5px, 0.72vw, 15px);
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.originDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #6b6b66;
-}
-
 .marketDotBtn {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: clamp(18px, 1.5vw, 24px);
-  height: clamp(18px, 1.5vw, 24px);
+  width: clamp(18px, 1.5vw, 30px);
+  height: clamp(18px, 1.5vw, 30px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -77,8 +47,8 @@
 }
 
 .pinCore {
-  width: 8px;
-  height: 8px;
+  width: clamp(7px, 0.6vw, 12px);
+  height: clamp(7px, 0.6vw, 12px);
   border-radius: 50%;
   background-color: #ffffff;
   border: 1.5px solid var(--color-ink);
@@ -90,21 +60,21 @@
 }
 
 .marketDotActive .pinCore {
-  width: 10px;
-  height: 10px;
+  width: clamp(9px, 0.78vw, 15px);
+  height: clamp(9px, 0.78vw, 15px);
   background-color: var(--color-ink);
   box-shadow: 0 0 0 4px rgba(20, 20, 20, 0.14);
 }
 
 .activeTag {
   position: absolute;
-  top: -26px;
+  top: clamp(-36px, -1.9vw, -24px);
   left: 50%;
   transform: translateX(-50%);
   background-color: var(--color-ink);
   color: var(--color-white);
-  padding: 3px 9px;
-  font-size: clamp(9.5px, 0.72vw, 15px);
+  padding: clamp(3px, 0.25vw, 5px) clamp(8px, 0.6vw, 14px);
+  font-size: clamp(9.5px, 0.72vw, 16px);
   letter-spacing: 0.04em;
   white-space: nowrap;
   pointer-events: none;
@@ -113,14 +83,14 @@
 .marketPillsBar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  padding-top: 0.9rem;
+  gap: clamp(0.35rem, 0.45vw, 0.6rem);
+  padding-top: clamp(0.85rem, 1.1vw, 1.25rem);
   border-top: 1px solid var(--color-border-light);
 }
 
 .marketChip {
-  min-height: 32px;
-  padding: 0.35rem 0.72rem;
+  min-height: clamp(32px, 2.2vw, 44px);
+  padding: 0.35rem clamp(0.7rem, 0.8vw, 1rem);
   font-size: clamp(10.5px, 0.78vw, 16px);
   letter-spacing: 0.04em;
   border: 1px solid var(--color-border-light);
@@ -142,10 +112,11 @@
 .inspector {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .marketTitle {
-  font-size: clamp(2rem, 2.8vw, 3rem);
+  font-size: clamp(2rem, 2.8vw, 3.4rem);
   margin-top: 0.65rem;
 }
 
@@ -199,14 +170,22 @@
   .wrapper {
     grid-template-columns: 1fr;
   }
-
-  .originPill {
-    display: none;
-  }
 }
 
 @media (max-width: 600px) {
   .marketChip {
     min-height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .metaRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .metaValue {
+    text-align: start;
   }
 }

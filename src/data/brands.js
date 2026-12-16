@@ -9,6 +9,14 @@ export const BRANDS = [
     cardSummary: 'Sculpted resortwear and evening silhouettes driven by light and motion.',
     cardMediaKey: 'brandMaisonViureGrid',
     heroMediaKey: 'brandMaisonViureHero',
+    heroBodyMediaKey: 'brandMaisonViureHeroBody',
+    heroLayeredConfig: {
+      aspectRatio: '3069 / 1304',
+      focalX: '73%',
+      bodyTop: '0%',
+      bodyHeight: '100%',
+      variant: 'maison-viure'
+    },
     heroSubtitle: 'Parisian sensitivity translated into luminous coastal fluidity.',
     storyLead:
       'A celebration of natural light, mineral drapery and unhurried silhouettes calibrated for resort and evening.',
@@ -37,6 +45,14 @@ export const BRANDS = [
     cardSummary: 'Pure Mongolian cashmere spun and crafted with timeless Italian restraint.',
     cardMediaKey: 'brandLishishiCashmereCard',
     heroMediaKey: 'brandLishishiCashmereHero',
+    heroBodyMediaKey: 'brandLishishiCashmereHeroBody',
+    heroLayeredConfig: {
+      aspectRatio: '3068 / 1356',
+      focalX: '49%',
+      bodyTop: '47.6401%',
+      bodyHeight: '51.4749%',
+      variant: 'lishishi-cashmere'
+    },
     heroSubtitle: 'Traceable Inner-Asian fibre meets Italian mill mastery.',
     storyLead:
       'A modern wardrobe shaped by raw material integrity and an instinctive understanding of how women live now.',

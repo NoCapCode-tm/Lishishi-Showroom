@@ -182,8 +182,3 @@ export const APAC_MARKETS = [
     latLng: { lat: 19.076, lng: 72.8777 }
   }
 ];
-
-export const ORIGIN_PINS = [
-  { id: 'us', label: 'United States', coords: { x: 18, y: 39 }, latLng: { lat: 39.8283, lng: -98.5795 } },
-  { id: 'eu-uk', label: 'EU & UK', coords: { x: 46, y: 31 }, latLng: { lat: 48.8566, lng: 2.3522 } }
-];

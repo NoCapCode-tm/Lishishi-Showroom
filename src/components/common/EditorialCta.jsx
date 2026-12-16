@@ -53,8 +53,16 @@ export function EditorialCta({
     return (
       <SectionIndex id={id} name={resolvedHeading} labelledBy={`${id}-title`} className={styles.steppeWrapper}>
         <div className={styles.steppeBg}>
-          <EditorialImage mediaKey={customMediaKey || 'brandLishishiCashmereCta'} aspectRatio="21 / 8" tone="stone" parallax />
-          <div className={styles.steppeOverlay} />
+          <EditorialImage
+            mediaKey={customMediaKey || 'brandLishishiCashmereCta'}
+            aspectRatio="3068 / 1000"
+            transparentBg
+            objectFit="cover"
+            objectPosition="center bottom"
+            priority
+            showSlotHint={false}
+          />
+          <div className={styles.steppeOverlay} aria-hidden="true" />
         </div>
         <div className={styles.steppeContent}>
           <div className="container">

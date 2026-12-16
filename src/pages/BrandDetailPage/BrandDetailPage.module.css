@@ -7,6 +7,19 @@
   background-color: #1c1c1b;
 }
 
+/* Layered Cutout Hero (Maison Viure & Lishishi Cashmere) */
+.heroSectionLayered {
+  min-height: 0;
+  aspect-ratio: var(--hero-ratio, 3069 / 1304);
+  width: 100%;
+  display: block;
+  background-color: #6a8ea9;
+}
+
+.heroVariantSteppe {
+  background-color: #8b7b59;
+}
+
 .heroBg {
   position: absolute;
   inset: 0;
@@ -18,11 +31,146 @@
   aspect-ratio: auto !important;
 }
 
+.heroLayeredStageBg,
+.heroLayeredStageBody {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroLayeredStageBg {
+  z-index: 0;
+}
+
+.heroLayeredStageBg > div {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.heroLayeredStageBody {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.heroBodyBox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hero-body-top, 0%);
+  height: var(--hero-body-height, 100%);
+}
+
+.heroBodyBox > div {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
 .heroScrim {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at center, rgba(14, 14, 14, 0.34), rgba(14, 14, 14, 0.56));
   pointer-events: none;
+}
+
+.heroLayeredScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 26, 42, 0.42) 0%,
+    rgba(10, 26, 42, 0.16) 28%,
+    rgba(10, 26, 42, 0) 52%
+  );
+  pointer-events: none;
+}
+
+:global([dir='rtl']) .heroLayeredScrim {
+  background: linear-gradient(
+    270deg,
+    rgba(10, 26, 42, 0.42) 0%,
+    rgba(10, 26, 42, 0.16) 28%,
+    rgba(10, 26, 42, 0) 52%
+  );
+}
+
+.heroVariantSteppe .heroLayeredScrim {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 18, 10, 0.34) 0%,
+    rgba(24, 18, 10, 0.12) 30%,
+    rgba(24, 18, 10, 0) 56%
+  );
+}
+
+:global([dir='rtl']) .heroVariantSteppe .heroLayeredScrim {
+  background: linear-gradient(
+    270deg,
+    rgba(24, 18, 10, 0.34) 0%,
+    rgba(24, 18, 10, 0.12) 30%,
+    rgba(24, 18, 10, 0) 56%
+  );
+}
+
+.heroTitleBehindWrap {
+  position: absolute;
+  inset-inline: 0;
+  top: 17%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.heroVariantSteppe .heroTitleBehindWrap {
+  top: 38.2%;
+  display: block;
+}
+
+.heroTitleBehind {
+  color: #ffffff;
+  font-size: clamp(2.85rem, 9.2vw, 15rem);
+  text-align: center;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(10, 26, 42, 0.14);
+}
+
+.heroTitleStaggered {
+  display: block;
+  width: 100%;
+  font-size: clamp(2.35rem, 8.6vw, 13.8rem);
+  line-height: 1;
+  text-align: start;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(24, 18, 10, 0.18);
+}
+
+.staggerLine1 {
+  display: block;
+  margin-inline-start: 21.6%;
+}
+
+.staggerLine2 {
+  display: block;
+  margin-inline-start: 45%;
+  margin-top: -0.4em;
+}
+
+.heroOverlayLayered {
+  position: absolute;
+  inset-inline: 0;
+  top: 43%;
+  z-index: 4;
+  color: #ffffff;
+}
+
+.heroVariantSteppe .heroOverlayLayered {
+  top: 27.5%;
+}
+
+.heroVariantSteppe .subtitleLine {
+  max-width: 44ch;
 }
 
 .heroOverlay {
@@ -47,12 +195,12 @@
   font-size: var(--text-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .subtitleLine {
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.84);
   max-width: 28ch;
   line-height: 1.5;
 }
@@ -72,20 +220,21 @@
 
 .storyGrid {
   display: grid;
-  grid-template-columns: 0.65fr 1.15fr 1.35fr;
-  gap: clamp(2rem, 4.5vw, 5rem);
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.15fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 4.5vw, 5.5rem);
   align-items: start;
 }
 
 .storyHeading {
   font-size: var(--text-h2);
-  max-width: 12ch;
+  max-width: 7.5em;
 }
 
 .storyCopyCol {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.05rem;
+  max-width: 52ch;
 }
 
 .storyLead {
@@ -109,54 +258,40 @@
 
 .collectionGrid {
   display: grid;
-  grid-template-columns: 1.4fr 0.85fr;
-  gap: clamp(2rem, 5vw, 5.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.78fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: end;
 }
 
 .collectionMediaPair {
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  gap: clamp(1rem, 2vw, 2rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(1rem, 2vw, 2.25rem);
+  align-items: end;
 }
 
 .collectionCopy {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
+  padding-bottom: 0.25rem;
 }
 
 .collectionHeading {
   font-size: var(--text-h2);
+  max-width: 5.8em;
 }
 
 /* 3-Column Specs Strip */
 .specsSection {
   background-color: var(--color-bg-light);
-  padding-block: var(--section-py-sm);
+  padding-block: var(--section-py);
 }
 
 .specsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.75rem, 4vw, 4.5rem);
-}
-
-.dossierRow {
-  margin-top: clamp(2rem, 3.5vw, 3rem);
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--color-border-light);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 4vw, 4.5rem);
-}
-
-@media (max-width: 767px) {
-  .specsGrid,
-  .dossierRow {
-    grid-template-columns: 1fr;
-  }
+  gap: clamp(1.75rem, 4vw, 5rem);
 }
 
 .specCol {
@@ -183,20 +318,21 @@
 
 .relatedHeader {
   display: grid;
-  grid-template-columns: 0.7fr 1.6fr;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr) minmax(0, 0.7fr);
   align-items: baseline;
   gap: 1.5rem;
-  margin-bottom: clamp(2rem, 3.5vw, 3.5rem);
+  margin-bottom: clamp(2rem, 3.8vw, 4rem);
 }
 
 .relatedHeading {
   font-size: var(--text-h2);
+  text-align: center;
 }
 
 .relatedGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.5rem, 3.2vw, 3.5rem);
 }
 
 .relatedCard {
@@ -229,8 +365,11 @@
   }
 
   .heroMeta {
-    align-items: center;
     order: 2;
+  }
+
+  .heroOverlay:not(.heroOverlayLayered) .heroMeta {
+    align-items: center;
   }
 
   .storyGrid,
@@ -240,10 +379,114 @@
   .relatedGrid {
     grid-template-columns: 1fr;
   }
+
+  .storyGrid,
+  .collectionGrid {
+    align-items: start;
+  }
+
+  .storyHeading,
+  .collectionHeading,
+  .storyCopyCol {
+    max-width: 100%;
+  }
+
+  .collectionCopy {
+    padding-bottom: 0;
+  }
+
+  .relatedHeader {
+    gap: 0.75rem;
+  }
+
+  .relatedHeading {
+    text-align: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .heroSectionLayered {
+    aspect-ratio: auto;
+    min-height: clamp(360px, 92vw, 460px);
+  }
+
+  .heroLayeredStageBg,
+  .heroLayeredStageBody {
+    top: 0;
+    bottom: 0;
+    left: var(--hero-focal-x, 50%);
+    right: auto;
+    width: auto;
+    height: 100%;
+    aspect-ratio: var(--hero-ratio, 3069 / 1304);
+    min-width: 100%;
+    transform: translateX(calc(-1 * var(--hero-focal-x, 50%)));
+  }
+
+  .heroLayeredScrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 26, 42, 0.22) 0%,
+      rgba(10, 26, 42, 0) 35%,
+      rgba(10, 26, 42, 0.72) 100%
+    );
+  }
+
+  .heroVariantSteppe .heroLayeredScrim {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 16, 10, 0.56) 0%,
+      rgba(20, 16, 10, 0.18) 38%,
+      rgba(20, 16, 10, 0) 65%
+    );
+  }
+
+  .heroTitleBehindWrap {
+    top: 7%;
+  }
+
+  .heroVariantSteppe .heroTitleBehindWrap {
+    top: 41%;
+  }
+
+  .heroTitleBehind {
+    font-size: clamp(2.5rem, 12vw, 4.25rem);
+  }
+
+  .heroTitleStaggered {
+    font-size: clamp(2.55rem, 12.2vw, 4.5rem);
+    line-height: 1;
+  }
+
+  .staggerLine1 {
+    margin-inline-start: 6%;
+  }
+
+  .staggerLine2 {
+    margin-inline-start: 35%;
+    margin-top: -0.34em;
+  }
+
+  .heroOverlayLayered {
+    top: auto;
+    bottom: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .heroVariantSteppe .heroOverlayLayered {
+    top: 8%;
+    bottom: auto;
+    padding-bottom: 0;
+  }
+
+  .heroOverlayLayered .subtitleLine {
+    max-width: 34ch;
+  }
 }
 
 @media (max-width: 600px) {
   .collectionMediaPair {
     grid-template-columns: 1fr;
+    align-items: stretch;
   }
 }

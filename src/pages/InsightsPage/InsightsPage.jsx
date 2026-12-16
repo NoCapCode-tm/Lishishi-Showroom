@@ -6,9 +6,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { getLocalizedInsights } from '../../data/insights';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './InsightsPage.module.css';
 
@@ -56,7 +54,6 @@ export function InsightsPage() {
   const sections = [
     { id: 'insights-hero', name: t('insights.hero.title') },
     { id: 'insights-feed', name: t('nav.links.insights') },
-    { id: 'insights-related', name: t('nav.exploreHeading') },
     { id: 'insights-cta', name: t('cta.insightsHeading') }
   ];
 
@@ -69,12 +66,8 @@ export function InsightsPage() {
         sections={sections}
         breadcrumbs={breadcrumbs}
         imageKey="brandAtelierNomaCard"
-        relatedPaths={['/brands', '/apac-network', '/partner-with-us']}
+        relatedPaths={['/brands', '/apac-network', '/partner-with-us', '/directory']}
       />
-
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
 
       {/* Header & Filter Bar */}
       <SectionIndex id="insights-hero" name={t('insights.hero.title')} labelledBy="insights-hero-title" className={styles.heroSection}>
@@ -116,14 +109,16 @@ export function InsightsPage() {
           {leadArticle && (
             <article className={styles.leadArticle} data-insight-card>
               <Link to={toLocalizedPath(`/insights/${leadArticle.slug}`)} className={styles.articleLink}>
-                <EditorialImage
-                  mediaKey={leadArticle.mediaKey}
-                  aspectRatio="1430 / 1000"
-                  objectPosition="center 15%"
-                  tone="stone"
-                  priority
-                  parallax
-                />
+                <div className={styles.leadMedia}>
+                  <EditorialImage
+                    mediaKey={leadArticle.mediaKey}
+                    aspectRatio="16 / 9"
+                    objectPosition="center 12%"
+                    tone="stone"
+                    priority
+                    parallax
+                  />
+                </div>
                 <div className={styles.articleMeta}>
                   <p className={styles.metaLine}>
                     {leadArticle.categoryLabel} · {leadArticle.date}
@@ -140,13 +135,15 @@ export function InsightsPage() {
               {secondaryArticles.map((item) => (
                 <article key={item.slug} className={styles.secondaryCard} data-insight-card>
                   <Link to={toLocalizedPath(`/insights/${item.slug}`)} className={styles.articleLink}>
-                    <EditorialImage
-                      mediaKey={item.mediaKey}
-                      aspectRatio="1430 / 1000"
-                      objectPosition="center 20%"
-                      tone="stone"
-                      parallax
-                    />
+                    <div className={styles.secondaryMedia}>
+                      <EditorialImage
+                        mediaKey={item.mediaKey}
+                        aspectRatio="16 / 10"
+                        objectPosition="center 20%"
+                        tone="stone"
+                        parallax
+                      />
+                    </div>
                     <div className={styles.articleMeta}>
                       <p className={styles.metaLine}>
                         {item.categoryLabel} · {item.date}
@@ -161,16 +158,6 @@ export function InsightsPage() {
           )}
         </div>
       </SectionIndex>
-
-      <RelatedPages
-        id="insights-related"
-        links={[
-          { label: t('nav.links.directory'), to: '/directory' },
-          // { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' }, // temporarily hidden
-          { label: t('nav.links.brands'), to: '/brands' },
-          { label: t('nav.links.apacNetwork'), to: '/apac-network' }
-        ]}
-      />
 
       {/* Seated CTA */}
       <EditorialCta

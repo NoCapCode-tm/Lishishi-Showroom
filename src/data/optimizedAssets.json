@@ -77,6 +77,18 @@
       2560
     ]
   },
+  "brand-lishishi-cashmere-hero-body": {
+    "width": 3068,
+    "height": 698,
+    "src": "/images/opt/brand-lishishi-cashmere-hero-body-1440.webp",
+    "srcset": "/images/opt/brand-lishishi-cashmere-hero-body-800.webp 800w, /images/opt/brand-lishishi-cashmere-hero-body-1440.webp 1440w, /images/opt/brand-lishishi-cashmere-hero-body-2560.webp 2560w",
+    "og": "/images/opt/brand-lishishi-cashmere-hero-body-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
+    ]
+  },
   "brand-lishishi-cashmere-hero": {
     "width": 3068,
     "height": 1356,
@@ -119,6 +131,18 @@
     "widths": [
       800,
       1430
+    ]
+  },
+  "brand-maison-viure-hero-body": {
+    "width": 3068,
+    "height": 1304,
+    "src": "/images/opt/brand-maison-viure-hero-body-1440.webp",
+    "srcset": "/images/opt/brand-maison-viure-hero-body-800.webp 800w, /images/opt/brand-maison-viure-hero-body-1440.webp 1440w, /images/opt/brand-maison-viure-hero-body-2560.webp 2560w",
+    "og": "/images/opt/brand-maison-viure-hero-body-og.jpg",
+    "widths": [
+      800,
+      1440,
+      2560
     ]
   },
   "brand-maison-viure-hero": {

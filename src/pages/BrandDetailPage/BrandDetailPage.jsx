@@ -5,9 +5,7 @@ import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandDetailSchema } from '../../seo/schemaBuilders';
 import { getLocalizedBrands, getLocalizedBrandBySlug } from '../../data/brands';
 import { BASE_DOMAIN } from '../../i18n/locales';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { NotFoundPage } from '../NotFoundPage/NotFoundPage';
 import styles from './BrandDetailPage.module.css';
@@ -45,7 +43,6 @@ export function BrandDetailPage() {
     { id: 'brand-collection', name: brand.collectionHeading },
     { id: 'brand-specs', name: t('brands.detail.positioningLabel') },
     { id: 'brand-related', name: t('brands.detail.relatedHeading') },
-    { id: 'brand-nav-links', name: t('nav.exploreHeading') },
     { id: 'brand-cta', name: t('cta.brandWholesale', { brand: brand.name }) }
   ];
 
@@ -57,6 +54,13 @@ export function BrandDetailPage() {
   );
 
   const storyRatios = brand.storyMediaAspectRatios || ['1146 / 1140', '4 / 5'];
+  const layeredCfg = brand.heroLayeredConfig;
+  const hasLayeredHero = Boolean(brand.heroBodyMediaKey && layeredCfg);
+  const isSteppeHero = layeredCfg?.variant === 'lishishi-cashmere';
+  const nameParts = brand.name.split(' ');
+  const canStaggerName = isSteppeHero && nameParts.length >= 2;
+  const heroTitleFirst = canStaggerName ? nameParts[0] : brand.name;
+  const heroTitleRest = canStaggerName ? nameParts.slice(1).join(' ') : '';
 
   return (
     <>
@@ -71,32 +75,106 @@ export function BrandDetailPage() {
         extraSchemas={[brandSchema]}
       />
 
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
-
       {/* Full-Bleed Brand Hero */}
-      <SectionIndex id="brand-hero" name={brand.name} labelledBy="brand-hero-title" className={styles.heroSection}>
-        <div className={styles.heroBg}>
-          <EditorialImage
-            mediaKey={brand.heroMediaKey}
-            aspectRatio="3069 / 1304"
-            tone="charcoal"
-            objectPosition="center center"
-            priority
-            parallax
-          />
-          <div className={styles.heroScrim} />
-        </div>
-        <div className={`container ${styles.heroOverlay}`}>
-          <div className={styles.heroMeta} data-gsap="hero">
-            <p className={styles.originLine}>{brand.originCategory}</p>
-            <p className={styles.subtitleLine}>{brand.heroSubtitle}</p>
-          </div>
-          <h1 id="brand-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
-            {brand.name}
-          </h1>
-        </div>
+      <SectionIndex
+        id="brand-hero"
+        name={brand.name}
+        labelledBy="brand-hero-title"
+        className={`${styles.heroSection} ${hasLayeredHero ? styles.heroSectionLayered : ''} ${
+          isSteppeHero ? styles.heroVariantSteppe : ''
+        }`}
+        style={
+          hasLayeredHero
+            ? {
+                '--hero-ratio': layeredCfg.aspectRatio,
+                '--hero-focal-x': layeredCfg.focalX
+              }
+            : undefined
+        }
+      >
+        {hasLayeredHero ? (
+          <>
+            <div className={styles.heroLayeredStageBg}>
+              <EditorialImage
+                mediaKey={brand.heroMediaKey}
+                aspectRatio={layeredCfg.aspectRatio}
+                tone="charcoal"
+                objectFit="fill"
+                priority
+                animate={false}
+              />
+              <div className={styles.heroLayeredScrim} aria-hidden="true" />
+            </div>
+
+            <div className={styles.heroTitleBehindWrap} data-gsap="hero">
+              <h1
+                id="brand-hero-title"
+                className={`serifHeading ${styles.heroTitleBehind} ${
+                  canStaggerName ? styles.heroTitleStaggered : ''
+                }`}
+              >
+                {canStaggerName ? (
+                  <>
+                    <span className={styles.staggerLine1}>{heroTitleFirst}</span>
+                    <span className={styles.staggerLine2}>{heroTitleRest}</span>
+                  </>
+                ) : (
+                  brand.name
+                )}
+              </h1>
+            </div>
+
+            <div className={styles.heroLayeredStageBody} aria-hidden="true">
+              <div
+                className={styles.heroBodyBox}
+                style={{
+                  '--hero-body-top': layeredCfg.bodyTop,
+                  '--hero-body-height': layeredCfg.bodyHeight
+                }}
+              >
+                <EditorialImage
+                  mediaKey={brand.heroBodyMediaKey}
+                  aspectRatio={layeredCfg.aspectRatio}
+                  transparentBg
+                  objectFit="fill"
+                  priority
+                  animate={false}
+                  showSlotHint={false}
+                />
+              </div>
+            </div>
+
+            <div className={`container ${styles.heroOverlayLayered}`}>
+              <div className={styles.heroMeta} data-gsap="hero">
+                <p className={styles.originLine}>{brand.originCategory}</p>
+                <p className={styles.subtitleLine}>{brand.heroSubtitle}</p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className={styles.heroBg}>
+              <EditorialImage
+                mediaKey={brand.heroMediaKey}
+                aspectRatio="3069 / 1304"
+                tone="charcoal"
+                objectPosition="center center"
+                priority
+                parallax
+              />
+              <div className={styles.heroScrim} />
+            </div>
+            <div className={`container ${styles.heroOverlay}`}>
+              <div className={styles.heroMeta} data-gsap="hero">
+                <p className={styles.originLine}>{brand.originCategory}</p>
+                <p className={styles.subtitleLine}>{brand.heroSubtitle}</p>
+              </div>
+              <h1 id="brand-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
+                {brand.name}
+              </h1>
+            </div>
+          </>
+        )}
       </SectionIndex>
 
       {/* The Brand Story 3-Column Band */}
@@ -177,23 +255,6 @@ export function BrandDetailPage() {
               <p className={styles.specText}>{brand.apacPresence}</p>
             </div>
           </div>
-
-          {(brand.heritage || brand.lookbookNotes) && (
-            <div className={styles.dossierRow} data-gsap="stagger">
-              {brand.heritage && (
-                <div className={styles.specCol} data-gsap-item>
-                  <h3 className={`serifHeading ${styles.specTitle}`}>{t('brands.detail.heritageLabel')}</h3>
-                  <p className={styles.specText}>{brand.heritage}</p>
-                </div>
-              )}
-              {brand.lookbookNotes && (
-                <div className={styles.specCol} data-gsap-item>
-                  <h3 className={`serifHeading ${styles.specTitle}`}>{t('brands.detail.lookbookLabel')}</h3>
-                  <p className={styles.specText}>{brand.lookbookNotes}</p>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </SectionIndex>
 
@@ -231,9 +292,6 @@ export function BrandDetailPage() {
           </div>
         </div>
       </SectionIndex>
-
-      {/* Contextual Referring Links */}
-      <RelatedPages id="brand-nav-links" links={relatedLinks} />
 
       {/* Wholesale CTA */}
       <EditorialCta

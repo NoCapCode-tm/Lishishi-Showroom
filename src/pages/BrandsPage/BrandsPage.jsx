@@ -6,10 +6,7 @@ import { buildBrandsListSchema } from '../../seo/schemaBuilders';
 import { getLocalizedBrands } from '../../data/brands';
 import { getLocalizedFaqs } from '../../data/faqs';
 import { BASE_DOMAIN } from '../../i18n/locales';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './BrandsPage.module.css';
 
@@ -33,8 +30,6 @@ export function BrandsPage() {
   const sections = [
     { id: 'brands-hero', name: t('brands.hero.title') },
     { id: 'brands-portfolio', name: t('nav.links.brands') },
-    { id: 'brands-faq', name: t('faq.heading') },
-    { id: 'brands-related', name: t('nav.exploreHeading') },
     { id: 'brands-cta', name: t('cta.brandsHeading') }
   ];
 
@@ -54,15 +49,11 @@ export function BrandsPage() {
         extraSchemas={[listSchema]}
       />
 
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
-
       {/* Header Band */}
       <SectionIndex id="brands-hero" name={t('brands.hero.title')} labelledBy="brands-hero-title" className={styles.heroSection}>
         <div className="container">
           <div className={styles.headerGrid}>
-            <p className="eyebrow" data-gsap="hero">{t('brands.hero.eyebrow')}</p>
+            <p className={`eyebrow ${styles.heroEyebrow}`} data-gsap="hero">{t('brands.hero.eyebrow')}</p>
             <h1 id="brands-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
               {t('brands.hero.title')}
             </h1>
@@ -112,12 +103,6 @@ export function BrandsPage() {
           </div>
         </div>
       </SectionIndex>
-
-      {/* AEO / GEO FAQs */}
-      <FaqAccordion id="brands-faq" faqs={brandFaqs} />
-
-      {/* Contextual Referring Links */}
-      <RelatedPages id="brands-related" links={relatedLinks} />
 
       {/* Bottom Duo CTA */}
       <EditorialCta

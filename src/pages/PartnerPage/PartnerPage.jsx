@@ -1,8 +1,9 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
+import { SERVICES, resolveServiceCategory } from '../../data/services';
 import { getLocalizedFaqs } from '../../data/faqs';
 import {
   sanitizeSingleLine,
@@ -12,10 +13,7 @@ import {
   createSubmissionGuard
 } from '../../utils/security';
 import { useCountries } from '../../hooks/useCountries';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './PartnerPage.module.css';
 import axios from 'axios';
@@ -26,22 +24,31 @@ export function PartnerPage() {
   const partnerFaqs = getLocalizedFaqs('partner', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
-  const initialBrandRef = sanitizeSingleLine(searchParams.get('brand') || searchParams.get('service') || '', 80);
+  const brandParam = sanitizeSingleLine(searchParams.get('brand') || '', 80);
+  const serviceParam = sanitizeSingleLine(searchParams.get('service') || '', 80);
   const marketParam = sanitizeSingleLine(searchParams.get('market') || '', 60);
+  const initialCategory = resolveServiceCategory(serviceParam);
 
   const [form, setForm] = useState({
     brandName: '',
     website: '',
     country: marketParam,
-    category: '',
+    category: initialCategory,
     contactPerson: '',
     email: '',
     currentMarkets: '',
-    expansionGoals: initialBrandRef,
+    expansionGoals: brandParam,
     message: '',
     hpTrap: ''
   });
   const [status, setStatus] = useState({ type: 'idle', text: '', mailto: '' });
+
+  useEffect(() => {
+    if (!initialCategory) return;
+    setForm((prev) =>
+      prev.category === initialCategory ? prev : { ...prev, category: initialCategory }
+    );
+  }, [initialCategory]);
 
   const handleMatchedCountry = useCallback(
     (countryName) => {
@@ -125,8 +132,7 @@ export function PartnerPage() {
 
   const sections = [
     { id: 'partner-hero', name: t('partner.hero.title') },
-    { id: 'partner-form', name: t('partner.formSection.heading') },
-    { id: 'partner-faq', name: t('faq.heading') }
+    { id: 'partner-form', name: t('partner.formSection.heading') }
   ];
 
   return (
@@ -135,19 +141,12 @@ export function PartnerPage() {
         title={t('partner.seoTitle')}
         description={t('partner.seoDescription')}
         pageType="WebPage"
-        sections={[
-          ...sections,
-          { id: 'partner-related', name: t('nav.exploreHeading') }
-        ]}
+        sections={sections}
         breadcrumbs={breadcrumbs}
         faqs={partnerFaqs}
         imageKey="partnerHero"
         relatedPaths={['/services', '/apac-network', '/contact']}
       />
-
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
 
       {/* Studio Banner Hero */}
       <SectionIndex id="partner-hero" name={t('partner.hero.title')} labelledBy="partner-hero-title" className={styles.heroSection}>
@@ -155,7 +154,8 @@ export function PartnerPage() {
           <EditorialImage
             mediaKey="partnerHero"
             aspectRatio="3068 / 1262"
-            objectPosition="center center"
+            objectPosition="left bottom"
+            imageClassName={styles.heroImg}
             tone="stone"
             priority
             parallax
@@ -260,15 +260,20 @@ export function PartnerPage() {
                   <label htmlFor="p-category" className={styles.label}>
                     {t('partner.formSection.fields.category')}
                   </label>
-                  <input
+                  <select
                     id="p-category"
                     name="category"
-                    type="text"
-                    maxLength={80}
                     value={form.category}
                     onChange={handleChange}
                     className={styles.input}
-                  />
+                  >
+                    <option value="">Select Category</option>
+                    {SERVICES.map((svc) => (
+                      <option key={svc.id} value={svc.title}>
+                        {svc.title}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
@@ -381,17 +386,6 @@ export function PartnerPage() {
           </div>
         </div>
       </SectionIndex>
-
-      <FaqAccordion id="partner-faq" faqs={partnerFaqs} />
-
-      <RelatedPages
-        id="partner-related"
-        links={[
-          { label: t('nav.links.services'), to: '/services' },
-          { label: t('nav.links.apacNetwork'), to: '/apac-network' },
-          { label: t('nav.links.contact'), to: '/contact' }
-        ]}
-      />
     </>
   );
 }

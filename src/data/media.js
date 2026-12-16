@@ -105,6 +105,12 @@ export const MEDIA_REGISTRY = {
     alt: 'Maison Viure sheer glacier-blue gown reclining on white coastal stone',
     designRef: 'Maison Viure — Hero & Card'
   },
+  brandMaisonViureHeroBody: {
+    stem: 'brand-maison-viure-hero-body',
+    aspectRatio: '3068 / 1304',
+    alt: 'Maison Viure reclining figure cutout over coastal hero backdrop',
+    designRef: 'Maison Viure — Hero Foreground Cutout'
+  },
   brandMaisonViureGrid: {
     stem: 'brand-maison-viure-card',
     aspectRatio: '1430 / 1160',
@@ -128,6 +134,12 @@ export const MEDIA_REGISTRY = {
     aspectRatio: '3068 / 1356',
     alt: 'Three artisans holding a long dark woven cashmere cloth across golden Mongolian steppe',
     designRef: 'Lishishi Cashmere — Hero'
+  },
+  brandLishishiCashmereHeroBody: {
+    stem: 'brand-lishishi-cashmere-hero-body',
+    aspectRatio: '3068 / 698',
+    alt: 'Three artisans holding dark woven cashmere cloth cutout overlay',
+    designRef: 'Lishishi Cashmere — Hero Foreground Cutout'
   },
   brandLishishiCashmereCard: {
     stem: 'brand-lishishi-cashmere-card',

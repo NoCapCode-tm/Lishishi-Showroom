@@ -15,6 +15,7 @@ export function EditorialImage({
   sizes = '100vw',
   priority = false,
   parallax = false,
+  animate = true,
   transparentBg = false,
   alt: altOverride,
   showSlotHint = true,
@@ -66,7 +67,7 @@ export function EditorialImage({
       } ${className}`}
       style={aspectRatio ? { aspectRatio } : { aspectRatio: meta.aspectRatio }}
     >
-      <div className={styles.mediaInner} data-gsap="media">
+      <div className={styles.mediaInner} data-gsap={animate ? 'media' : undefined}>
         {src && !errored && (
           <img
             ref={imgRef}
@@ -92,7 +93,7 @@ export function EditorialImage({
           />
         )}
 
-        {(!src || !loaded || errored) && (
+        {!transparentBg && (!src || !loaded || errored) && (
           <div
             className={styles.fallbackCanvas}
             data-gsap={parallax ? 'parallax' : undefined}

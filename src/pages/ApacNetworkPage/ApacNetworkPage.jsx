@@ -2,10 +2,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { getLocalizedFaqs } from '../../data/faqs';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { ApacNetworkMap } from '../../components/apac/ApacNetworkMap';
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './ApacNetworkPage.module.css';
 
@@ -35,8 +32,6 @@ export function ApacNetworkPage() {
     { id: 'apac-hero', name: t('apacNetwork.hero.title') },
     { id: 'apac-map', name: t('apacNetwork.map.selectedEyebrow') },
     { id: 'apac-regions', name: t('apacNetwork.regions.heading') },
-    { id: 'apac-faq', name: t('faq.heading') },
-    { id: 'apac-related', name: t('nav.exploreHeading') },
     { id: 'apac-cta', name: t('cta.homeHeading') }
   ];
 
@@ -53,15 +48,11 @@ export function ApacNetworkPage() {
         relatedPaths={['/services', '/brands', '/partner-with-us']}
       />
 
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
-
       {/* Header */}
       <SectionIndex id="apac-hero" name={t('apacNetwork.hero.title')} labelledBy="apac-hero-title" className={styles.heroSection}>
         <div className="container">
           <div className={styles.headerGrid}>
-            <p className="eyebrow" data-gsap="hero">{t('apacNetwork.hero.eyebrow')}</p>
+            <p className={`eyebrow ${styles.heroEyebrow}`} data-gsap="hero">{t('apacNetwork.hero.eyebrow')}</p>
             <h1 id="apac-hero-title" className={`serifHeading ${styles.heroTitle}`} data-gsap="hero">
               {t('apacNetwork.hero.title')}
             </h1>
@@ -104,19 +95,6 @@ export function ApacNetworkPage() {
           </div>
         </div>
       </SectionIndex>
-
-      {/* AEO / GEO FAQs */}
-      <FaqAccordion id="apac-faq" faqs={apacFaqs} />
-
-      <RelatedPages
-        id="apac-related"
-        links={[
-          { label: t('nav.links.directory'), to: '/directory' },
-          // { label: t('nav.links.fashionWeeks'), to: '/fashion-weeks' }, // temporarily hidden
-          { label: t('nav.links.services'), to: '/services' },
-          { label: t('nav.links.brands'), to: '/brands' }
-        ]}
-      />
 
       {/* Bottom Duo CTA */}
       <EditorialCta

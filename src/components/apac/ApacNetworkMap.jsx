@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import DottedMap from 'dotted-map/without-countries';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
-import { APAC_MARKETS, ORIGIN_PINS } from '../../data/apacMarkets';
+import { APAC_MARKETS } from '../../data/apacMarkets';
 import worldMapData from '../../data/worldMap.json';
 import { useI18n } from '../../i18n/I18nContext';
 import { ArrowUpRight } from '../common/ArrowIcon';
@@ -27,34 +27,11 @@ function buildDottedWorldGeometry() {
     };
   });
 
-  const originNodes = ORIGIN_PINS.map((pin) => {
-    const projected = map.getPin(pin.latLng);
-    return {
-      ...pin,
-      svgPoint: projected ? { x: projected.x, y: projected.y } : null,
-      pct: projected ? toPct(projected) : pin.coords
-    };
-  });
-
-  const seoulHub = marketNodes[0]?.svgPoint;
-  const tradeArcs = originNodes
-    .filter((o) => o.svgPoint && seoulHub)
-    .map((origin) => {
-      const midX = ((origin.svgPoint.x + seoulHub.x) / 2).toFixed(2);
-      const peakY = (Math.min(origin.svgPoint.y, seoulHub.y) - height * 0.16).toFixed(2);
-      return {
-        id: origin.id,
-        d: `M ${origin.svgPoint.x} ${origin.svgPoint.y} Q ${midX} ${peakY} ${seoulHub.x} ${seoulHub.y}`
-      };
-    });
-
   return {
     width,
     height,
     dots: map.getPoints(),
-    marketNodes,
-    originNodes,
-    tradeArcs
+    marketNodes
   };
 }
 
@@ -101,31 +78,7 @@ export function ApacNetworkMap() {
                 className={styles.dot}
               />
             ))}
-
-            {/* subtle trade connection arcs from US / EU-UK to Seoul */}
-            {world.tradeArcs.map((arc) => (
-              <path
-                key={arc.id}
-                d={arc.d}
-                className={styles.tradeArc}
-                fill="none"
-              />
-            ))}
           </svg>
-
-          {world.originNodes.map((pin) => (
-            <div
-              key={pin.id}
-              className={styles.originPill}
-              style={{
-                left: `${pin.pct.x}%`,
-                top: `${pin.pct.y}%`
-              }}
-            >
-              <span className={styles.originDot} />
-              <span>{pin.label}</span>
-            </div>
-          ))}
 
           {world.marketNodes.map((market) => {
             const isSelected = market.id === selectedMarket.id;
