@@ -1,10 +1,10 @@
 .heroSection {
   position: relative;
-  min-height: clamp(320px, 42.5vw, 66rem);
+  min-height: clamp(360px, 42.5vw, 66rem);
   background: linear-gradient(180deg, #eae8e1 0%, #f4f2ec 100%);
   overflow: hidden;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .heroBg {
@@ -20,22 +20,27 @@
 
 .heroMobileVeil {
   display: none;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-top: clamp(1.5rem, 3.2vw, 4.25rem);
-  padding-bottom: clamp(2rem, 5vw, 5rem);
+  min-height: 100%;
+  padding-top: clamp(2rem, 3.8vw, 5rem);
+  padding-bottom: clamp(2.5rem, 6vw, 7.5rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 4.5vw, 5.5rem);
+  justify-content: flex-start;
+  gap: clamp(2.5rem, 6.2vw, 8rem);
 }
 
 .heroTitle {
-  font-size: var(--text-h1);
+  font-size: clamp(2.15rem, 4.9vw, 6rem);
   text-align: center;
+  line-height: 1.02;
 }
 
 .heroCaptionBlock {
@@ -61,18 +66,29 @@
   display: grid;
   grid-template-columns: 0.7fr 1.6fr 0.9fr;
   gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  align-items: end;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem);
+  align-items: start;
+  margin-bottom: clamp(2.75rem, 4.8vw, 5rem);
+}
+
+.eyebrowCol {
+  padding-top: 0.35rem;
 }
 
 .practiceHeading {
-  font-size: var(--text-h2);
+  font-size: clamp(2rem, 3.4vw, 4.15rem);
+  max-width: 14.5ch;
+}
+
+.noteCol {
+  align-self: end;
+  justify-self: end;
 }
 
 .practiceNote {
   font-size: var(--text-xs);
   color: var(--color-ink-secondary);
   line-height: 1.6;
+  max-width: 34ch;
 }
 
 /* Capabilities List */
@@ -83,10 +99,10 @@
 
 .capabilityRow {
   display: grid;
-  grid-template-columns: minmax(11rem, 1.25fr) repeat(3, minmax(0, 1fr)) 2.5rem;
+  grid-template-columns: minmax(12rem, 1.35fr) repeat(3, minmax(0, 1fr)) 2.5rem;
   gap: clamp(1rem, 2.2vw, 2.5rem);
   align-items: start;
-  padding-block: clamp(1.5rem, 2.4vw, 2.5rem);
+  padding-block: clamp(1.5rem, 2.4vw, 2.65rem);
   border-top: 1px solid var(--color-border-light);
   transition: background-color var(--transition-fast);
 }
@@ -102,7 +118,7 @@
 .rowHeader {
   display: flex;
   align-items: baseline;
-  gap: 1.15rem;
+  gap: clamp(0.85rem, 1.25vw, 1.45rem);
 }
 
 .num {
@@ -113,7 +129,8 @@
 }
 
 .svcTitle {
-  font-size: clamp(1.3rem, 1.55vw, 1.85rem);
+  font-size: clamp(1.28rem, 1.55vw, 1.9rem);
+  line-height: 1.15;
 }
 
 .rowCol {
@@ -132,7 +149,7 @@
 .colText {
   font-size: var(--text-xs);
   color: var(--color-ink-secondary);
-  line-height: 1.55;
+  line-height: 1.58;
 }
 
 .rowAction {
@@ -158,25 +175,45 @@
 @media (max-width: 1080px) {
   .practiceHeader {
     grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .eyebrowCol {
+    padding-top: 0;
+  }
+
+  .practiceHeading {
+    max-width: 100%;
+  }
+
+  .noteCol {
+    justify-self: start;
+  }
+
+  .practiceNote {
+    max-width: 48ch;
   }
 
   .capabilityRow {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 2.5rem;
+    gap: 1.15rem 1.5rem;
   }
 
   .rowHeader {
-    grid-column: 1 / -1;
+    grid-column: 1 / -2;
   }
 
   .rowAction {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
+    grid-column: -2 / -1;
+    grid-row: 1;
+    justify-content: flex-end;
+    align-self: start;
   }
 }
 
 @media (max-width: 760px) {
   .heroSection {
-    min-height: 340px;
+    min-height: clamp(380px, 85vw, 480px);
     align-items: center;
   }
 
@@ -186,15 +223,39 @@
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(244, 242, 236, 0.78) 0%,
-      rgba(244, 242, 236, 0.58) 55%,
-      rgba(244, 242, 236, 0.85) 100%
+      rgba(244, 242, 236, 0.82) 0%,
+      rgba(244, 242, 236, 0.6) 52%,
+      rgba(244, 242, 236, 0.88) 100%
     );
+  }
+
+  .heroContent {
+    justify-content: center;
+    padding-block: 3rem;
+    gap: 2rem;
+  }
+
+  .heroCaptionBlock {
+    max-width: 36ch;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .capabilityRow {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
+    gap: 1rem;
+  }
+
+  .rowHeader {
+    grid-column: 1 / 2;
+  }
+
+  .rowAction {
+    grid-column: 2 / 3;
+    grid-row: 1;
+  }
+
+  .rowCol {
+    grid-column: 1 / -1;
   }
 }

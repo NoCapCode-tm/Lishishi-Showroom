@@ -279,8 +279,8 @@
     ]
   },
   "home-hero-lineup": {
-    "width": 6138,
-    "height": 3032,
+    "width": 3068,
+    "height": 1382,
     "src": "/images/opt/home-hero-lineup-1440.webp",
     "srcset": "/images/opt/home-hero-lineup-800.webp 800w, /images/opt/home-hero-lineup-1440.webp 1440w, /images/opt/home-hero-lineup-2560.webp 2560w",
     "og": "/images/opt/home-hero-lineup-og.jpg",

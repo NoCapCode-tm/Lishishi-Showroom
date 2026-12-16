@@ -6,11 +6,8 @@ import { buildServicesSchema } from '../../seo/schemaBuilders';
 import { SERVICES } from '../../data/services';
 import { getLocalizedFaqs } from '../../data/faqs';
 import { BASE_DOMAIN } from '../../i18n/locales';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { EditorialCta } from '../../components/common/EditorialCta';
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { ArrowUpRight } from '../../components/common/ArrowIcon';
 import styles from './ServicesPage.module.css';
 
@@ -33,8 +30,6 @@ export function ServicesPage() {
   const sections = [
     { id: 'services-hero', name: t('services.hero.title') },
     { id: 'services-practice', name: t('services.practice.heading') },
-    { id: 'services-faq', name: t('faq.heading') },
-    { id: 'services-related', name: t('nav.exploreHeading') },
     { id: 'services-cta', name: t('cta.servicesHeading') }
   ];
 
@@ -57,10 +52,6 @@ export function ServicesPage() {
         extraSchemas={[servicesSchema]}
       />
 
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
-
       {/* Hero Banner */}
       <SectionIndex id="services-hero" name={t('services.hero.title')} labelledBy="services-hero-title" className={styles.heroSection}>
         <div className={styles.heroBg}>
@@ -68,7 +59,7 @@ export function ServicesPage() {
             mediaKey="servicesHero"
             aspectRatio="3068 / 1304"
             tone="light"
-            objectPosition="center center"
+            objectPosition="center bottom"
             priority
             parallax
           />
@@ -142,12 +133,6 @@ export function ServicesPage() {
           </div>
         </div>
       </SectionIndex>
-
-      {/* AEO / GEO FAQs */}
-      <FaqAccordion id="services-faq" faqs={serviceFaqs} />
-
-      {/* Contextual Referring Links */}
-      <RelatedPages id="services-related" links={relatedLinks} />
 
       {/* Bottom Studio CTA */}
       <EditorialCta

@@ -3,9 +3,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { getLocalizedFaqs } from '../../data/faqs';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import { ArrowRight } from '../../components/common/ArrowIcon';
 import styles from './AboutPage.module.css';
@@ -31,7 +29,6 @@ export function AboutPage() {
     { id: 'about-approach', name: t('home.approach.heading') },
     { id: 'about-network', name: t('home.networkBand.heading') },
     { id: 'about-founder', name: t('home.founderBand.heading') },
-    { id: 'about-related', name: t('nav.exploreHeading') },
     { id: 'about-cta', name: t('cta.homeHeading') }
   ];
 
@@ -57,10 +54,6 @@ export function AboutPage() {
         faqs={aboutFaqs}
         relatedPaths={relatedLinks.map((l) => l.to)}
       />
-
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
 
       {/* Section 1: Seamless Editorial Hero */}
       <SectionIndex id="about-hero" name={t('home.hero.title')} labelledBy="about-hero-title" className={styles.heroSection}>
@@ -135,7 +128,7 @@ export function AboutPage() {
 
             <div className={styles.networkRight} data-gsap="reveal">
               <p className={styles.bodyText} data-speakable="true">{t('home.networkBand.body')}</p>
-              <div className={styles.linkWrap}>
+              <div className={`${styles.linkWrap} ${styles.networkLinkWrap}`}>
                 <Link to={toLocalizedPath('/apac-network')} className="editorialLink">
                   <span>{t('cta.exploreNetwork')}</span>
                   <ArrowRight size={13} />
@@ -165,14 +158,17 @@ export function AboutPage() {
             </div>
 
             <div className={styles.founderMediaCol} data-gsap="reveal">
-              <EditorialImage mediaKey="homeFounderPortrait" aspectRatio="1 / 1" tone="stone" parallax />
+              <EditorialImage
+                mediaKey="homeFounderPortrait"
+                aspectRatio="1 / 1"
+                objectPosition="center top"
+                tone="stone"
+                parallax
+              />
             </div>
           </div>
         </div>
       </SectionIndex>
-
-      {/* Contextual Referring Links */}
-      <RelatedPages id="about-related" links={relatedLinks} />
 
       {/* Section 5: CTA Studio Band */}
       <EditorialCta

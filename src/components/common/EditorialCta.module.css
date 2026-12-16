@@ -1,7 +1,7 @@
 .studioWrapper {
   position: relative;
   background: var(--color-bg-studio);
-  min-height: clamp(320px, 33.4vw, 48rem);
+  min-height: clamp(320px, 33.4vw, 54rem);
   padding-block: clamp(3.5rem, 6.5vw, 8.5rem);
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@
 
 .heading {
   font-size: var(--text-h2);
-  max-width: 19ch;
+  max-width: 22ch;
 }
 
 .btnWrap {
@@ -119,6 +119,20 @@
   gap: 1.15rem;
 }
 
+@media (max-width: 960px) {
+  .studioMobileVeil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(225, 227, 229, 0.72) 0%,
+      rgba(225, 227, 229, 0.62) 60%,
+      rgba(225, 227, 229, 0.2) 100%
+    );
+  }
+}
+
 @media (max-width: 760px) {
   .studioWrapper {
     min-height: 360px;
@@ -126,13 +140,10 @@
   }
 
   .studioMobileVeil {
-    display: block;
-    position: absolute;
-    inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(225, 227, 229, 0.8) 0%,
-      rgba(225, 227, 229, 0.72) 100%
+      rgba(225, 227, 229, 0.82) 0%,
+      rgba(225, 227, 229, 0.74) 100%
     );
   }
 
