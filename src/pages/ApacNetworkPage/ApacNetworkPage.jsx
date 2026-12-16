@@ -8,8 +8,6 @@ import { FaqAccordion } from '../../components/common/FaqAccordion';
 import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './ApacNetworkPage.module.css';
-import { useEffect } from 'react';
-import axios from 'axios';
 
 export function ApacNetworkPage() {
   const { t, locale, toLocalizedPath } = useI18n();

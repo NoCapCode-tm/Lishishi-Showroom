@@ -4,9 +4,7 @@ import { SectionIndex } from '../../seo/SectionIndex';
 import { SOCIAL_URLS } from '../../seo/schemaBuilders';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { getLocalizedFaqs } from '../../data/faqs';
-import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
-import { RelatedPages } from '../../components/common/RelatedPages';
 import { EditorialCta } from '../../components/common/EditorialCta';
 import styles from './FounderStoryPage.module.css';
 
@@ -33,7 +31,6 @@ export function FounderStoryPage() {
     { id: 'founder-biography', name: t('about.biography.heading') },
     { id: 'founder-milestones', name: t('about.biography.eyebrow') },
     { id: 'founder-philosophy', name: t('about.philosophy.eyebrow') },
-    { id: 'founder-related', name: t('nav.exploreHeading') },
     { id: 'founder-cta', name: t('cta.homeHeading') }
   ];
 
@@ -62,18 +59,14 @@ export function FounderStoryPage() {
         extraSchemas={[founderSchema]}
       />
 
-      <div className="container">
-        <Breadcrumb items={breadcrumbs} />
-      </div>
-
       {/* Hero Full-Bleed Editorial Study */}
       <SectionIndex id="founder-hero" name={t('about.hero.title')} labelledBy="founder-hero-title" className={styles.heroSection}>
         <div className={styles.heroMedia}>
           <EditorialImage
             mediaKey="aboutHero"
-            aspectRatio="3069 / 1304"
-            tone="charcoal"
-            objectPosition="center top"
+            aspectRatio="3068 / 1304"
+            tone="stone"
+            imageClassName={styles.heroImg}
             priority
             parallax
           />
@@ -142,11 +135,25 @@ export function FounderStoryPage() {
         <div className="container">
           <div className={styles.philosophyGrid}>
             <div className={styles.galleryPrimary} data-gsap="reveal">
-              <EditorialImage mediaKey="aboutStudioMain" aspectRatio="995 / 1200" tone="light" parallax />
+              <EditorialImage
+                mediaKey="aboutStudioMain"
+                aspectRatio="994 / 1200"
+                objectPosition="center 15%"
+                tone="light"
+                sizes="(max-width: 600px) 92vw, (max-width: 1020px) 52vw, 38vw"
+                parallax
+              />
             </div>
 
             <div className={styles.gallerySecondary} data-gsap="reveal">
-              <EditorialImage mediaKey="aboutStudioSecondary" aspectRatio="697 / 860" tone="stone" parallax />
+              <EditorialImage
+                mediaKey="aboutStudioSecondary"
+                aspectRatio="680 / 860"
+                objectPosition="center 15%"
+                tone="stone"
+                sizes="(max-width: 600px) 78vw, (max-width: 1020px) 38vw, 24vw"
+                parallax
+              />
             </div>
 
             <div className={styles.quoteCol} data-gsap="reveal">
@@ -160,9 +167,6 @@ export function FounderStoryPage() {
           </div>
         </div>
       </SectionIndex>
-
-      {/* Contextual Referring Links */}
-      <RelatedPages id="founder-related" links={relatedLinks} />
 
       {/* Group CTA Strip */}
       <EditorialCta

@@ -386,7 +386,7 @@
 }
 
 @media (max-width: 600px) {
-  .heroSection {
+  .heroStage {
     min-height: 520px;
   }
 

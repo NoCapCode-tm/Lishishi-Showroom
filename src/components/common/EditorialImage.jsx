@@ -39,7 +39,15 @@ export function EditorialImage({
     : fileName
     ? `${baseUrl}images/${fileName}`
     : null;
-  const srcSet = opt?.srcset || undefined;
+  const srcSet = opt?.srcset
+    ? opt.srcset
+        .split(',')
+        .map((entry) => {
+          const trimmed = entry.trim();
+          return trimmed.startsWith('/') ? `${baseUrl}${trimmed.slice(1)}` : trimmed;
+        })
+        .join(', ')
+    : undefined;
 
   useEffect(() => {
     setErrored(false);

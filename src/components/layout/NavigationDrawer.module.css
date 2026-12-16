@@ -168,7 +168,7 @@
 
 .localeGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(145px, 11vw, 240px), 1fr));
   gap: 0.6rem;
 }
 
@@ -209,7 +209,7 @@
 
 .regionGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(118px, 8.5vw, 190px), 1fr));
   gap: 0.45rem;
 }
 

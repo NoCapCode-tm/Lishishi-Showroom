@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const DEFAULT_API_URL = 'https://lishishi-showroom-ss.onrender.com';
+const COUNTRIES_API_ORIGIN = 'https://countries.dev';
 
 function resolveApiOrigin(rawUrl) {
   if (!rawUrl) return '';
@@ -21,7 +22,8 @@ function injectProductionSecurityMeta(apiOrigin) {
     name: 'inject-production-security-meta',
     apply: 'build',
     transformIndexHtml(html) {
-      const connectSrc = apiOrigin ? `connect-src 'self' ${apiOrigin}` : "connect-src 'self'";
+      const connectSources = ["'self'", apiOrigin, COUNTRIES_API_ORIGIN].filter(Boolean);
+      const connectSrc = `connect-src ${connectSources.join(' ')}`;
       const csp = [
         "default-src 'self'",
         "script-src 'self'",

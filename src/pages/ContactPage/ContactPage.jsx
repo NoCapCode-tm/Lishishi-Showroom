@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
@@ -11,9 +11,9 @@ import {
   sanitizeSingleLine,
   sanitizeText,
   isValidEmail,
-  createSubmissionGuard,
-  buildSafeMailto
+  createSubmissionGuard
 } from '../../utils/security';
+import { useCountries } from '../../hooks/useCountries';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { ArrowUpRight } from '../../components/common/ArrowIcon';
@@ -22,37 +22,10 @@ import axios from 'axios';
 import { API_URL } from '../../../config';
 
 export function ContactPage() {
-  const { t, locale, referringPage, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
   const contactFaqs = getLocalizedFaqs('contact', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
-   const [countries, setCountries] = useState([]);
-
- useEffect(() => {
-  fetch(
-    'https://countries.dev/countries?fields=name,alpha2Code,flag&sort=name'
-  )
-    .then((res) => res.json())
-    .then((data) => {
-      setCountries(data);
-
-      if (marketParam) {
-        const matched = data.find(
-          (country) =>
-            country.name.toLowerCase() === marketParam.toLowerCase() ||
-            country.alpha2Code.toLowerCase() === marketParam.toLowerCase()
-        );
-
-        if (matched) {
-          setForm((prev) => ({
-            ...prev,
-            country: matched.name,
-          }));
-        }
-      }
-    })
-    .catch((err) => console.error('Country API error:', err));
-}, []);
 
   const marketParam = sanitizeSingleLine(searchParams.get('market') || '', 60);
   const inquiryOptions = t('contact.formSection.inquiryOptions');
@@ -68,12 +41,25 @@ export function ContactPage() {
   });
   const [status, setStatus] = useState({ type: 'idle', text: '', mailto: '' });
 
+  const handleMatchedCountry = useCallback(
+    (countryName) => {
+      setForm((prev) =>
+        !prev.country || prev.country === marketParam
+          ? { ...prev, country: countryName }
+          : prev
+      );
+    },
+    [marketParam]
+  );
+
+  const countries = useCountries(marketParam, handleMatchedCountry);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const check = guardRef.current.check({ honeypotValue: form.hpTrap });
@@ -99,42 +85,30 @@ export function ContactPage() {
     }
 
     try {
-      const response = await axios.post(`${API_URL}/api/v1/admin/contact`,{
-        name:name,
-        email:email,
-        country:form.country,
-        company:form.company,
-        message:form.message,
-        category:form.nature
-      },{withCredentials:true})
-       setStatus({
-      type: 'success',
-      text: response.data.data,
-    });
+      const response = await axios.post(
+        `${API_URL}/api/v1/admin/contact`,
+        {
+          name,
+          email,
+          country: sanitizeSingleLine(form.country, 80),
+          company: sanitizeSingleLine(form.company, 120),
+          message: sanitizeText(form.message, 800),
+          category: sanitizeSingleLine(form.nature, 100)
+        },
+        { withCredentials: true }
+      );
+      setStatus({
+        type: 'success',
+        text: response.data?.data || t('contact.formSection.successBody'),
+        mailto: ''
+      });
     } catch (error) {
-        setStatus({
-      type: 'failed',
-      text: error.message,
-    });
+      setStatus({
+        type: 'error',
+        text: error.response?.data?.message || error.message,
+        mailto: ''
+      });
     }
-
-    // const bodyLines = [
-    //   `Name: ${name}`,
-    //   `Company: ${sanitizeSingleLine(form.company, 120)}`,
-    //   `Country / Market: ${sanitizeSingleLine(form.country, 80)}`,
-    //   `Email: ${email}`,
-    //   `Nature of Inquiry: ${sanitizeSingleLine(form.nature, 100)}`,
-    //   `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/contact')}`,
-    //   `Message: ${sanitizeText(form.message, 800)}`
-    // ];
-
-    // const mailtoHref = buildSafeMailto(
-    //   t('brand.email'),
-    //   `Showroom Inquiry — ${sanitizeSingleLine(form.nature, 60)}`,
-    //   bodyLines
-    // );
-
-   
   };
 
   const breadcrumbs = [

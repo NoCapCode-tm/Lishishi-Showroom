@@ -135,4 +135,9 @@
       rgba(225, 227, 229, 0.72) 100%
     );
   }
+
+  .groupMediaStrip > div {
+    aspect-ratio: 16 / 9 !important;
+    min-height: 200px;
+  }
 }

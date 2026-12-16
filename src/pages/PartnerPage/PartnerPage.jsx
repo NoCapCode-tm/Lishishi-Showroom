@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { SeoHead } from '../../seo/SeoHead';
@@ -9,9 +9,9 @@ import {
   sanitizeText,
   sanitizeWebsiteUrl,
   isValidEmail,
-  createSubmissionGuard,
-  buildSafeMailto
+  createSubmissionGuard
 } from '../../utils/security';
+import { useCountries } from '../../hooks/useCountries';
 import { Breadcrumb } from '../../components/common/Breadcrumb';
 import { EditorialImage } from '../../components/common/EditorialImage';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
@@ -22,17 +22,17 @@ import axios from 'axios';
 import { API_URL } from '../../../config';
 
 export function PartnerPage() {
-  const { t, locale, referringPage, toLocalizedPath } = useI18n();
+  const { t, locale, toLocalizedPath } = useI18n();
   const partnerFaqs = getLocalizedFaqs('partner', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
-  const [countries, setCountries] = useState([]);
   const initialBrandRef = sanitizeSingleLine(searchParams.get('brand') || searchParams.get('service') || '', 80);
+  const marketParam = sanitizeSingleLine(searchParams.get('market') || '', 60);
 
   const [form, setForm] = useState({
     brandName: '',
     website: '',
-    country: '',
+    country: marketParam,
     category: '',
     contactPerson: '',
     email: '',
@@ -43,38 +43,25 @@ export function PartnerPage() {
   });
   const [status, setStatus] = useState({ type: 'idle', text: '', mailto: '' });
 
+  const handleMatchedCountry = useCallback(
+    (countryName) => {
+      setForm((prev) =>
+        !prev.country || prev.country === marketParam
+          ? { ...prev, country: countryName }
+          : prev
+      );
+    },
+    [marketParam]
+  );
+
+  const countries = useCountries(marketParam, handleMatchedCountry);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  useEffect(() => {
-    fetch(
-      'https://countries.dev/countries?fields=name,alpha2Code,flag&sort=name'
-    )
-      .then((res) => res.json())
-      .then((data) => {
-        setCountries(data);
-  
-        if (marketParam) {
-          const matched = data.find(
-            (country) =>
-              country.name.toLowerCase() === marketParam.toLowerCase() ||
-              country.alpha2Code.toLowerCase() === marketParam.toLowerCase()
-          );
-  
-          if (matched) {
-            setForm((prev) => ({
-              ...prev,
-              country: matched.name,
-            }));
-          }
-        }
-      })
-      .catch((err) => console.error('Country API error:', err));
-  }, []);
-
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const check = guardRef.current.check({ honeypotValue: form.hpTrap });
@@ -101,53 +88,34 @@ export function PartnerPage() {
       return;
     }
 
-     try {
-      const response = await axios.post(`${API_URL}/api/v1/admin/service-request`,{
-        brand:brandName,
-        email:email,
-        country:form.country,
-        website:website,
-        contact_person:contactPerson,
-        expansion_goals:form.expansionGoals,
-        current_market:form.currentMarkets,
-        message:form.message,
-        category:form.category
-      },{withCredentials:true})
-       setStatus({
-      type: 'success',
-      text: response.data.data,
-    });
+    try {
+      const response = await axios.post(
+        `${API_URL}/api/v1/admin/service-request`,
+        {
+          brand: brandName,
+          email,
+          country: sanitizeSingleLine(form.country, 80),
+          website,
+          contact_person: contactPerson,
+          expansion_goals: sanitizeSingleLine(form.expansionGoals, 160),
+          current_market: sanitizeSingleLine(form.currentMarkets, 140),
+          message: sanitizeText(form.message, 800),
+          category: sanitizeSingleLine(form.category, 80)
+        },
+        { withCredentials: true }
+      );
+      setStatus({
+        type: 'success',
+        text: response.data?.data || t('partner.formSection.successBody'),
+        mailto: ''
+      });
     } catch (error) {
-        setStatus({
-      type: 'failed',
-      text: error.message,
-    });
+      setStatus({
+        type: 'error',
+        text: error.response?.data?.message || error.message,
+        mailto: ''
+      });
     }
-
-    // const bodyLines = [
-    //   `Brand Name: ${brandName}`,
-    //   `Website: ${website || 'N/A'}`,
-    //   `Country: ${sanitizeSingleLine(form.country, 80)}`,
-    //   `Category: ${sanitizeSingleLine(form.category, 80)}`,
-    //   `Contact Person: ${contactPerson}`,
-    //   `Email: ${email}`,
-    //   `Current Markets: ${sanitizeSingleLine(form.currentMarkets, 140)}`,
-    //   `Expansion Goals: ${sanitizeSingleLine(form.expansionGoals, 160)}`,
-    //   `Referring Page: ${referringPage ? sanitizeSingleLine(referringPage, 160) : toLocalizedPath('/partner-with-us')}`,
-    //   `Message: ${sanitizeText(form.message, 800)}`
-    // ];
-
-    // const mailtoHref = buildSafeMailto(
-    //   t('brand.email'),
-    //   `Partner Application — ${brandName}`,
-    //   bodyLines
-    // );
-
-    // setStatus({
-    //   type: 'success',
-    //   text: t('partner.formSection.successBody'),
-    //   mailto: mailtoHref
-    // });
   };
 
   const breadcrumbs = [
@@ -273,7 +241,7 @@ export function PartnerPage() {
                     {t('partner.formSection.fields.country')}
                   </label>
                   <select
-                    id="c-country"
+                    id="p-country"
                     name="country"
                     value={form.country}
                     onChange={handleChange}

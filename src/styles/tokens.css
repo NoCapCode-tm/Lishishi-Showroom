@@ -44,7 +44,7 @@
   --container-reading: min(88vw, 54rem);
   --section-py: clamp(4rem, 8.5vw, 11rem);
   --section-py-sm: clamp(2.75rem, 5.5vw, 7rem);
-  --header-height: clamp(64px, 5vw, 100px);
+  --header-height: clamp(64px, 4.5vw, 140px);
 
   /* Z-index Scale */
   --z-base: 1;

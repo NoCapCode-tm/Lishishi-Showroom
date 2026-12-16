@@ -65,20 +65,20 @@ export const MEDIA_REGISTRY = {
   },
   aboutHero: {
     stem: 'about-founder-hero',
-    aspectRatio: '3069 / 1304',
-    alt: 'Close-up editorial study of structured black wool blazer at showroom desk',
+    aspectRatio: '3068 / 1304',
+    alt: 'Editorial portrait of founder Ashlee Yoon in structured black blazer against warm studio backdrop',
     designRef: 'About Page — Hero'
   },
   aboutStudioMain: {
     stem: 'about-studio-portrait',
-    aspectRatio: '995 / 1200',
-    alt: 'Creative director seated in tailored black blazer beside garment form',
+    aspectRatio: '994 / 1200',
+    alt: 'Monochrome editorial portrait of founder Ashlee Yoon looking over her shoulder',
     designRef: 'About Page — Studio Portrait'
   },
   aboutStudioSecondary: {
     stem: 'about-silhouette-profile',
-    aspectRatio: '697 / 860',
-    alt: 'Side profile monochrome silhouette of sculptural sleeve shoulder tailoring',
+    aspectRatio: '680 / 860',
+    alt: 'Monochrome studio portrait of founder Ashlee Yoon in off-shoulder black knitwear',
     designRef: 'About Page — Profile Detail'
   },
   servicesHero: {

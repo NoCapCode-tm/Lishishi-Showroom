@@ -1,6 +1,6 @@
 {
   "about-founder-hero": {
-    "width": 3069,
+    "width": 3068,
     "height": 1304,
     "src": "/images/opt/about-founder-hero-1440.webp",
     "srcset": "/images/opt/about-founder-hero-800.webp 800w, /images/opt/about-founder-hero-1440.webp 1440w, /images/opt/about-founder-hero-2560.webp 2560w",
@@ -12,24 +12,24 @@
     ]
   },
   "about-silhouette-profile": {
-    "width": 697,
+    "width": 680,
     "height": 860,
-    "src": "/images/opt/about-silhouette-profile-697.webp",
-    "srcset": "/images/opt/about-silhouette-profile-697.webp 697w",
+    "src": "/images/opt/about-silhouette-profile-680.webp",
+    "srcset": "/images/opt/about-silhouette-profile-680.webp 680w",
     "og": "/images/opt/about-silhouette-profile-og.jpg",
     "widths": [
-      697
+      680
     ]
   },
   "about-studio-portrait": {
-    "width": 995,
+    "width": 994,
     "height": 1200,
-    "src": "/images/opt/about-studio-portrait-995.webp",
-    "srcset": "/images/opt/about-studio-portrait-800.webp 800w, /images/opt/about-studio-portrait-995.webp 995w",
+    "src": "/images/opt/about-studio-portrait-994.webp",
+    "srcset": "/images/opt/about-studio-portrait-800.webp 800w, /images/opt/about-studio-portrait-994.webp 994w",
     "og": "/images/opt/about-studio-portrait-og.jpg",
     "widths": [
       800,
-      995
+      994
     ]
   },
   "brand-atelier-noma-card": {

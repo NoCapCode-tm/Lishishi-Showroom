@@ -250,4 +250,9 @@
     flex: 1;
     min-width: 0;
   }
+
+  .controlLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
