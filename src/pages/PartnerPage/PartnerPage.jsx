@@ -1,9 +1,10 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
-import { SERVICES, resolveServiceCategory } from '../../data/services';
+import { SERVICES as STATIC_SERVICES, resolveServiceCategory } from '../../data/services';
 import { getLocalizedFaqs } from '../../data/faqs';
 import {
   sanitizeSingleLine,
@@ -21,13 +22,18 @@ import { API_URL } from '../../../config';
 
 export function PartnerPage() {
   const { t, locale, toLocalizedPath } = useI18n();
+  const publicContent = usePublicContent();
+  const partnerFormCfg = publicContent?.getFormConfig('partner-with-us');
+  const liveServices = publicContent?.services || STATIC_SERVICES;
   const partnerFaqs = getLocalizedFaqs('partner', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
   const brandParam = sanitizeSingleLine(searchParams.get('brand') || '', 80);
   const serviceParam = sanitizeSingleLine(searchParams.get('service') || '', 80);
   const marketParam = sanitizeSingleLine(searchParams.get('market') || '', 60);
-  const initialCategory = resolveServiceCategory(serviceParam);
+  const initialCategory = publicContent
+    ? publicContent.resolveServiceCategory(serviceParam)
+    : resolveServiceCategory(serviceParam);
 
   const [form, setForm] = useState({
     brandName: '',
@@ -85,6 +91,8 @@ export function PartnerPage() {
     const email = sanitizeSingleLine(form.email, 254);
     const contactPerson = sanitizeSingleLine(form.contactPerson, 120);
     const website = sanitizeWebsiteUrl(form.website);
+    const categoryVal = sanitizeSingleLine(form.category, 80) || 'Brand Representation';
+    const messageVal = sanitizeText(form.message, 800);
 
     if (!brandName || !contactPerson || !isValidEmail(email)) {
       setStatus({
@@ -95,10 +103,20 @@ export function PartnerPage() {
       return;
     }
 
+    if (partnerFormCfg?.status === 'Paused') {
+      setStatus({
+        type: 'error',
+        text: 'Applications are temporarily paused. Please reach us directly by email.',
+        mailto: ''
+      });
+      return;
+    }
+
     try {
       const response = await axios.post(
-        `${API_URL}/api/v1/admin/service-request`,
+        `${API_URL}/api/v1/admin/form-submit`,
         {
+          formId: 'partner-with-us',
           brand: brandName,
           email,
           country: sanitizeSingleLine(form.country, 80),
@@ -106,14 +124,17 @@ export function PartnerPage() {
           contact_person: contactPerson,
           expansion_goals: sanitizeSingleLine(form.expansionGoals, 160),
           current_market: sanitizeSingleLine(form.currentMarkets, 140),
-          message: sanitizeText(form.message, 800),
-          category: sanitizeSingleLine(form.category, 80)
+          message: messageVal || `Service inquiry: ${categoryVal}`,
+          category: categoryVal
         },
         { withCredentials: true }
       );
       setStatus({
         type: 'success',
-        text: response.data?.data || t('partner.formSection.successBody'),
+        text:
+          response.data?.data?.message ||
+          partnerFormCfg?.successMessage ||
+          t('partner.formSection.successBody'),
         mailto: ''
       });
     } catch (error) {
@@ -268,7 +289,7 @@ export function PartnerPage() {
                     className={styles.input}
                   >
                     <option value="">Select Category</option>
-                    {SERVICES.map((svc) => (
+                    {liveServices.map((svc) => (
                       <option key={svc.id} value={svc.title}>
                         {svc.title}
                       </option>

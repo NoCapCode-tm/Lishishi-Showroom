@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandsListSchema } from '../../seo/schemaBuilders';
@@ -12,7 +13,8 @@ import styles from './BrandsPage.module.css';
 
 export function BrandsPage() {
   const { t, locale, toLocalizedPath } = useI18n();
-  const brands = getLocalizedBrands(locale);
+  const publicContent = usePublicContent();
+  const brands = publicContent ? publicContent.getBrands(locale) : getLocalizedBrands(locale);
   const brandFaqs = getLocalizedFaqs('brands', locale);
 
   const breadcrumbs = [
@@ -84,6 +86,7 @@ export function BrandsPage() {
                     <div className={styles.cardMedia}>
                       <EditorialImage
                         mediaKey={brand.cardMediaKey}
+                        customSrc={brand.customCardSrc}
                         aspectRatio={isOffsetRight ? '1057 / 1160' : '1430 / 1160'}
                         tone="stone"
                         objectPosition="center 20%"

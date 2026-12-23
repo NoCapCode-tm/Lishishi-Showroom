@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildServicesSchema } from '../../seo/schemaBuilders';
-import { SERVICES } from '../../data/services';
+import { SERVICES as STATIC_SERVICES } from '../../data/services';
 import { getLocalizedFaqs } from '../../data/faqs';
 import { BASE_DOMAIN } from '../../i18n/locales';
 import { EditorialImage } from '../../components/common/EditorialImage';
@@ -13,6 +14,8 @@ import styles from './ServicesPage.module.css';
 
 export function ServicesPage() {
   const { t, locale, regionProfile, toLocalizedPath } = useI18n();
+  const publicContent = usePublicContent();
+  const servicesList = publicContent?.services || STATIC_SERVICES;
   const serviceFaqs = getLocalizedFaqs('services', locale);
 
   const breadcrumbs = [
@@ -97,7 +100,7 @@ export function ServicesPage() {
           </div>
 
           <div className={styles.capabilityList} data-gsap="stagger">
-            {SERVICES.map((svc) => (
+            {servicesList.map((svc) => (
               <article key={svc.id} id={svc.id} className={styles.capabilityItem} data-gsap-item>
                 <Link
                   to={toLocalizedPath(`/partner-with-us?service=${encodeURIComponent(svc.id)}`)}

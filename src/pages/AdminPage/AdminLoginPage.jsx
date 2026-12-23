@@ -163,7 +163,7 @@ export function AdminLoginPage() {
                   <ArrowRight size={15} />
                 </button>
 
-                <p className={styles.demoNote}>
+                <p className={styles.authNote}>
                   Authenticated against Lishishi Studio backend service.
                 </p>
               </form>

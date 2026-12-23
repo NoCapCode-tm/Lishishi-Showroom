@@ -170,6 +170,12 @@
   white-space: nowrap;
 }
 
+.emptyActivity {
+  padding: 1.5rem 0.25rem;
+  font-size: 0.84375rem;
+  color: #787872;
+}
+
 @media (max-width: 900px) {
   .kpiGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

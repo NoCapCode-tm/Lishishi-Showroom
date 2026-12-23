@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { SOCIAL_URLS } from '../../seo/schemaBuilders';
@@ -23,6 +24,8 @@ import { API_URL } from '../../../config';
 
 export function ContactPage() {
   const { t, locale, toLocalizedPath } = useI18n();
+  const publicContent = usePublicContent();
+  const contactFormCfg = publicContent?.getFormConfig('contact-form');
   const contactFaqs = getLocalizedFaqs('contact', locale);
   const [searchParams] = useSearchParams();
   const guardRef = useRef(createSubmissionGuard(15000, 1200));
@@ -84,22 +87,35 @@ export function ContactPage() {
       return;
     }
 
+    if (contactFormCfg?.status === 'Paused') {
+      setStatus({
+        type: 'error',
+        text: 'This form is temporarily paused. Please reach us directly by email.',
+        mailto: ''
+      });
+      return;
+    }
+
     try {
       const response = await axios.post(
-        `${API_URL}/api/v1/admin/contact`,
+        `${API_URL}/api/v1/admin/form-submit`,
         {
+          formId: 'contact-form',
           name,
           email,
           country: sanitizeSingleLine(form.country, 80),
           company: sanitizeSingleLine(form.company, 120),
-          message: sanitizeText(form.message, 800),
-          category: sanitizeSingleLine(form.nature, 100)
+          message: sanitizeText(form.message, 800) || `Inquiry regarding ${form.nature}`,
+          category: sanitizeSingleLine(form.nature, 100) || 'General Inquiry'
         },
         { withCredentials: true }
       );
       setStatus({
         type: 'success',
-        text: response.data?.data || t('contact.formSection.successBody'),
+        text:
+          response.data?.data?.message ||
+          contactFormCfg?.successMessage ||
+          t('contact.formSection.successBody'),
         mailto: ''
       });
     } catch (error) {

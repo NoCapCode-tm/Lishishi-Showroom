@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead, resolveOgImage } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildArticleSchema } from '../../seo/schemaBuilders';
@@ -17,7 +18,10 @@ import styles from './InsightDetailPage.module.css';
 export function InsightDetailPage() {
   const { slug } = useParams();
   const { t, locale, toLocalizedPath } = useI18n();
-  const article = getLocalizedInsightBySlug(slug, locale);
+  const publicContent = usePublicContent();
+  const article = publicContent
+    ? publicContent.getInsightBySlug(slug, locale)
+    : getLocalizedInsightBySlug(slug, locale);
 
   if (!article) {
     return <NotFoundPage />;
@@ -84,6 +88,7 @@ export function InsightDetailPage() {
           <div className={styles.heroMediaWrap}>
             <EditorialImage
               mediaKey={article.mediaKey}
+              customSrc={article.customSrc}
               aspectRatio="1430 / 1000"
               objectPosition="center 15%"
               tone="stone"

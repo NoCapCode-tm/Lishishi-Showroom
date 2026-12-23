@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead, resolveOgImage } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { buildBrandDetailSchema } from '../../seo/schemaBuilders';
@@ -13,8 +14,9 @@ import styles from './BrandDetailPage.module.css';
 export function BrandDetailPage() {
   const { slug } = useParams();
   const { t, locale, toLocalizedPath } = useI18n();
-  const allBrands = getLocalizedBrands(locale);
-  const brand = getLocalizedBrandBySlug(slug, locale);
+  const publicContent = usePublicContent();
+  const allBrands = publicContent ? publicContent.getBrands(locale) : getLocalizedBrands(locale);
+  const brand = publicContent ? publicContent.getBrandBySlug(slug, locale) : getLocalizedBrandBySlug(slug, locale);
 
   if (!brand) {
     return <NotFoundPage />;
@@ -156,6 +158,7 @@ export function BrandDetailPage() {
             <div className={styles.heroBg}>
               <EditorialImage
                 mediaKey={brand.heroMediaKey}
+                customSrc={brand.customHeroSrc}
                 aspectRatio="3069 / 1304"
                 tone="charcoal"
                 objectPosition="center center"

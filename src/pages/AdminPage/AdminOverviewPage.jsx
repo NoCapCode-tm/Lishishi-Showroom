@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { SeoHead } from '../../seo/SeoHead';
 import { useAdmin } from '../../context/AdminContext';
@@ -6,16 +6,38 @@ import { AdminShell, AdminPageHeader } from '../../components/admin/AdminShell';
 import { AdminActivityDrawer } from '../../components/admin/AdminOverlays';
 import styles from './AdminOverviewPage.module.css';
 
+function formatLiveHeaderDate() {
+  const now = new Date();
+  return now
+    .toLocaleDateString('en-US', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    })
+    .toUpperCase();
+}
+
+function getGreeting() {
+  const hr = new Date().getHours();
+  if (hr < 12) return 'Good morning.';
+  if (hr < 18) return 'Good afternoon.';
+  return 'Good evening.';
+}
+
 export function AdminOverviewPage() {
-  const { kpis, activity } = useAdmin();
+  const { kpis, newsletters, activity } = useAdmin();
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const datePill = useMemo(() => formatLiveHeaderDate(), []);
+  const greeting = useMemo(() => getGreeting(), []);
+  const latestNewsletterDate = newsletters[0]?.publishDate || 'No editions yet';
 
   const cards = [
     {
       index: '01',
       label: 'Active Brands',
       value: String(kpis.activeBrands).padStart(2, '0'),
-      meta: '+1 this month',
+      meta: `${kpis.totalBrands} total portfolio houses`,
       to: '/admin/brands',
       inverted: false
     },
@@ -31,7 +53,7 @@ export function AdminOverviewPage() {
       index: '03',
       label: 'Published Insights',
       value: String(kpis.publishedInsights).padStart(2, '0'),
-      meta: `${kpis.scheduledInsights} scheduled`,
+      meta: 'Editorial reports & guides',
       to: '/admin/newsletters',
       inverted: false
     },
@@ -39,7 +61,7 @@ export function AdminOverviewPage() {
       index: '04',
       label: 'Newsletter Articles',
       value: String(kpis.newsletterArticles).padStart(2, '0'),
-      meta: 'Latest · 12 Jun',
+      meta: `${kpis.draftNewsletters} draft · ${latestNewsletterDate}`,
       to: '/admin/newsletters',
       inverted: false
     },
@@ -47,15 +69,15 @@ export function AdminOverviewPage() {
       index: '05',
       label: 'New Inquiries',
       value: String(kpis.newInquiries).padStart(2, '0'),
-      meta: 'Needs review',
+      meta: kpis.newInquiries > 0 ? 'Needs review' : 'All caught up',
       to: '/admin/inquiries?status=New',
       inverted: true
     },
     {
       index: '06',
       label: 'Total Submissions',
-      value: String(kpis.totalSubmissions),
-      meta: '+18 this month',
+      value: String(kpis.totalSubmissions).padStart(2, '0'),
+      meta: `${kpis.converted} converted partners`,
       to: '/admin/inquiries',
       inverted: false
     }
@@ -66,9 +88,9 @@ export function AdminOverviewPage() {
       <SeoHead title="Overview | Admin | Lishishi Showroom" noindex />
 
       <AdminPageHeader
-        pill="TUESDAY, 24 JUNE"
-        title="Good morning."
-        subtitle="Here is what is happening across Lishishi today."
+        pill={datePill}
+        title={greeting}
+        subtitle="Live operational overview across Lishishi Showroom."
       />
 
       <section aria-label="Workspace metrics" className={styles.kpiGrid}>
@@ -93,28 +115,34 @@ export function AdminOverviewPage() {
       <section aria-label="Recent workspace activity" className={styles.activityCard}>
         <div className={styles.activityHeader}>
           <h2 className={styles.activityHeading}>Recent activity</h2>
-          <button
-            type="button"
-            className={styles.viewAllBtn}
-            onClick={() => setDrawerOpen(true)}
-          >
-            View all
-          </button>
+          {activity.length > 0 && (
+            <button
+              type="button"
+              className={styles.viewAllBtn}
+              onClick={() => setDrawerOpen(true)}
+            >
+              View all
+            </button>
+          )}
         </div>
 
-        <ul className={styles.activityList}>
-          {activity.slice(0, 5).map((item) => (
-            <li key={item.id} className={styles.activityRow}>
-              <Link to={item.to} className={styles.activityLink}>
-                <div className={styles.activityCopy}>
-                  <p className={styles.activityTitle}>{item.title}</p>
-                  <p className={styles.activityDetail}>{item.detail}</p>
-                </div>
-                <span className={styles.activityTime}>{item.time}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {activity.length > 0 ? (
+          <ul className={styles.activityList}>
+            {activity.slice(0, 6).map((item) => (
+              <li key={item.id} className={styles.activityRow}>
+                <Link to={item.to || '/admin/overview'} className={styles.activityLink}>
+                  <div className={styles.activityCopy}>
+                    <p className={styles.activityTitle}>{item.title}</p>
+                    <p className={styles.activityDetail}>{item.detail}</p>
+                  </div>
+                  <span className={styles.activityTime}>{item.time}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.emptyActivity}>No recent studio changes recorded yet.</p>
+        )}
       </section>
 
       <AdminActivityDrawer

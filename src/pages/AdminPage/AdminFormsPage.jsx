@@ -157,8 +157,7 @@ export function AdminFormsPage() {
                   <div className={styles.formNavCopy}>
                     <p className={styles.formNavTitle}>{form.name}</p>
                     <p className={styles.formNavMeta}>
-                      {form.fields.length} fields ·{' '}
-                      {form.id === 'partner-with-us' ? `${form.submissionsCount} submissions` : form.status}
+                      {form.fields.length} fields · {form.submissionsCount || 0} submissions
                     </p>
                   </div>
                   <ChevronRightIcon size={13} className={styles.formNavChevron} />

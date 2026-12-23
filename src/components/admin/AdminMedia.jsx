@@ -3,17 +3,34 @@ import availableAssets from '../../data/availableAssets.json';
 import optimizedAssets from '../../data/optimizedAssets.json';
 
 /**
- * Resolves either a MEDIA_REGISTRY key, a local data: URL upload,
- * or a direct workspace asset filename into a CSP-safe src + metadata object.
+ * Optimizes Cloudinary image URLs cleanly with auto-format, auto-quality, and max width.
  */
-export function resolveAdminMedia(mediaKeyOrSrc, customDataUrl = '', customMeta = null) {
-  if (customDataUrl && typeof customDataUrl === 'string' && customDataUrl.startsWith('data:image/')) {
+export function optimizeCloudinaryUrl(rawUrl, width = 1440) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  if (!rawUrl.includes('res.cloudinary.com') || !rawUrl.includes('/image/upload/')) {
+    return rawUrl;
+  }
+  const [prefix, rest] = rawUrl.split('/image/upload/');
+  if (!rest || rest.startsWith('f_auto,q_auto')) {
+    return rawUrl;
+  }
+  const safeW = Number.isFinite(Number(width)) && Number(width) > 0 ? Number(width) : 1440;
+  return `${prefix}/image/upload/f_auto,q_auto,c_limit,w_${safeW}/${rest}`;
+}
+
+/**
+ * Resolves either a Cloudinary URL, a MEDIA_REGISTRY key, or fallback studio asset
+ * into an optimized CSP-safe image URL + metadata.
+ */
+export function resolveAdminMedia(mediaKeyOrSrc, customUrl = '', customMeta = null) {
+  if (customUrl && typeof customUrl === 'string' && /^https?:\/\//i.test(customUrl)) {
+    const optimized = optimizeCloudinaryUrl(customUrl, 1440);
     return {
-      src: customDataUrl,
-      alt: customMeta?.name || 'Uploaded image preview',
-      filename: customMeta?.name || 'Uploaded-image.jpg',
-      dimensions: customMeta?.dimensions || 'Custom upload',
-      format: customMeta?.format || 'IMAGE'
+      src: optimized,
+      alt: customMeta?.name || 'Cloudinary studio image',
+      filename: customMeta?.name || customUrl.split('/').pop()?.split('?')[0] || 'cloudinary-asset',
+      dimensions: customMeta?.dimensions || 'Cloudinary CDN',
+      format: customMeta?.format || 'AUTO'
     };
   }
 
@@ -26,7 +43,7 @@ export function resolveAdminMedia(mediaKeyOrSrc, customDataUrl = '', customMeta 
       ? `${baseUrl}${opt.src.replace(/^\//, '')}`
       : `${baseUrl}images/${fileName}`;
     const ext = (fileName.split('.').pop() || 'PNG').toUpperCase();
-    const dims = opt?.width && opt?.height ? `${opt.width} × ${opt.height}` : '2400 × 1600';
+    const dims = opt?.width && opt?.height ? `${opt.width} × ${opt.height}` : 'Editorial asset';
 
     return {
       src,
@@ -37,7 +54,6 @@ export function resolveAdminMedia(mediaKeyOrSrc, customDataUrl = '', customMeta 
     };
   }
 
-  // Fallback to crisp studio showroom visual
   const fallback = MEDIA_REGISTRY.contactShowroom;
   const opt = optimizedAssets[fallback.stem];
   const fileName = availableAssets[fallback.stem];
@@ -45,17 +61,18 @@ export function resolveAdminMedia(mediaKeyOrSrc, customDataUrl = '', customMeta 
   return {
     src: opt?.src ? `${baseUrl}${opt.src.replace(/^\//, '')}` : `${baseUrl}images/${fileName}`,
     alt: fallback.alt,
-    filename: fileName || 'Campaign-image.jpg',
-    dimensions: opt?.width && opt?.height ? `${opt.width} × ${opt.height}` : '2400 × 1600',
-    format: 'JPG'
+    filename: fileName || 'contact-seoul-showroom.png',
+    dimensions: opt?.width && opt?.height ? `${opt.width} × ${opt.height}` : 'Editorial asset',
+    format: 'WEBP'
   };
 }
 
 export function AdminThumb({ mediaKey, customSrc, customMeta, alt, className = '', size = 40 }) {
   const resolved = resolveAdminMedia(mediaKey, customSrc, customMeta);
+  const thumbSrc = customSrc ? optimizeCloudinaryUrl(resolved.src, Math.max(size * 3, 240)) : resolved.src;
   return (
     <img
-      src={resolved.src}
+      src={thumbSrc}
       alt={alt || resolved.alt}
       width={size}
       height={size}

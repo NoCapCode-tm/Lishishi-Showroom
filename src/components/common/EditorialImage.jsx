@@ -2,10 +2,12 @@ import { useState, useRef, useEffect } from 'react';
 import { MEDIA_REGISTRY } from '../../data/media';
 import availableAssets from '../../data/availableAssets.json';
 import optimizedAssets from '../../data/optimizedAssets.json';
+import { optimizeCloudinaryUrl } from '../admin/AdminMedia';
 import styles from './EditorialImage.module.css';
 
 export function EditorialImage({
   mediaKey,
+  customSrc = '',
   aspectRatio,
   className = '',
   imageClassName = '',
@@ -31,16 +33,25 @@ export function EditorialImage({
   const opt = optimizedAssets[meta.stem];
   const fileName = availableAssets[meta.stem];
   const imgRef = useRef(null);
-  const [loaded, setLoaded] = useState(Boolean(priority && (opt?.src || fileName)));
+  const hasCustomUrl = Boolean(customSrc && /^https?:\/\//i.test(customSrc));
+  const [loaded, setLoaded] = useState(Boolean(priority && (hasCustomUrl || opt?.src || fileName)));
   const [errored, setErrored] = useState(false);
 
   const baseUrl = import.meta.env.BASE_URL || '/';
-  const src = opt?.src
+  const src = hasCustomUrl
+    ? optimizeCloudinaryUrl(customSrc, 1440)
+    : opt?.src
     ? `${baseUrl}${opt.src.replace(/^\//, '')}`
     : fileName
     ? `${baseUrl}images/${fileName}`
     : null;
-  const srcSet = opt?.srcset
+  const srcSet = hasCustomUrl
+    ? [
+        `${optimizeCloudinaryUrl(customSrc, 800)} 800w`,
+        `${optimizeCloudinaryUrl(customSrc, 1440)} 1440w`,
+        `${optimizeCloudinaryUrl(customSrc, 2000)} 2000w`
+      ].join(', ')
+    : opt?.srcset
     ? opt.srcset
         .split(',')
         .map((entry) => {

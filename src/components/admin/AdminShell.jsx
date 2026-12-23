@@ -13,7 +13,7 @@ import {
   MenuIcon,
   CloseIcon
 } from './AdminIcons';
-import { AdminConfirmModal, AdminToastList } from './AdminOverlays';
+import { AdminToastList } from './AdminOverlays';
 import styles from './AdminShell.module.css';
 
 const NAV_ITEMS = [
@@ -69,14 +69,13 @@ export function AdminShell({ breadcrumbs = [{ label: 'Overview', to: '/admin/ove
     kpis,
     hasUnsavedChanges,
     saveAllChanges,
-    resetDemoWorkspace,
+    refreshWorkspace,
     toasts,
     dismissToast
   } = useAdmin();
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [resetModalOpen, setResetModalOpen] = useState(false);
   const profileRef = useRef(null);
 
   useEffect(() => {
@@ -240,7 +239,7 @@ export function AdminShell({ breadcrumbs = [{ label: 'Overview', to: '/admin/ove
                     <div className={styles.profileMeta}>
                       <p className={styles.profileTitle}>Lishishi Studio</p>
                       <p className={styles.profileEmail}>{userEmail}</p>
-                      <p className={styles.profileStatus}>Seoul Showroom · Demo Workspace</p>
+                      <p className={styles.profileStatus}>Seoul Showroom · Live Database</p>
                     </div>
                     <div className={styles.profileDivider} />
                     <button
@@ -248,10 +247,10 @@ export function AdminShell({ breadcrumbs = [{ label: 'Overview', to: '/admin/ove
                       className={styles.profileAction}
                       onClick={() => {
                         setProfileMenuOpen(false);
-                        setResetModalOpen(true);
+                        refreshWorkspace();
                       }}
                     >
-                      Restore default demo data
+                      Sync workspace from server
                     </button>
                     <button
                       type="button"
@@ -270,15 +269,6 @@ export function AdminShell({ breadcrumbs = [{ label: 'Overview', to: '/admin/ove
           <main className={styles.mainContent}>{children}</main>
         </div>
       </div>
-
-      <AdminConfirmModal
-        isOpen={resetModalOpen}
-        onClose={() => setResetModalOpen(false)}
-        onConfirm={resetDemoWorkspace}
-        title="Restore baseline demo data?"
-        message="This will revert any edits made to brands, markets, services, newsletters, forms, and inquiries back to the initial studio seed."
-        confirmLabel="Restore baseline"
-      />
 
       <AdminToastList toasts={toasts} onDismiss={dismissToast} />
     </div>

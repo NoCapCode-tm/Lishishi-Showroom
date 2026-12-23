@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
+import { API_URL } from '../../../config';
 import { CloseIcon, DotsIcon } from './AdminIcons';
 import { AdminThumb, resolveAdminMedia } from './AdminMedia';
 import { MEDIA_LIBRARY_OPTIONS } from '../../data/adminSeed';
 import styles from './AdminOverlays.module.css';
+
+const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB strict cap
 
 export function AdminModal({ isOpen, onClose, title, eyebrow, children, footer, maxWidth = '34rem' }) {
   useEffect(() => {
@@ -167,6 +171,7 @@ export function AdminActionMenu({ items = [], label = 'Open actions menu' }) {
 export function AdminMediaPickerModal({ isOpen, onClose, currentMediaKey, onSelectMedia }) {
   const [filterText, setFilterText] = useState('');
   const [uploadError, setUploadError] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   const filtered = MEDIA_LIBRARY_OPTIONS.filter(
     (item) =>
@@ -175,37 +180,74 @@ export function AdminMediaPickerModal({ isOpen, onClose, currentMediaKey, onSele
       item.stem.toLowerCase().includes(filterText.toLowerCase())
   );
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     setUploadError('');
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setUploadError('Please select a JPG, PNG, or WebP image file.');
+      setUploadError('Please select a JPG, PNG, WebP, or AVIF image file.');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onSelectMedia({
-          mediaKey: currentMediaKey,
-          customSrc: reader.result,
-          customMeta: {
-            name: file.name,
-            dimensions: `${Math.round(file.size / 1024)} KB`,
-            format: file.type.replace('image/', '').toUpperCase()
-          }
-        });
-        onClose();
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUploadError('Image exceeds the 8 MB upload limit. Please choose a smaller file.');
+      return;
+    }
+
+    const token =
+      typeof window !== 'undefined'
+        ? window.localStorage.getItem('lishishi_admin_token_v1') ||
+          window.sessionStorage.getItem('lishishi_admin_token_v1') ||
+          ''
+        : '';
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('folder', 'lishishi-showroom/media');
+
+    setUploading(true);
+    try {
+      const res = await axios.post(`${API_URL}/api/v1/admin/upload`, formData, {
+        withCredentials: true,
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+
+      const uploaded = res.data?.data;
+      if (!uploaded?.url) {
+        throw new Error('Upload response missing image URL');
       }
-    };
-    reader.readAsDataURL(file);
+
+      onSelectMedia({
+        mediaKey: currentMediaKey,
+        customSrc: uploaded.url,
+        customMeta: {
+          name: uploaded.filename || file.name,
+          dimensions:
+            uploaded.width && uploaded.height
+              ? `${uploaded.width} × ${uploaded.height}`
+              : `${Math.round(file.size / 1024)} KB`,
+          format: uploaded.format || 'WEBP'
+        }
+      });
+      onClose();
+    } catch (err) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.message ||
+        'Cloudinary upload failed. Please try again.';
+      setUploadError(msg);
+    } finally {
+      setUploading(false);
+    }
   };
 
   return (
     <AdminModal
       isOpen={isOpen}
       onClose={onClose}
-      eyebrow="MEDIA LIBRARY"
+      eyebrow="CLOUDINARY MEDIA · MAX 8 MB"
       title="Replace image asset"
       maxWidth="46rem"
     >
@@ -218,8 +260,14 @@ export function AdminMediaPickerModal({ isOpen, onClose, currentMediaKey, onSele
           className={styles.pickerSearch}
         />
         <label className={styles.uploadBtnLabel}>
-          <input type="file" accept="image/*" onChange={handleFileChange} className={styles.hiddenFile} />
-          Upload local file
+          <input
+            type="file"
+            accept="image/*"
+            disabled={uploading}
+            onChange={handleFileChange}
+            className={styles.hiddenFile}
+          />
+          {uploading ? 'Uploading & optimizing...' : 'Upload to Cloudinary (max 8 MB)'}
         </label>
       </div>
 

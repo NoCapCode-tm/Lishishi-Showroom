@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
 import { useI18n } from '../../i18n/I18nContext';
+import { usePublicContent } from '../../context/PublicContentContext';
 import { SeoHead } from '../../seo/SeoHead';
 import { SectionIndex } from '../../seo/SectionIndex';
 import { getLocalizedInsights } from '../../data/insights';
@@ -12,7 +13,8 @@ import styles from './InsightsPage.module.css';
 
 export function InsightsPage() {
   const { t, locale, toLocalizedPath } = useI18n();
-  const insights = getLocalizedInsights(locale);
+  const publicContent = usePublicContent();
+  const insights = publicContent ? publicContent.getInsights(locale) : getLocalizedInsights(locale);
   const [activeFilter, setActiveFilter] = useState('ALL');
   const gridRef = useRef(null);
 
@@ -112,6 +114,7 @@ export function InsightsPage() {
                 <div className={styles.leadMedia}>
                   <EditorialImage
                     mediaKey={leadArticle.mediaKey}
+                    customSrc={leadArticle.customSrc}
                     aspectRatio="16 / 9"
                     objectPosition="center 12%"
                     tone="stone"
@@ -138,6 +141,7 @@ export function InsightsPage() {
                     <div className={styles.secondaryMedia}>
                       <EditorialImage
                         mediaKey={item.mediaKey}
+                        customSrc={item.customSrc}
                         aspectRatio="16 / 10"
                         objectPosition="center 20%"
                         tone="stone"

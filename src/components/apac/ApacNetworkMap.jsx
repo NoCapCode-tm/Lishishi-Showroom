@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import DottedMap from 'dotted-map/without-countries';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapConfig';
-import { APAC_MARKETS } from '../../data/apacMarkets';
+import { APAC_MARKETS as STATIC_MARKETS } from '../../data/apacMarkets';
+import { usePublicContent } from '../../context/PublicContentContext';
 import worldMapData from '../../data/worldMap.json';
 import { useI18n } from '../../i18n/I18nContext';
 import { ArrowUpRight } from '../common/ArrowIcon';
 import styles from './ApacNetworkMap.module.css';
 
-function buildDottedWorldGeometry() {
+function buildDottedWorldGeometry(markets) {
   const map = new DottedMap({ map: worldMapData });
   const { width, height } = map.image;
 
@@ -18,7 +19,7 @@ function buildDottedWorldGeometry() {
     y: Number(((pt.y / height) * 100).toFixed(2))
   });
 
-  const marketNodes = APAC_MARKETS.map((market) => {
+  const marketNodes = markets.map((market) => {
     const projected = map.getPin(market.latLng);
     return {
       ...market,
@@ -37,10 +38,12 @@ function buildDottedWorldGeometry() {
 
 export function ApacNetworkMap() {
   const { t, toLocalizedPath } = useI18n();
-  const [selectedId, setSelectedId] = useState(APAC_MARKETS[0].id);
+  const publicContent = usePublicContent();
+  const liveMarkets = publicContent?.markets || STATIC_MARKETS;
+  const [selectedId, setSelectedId] = useState(liveMarkets[0]?.id || 'south-korea');
   const panelRef = useRef(null);
 
-  const world = useMemo(() => buildDottedWorldGeometry(), []);
+  const world = useMemo(() => buildDottedWorldGeometry(liveMarkets), [liveMarkets]);
   const selectedMarket =
     world.marketNodes.find((m) => m.id === selectedId) || world.marketNodes[0];
 
@@ -108,7 +111,7 @@ export function ApacNetworkMap() {
         </div>
 
         <div className={styles.marketPillsBar} role="tablist" aria-label={t('apacNetwork.hero.title')}>
-          {APAC_MARKETS.map((market) => {
+          {liveMarkets.map((market) => {
             const isActive = market.id === selectedMarket.id;
             return (
               <button
@@ -166,7 +169,7 @@ export function ApacNetworkMap() {
             to={toLocalizedPath(`/contact?market=${encodeURIComponent(selectedMarket.id)}`)}
             className="editorialLink"
           >
-            <span>{t('cta.discussMarket')}</span>
+            <span>{selectedMarket.ctaLabel || t('cta.discussMarket')}</span>
             <ArrowUpRight size={13} />
           </Link>
         </div>

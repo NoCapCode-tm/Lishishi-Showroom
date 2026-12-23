@@ -1,18 +1,15 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { API_URL } from '../../config';
+import { INSIGHTS } from '../data/insights';
 import {
   INITIAL_BRANDS,
   INITIAL_SERVICES,
   INITIAL_MARKETS,
   INITIAL_NEWSLETTERS,
-  INITIAL_FORMS,
-  INITIAL_INQUIRIES,
-  INITIAL_ACTIVITY,
-  OVERVIEW_BASELINES
+  INITIAL_FORMS
 } from '../data/adminSeed';
 
-const STORAGE_KEY = 'lishishi_admin_workspace_v1';
 const TOKEN_KEY = 'lishishi_admin_token_v1';
 const USER_KEY = 'lishishi_admin_userid_v1';
 
@@ -52,7 +49,7 @@ function saveToken(token, userid, remember) {
       window.localStorage.removeItem(TOKEN_KEY);
     }
   } catch {
-    // Ignore storage restriction
+    // Ignore storage limits
   }
 }
 
@@ -63,16 +60,6 @@ function clearToken() {
     window.sessionStorage.removeItem(TOKEN_KEY);
   } catch {
     // Ignore
-  }
-}
-
-function readStoredWorkspace() {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
   }
 }
 
@@ -105,6 +92,7 @@ function makeInitials(label = '') {
 function mapContactDoc(doc) {
   const companyName = doc.company?.trim() || doc.name || 'Contact Submission';
   const dateLabel = formatDayMonth(doc.createdAt);
+  const sourceLabel = doc.form_name || 'Contact Form';
   return {
     id: `contact-${doc._id}`,
     dbKind: 'contact',
@@ -114,8 +102,8 @@ function mapContactDoc(doc) {
     contactName: doc.name || 'Inquiry Contact',
     country: doc.country || 'Not specified',
     marketInterest: doc.country ? `${doc.country} · APAC` : 'APAC Showroom',
-    source: 'Contact Form',
-    sourceUpper: 'CONTACT FORM',
+    source: sourceLabel,
+    sourceUpper: sourceLabel.toUpperCase(),
     category: doc.category || '',
     status: doc.status || 'New',
     dateLabel,
@@ -126,13 +114,14 @@ function mapContactDoc(doc) {
     activity:
       Array.isArray(doc.activity) && doc.activity.length > 0
         ? doc.activity
-        : [{ id: `init-${doc._id}`, text: 'Inquiry received via Contact Form', timestamp: dateLabel }]
+        : [{ id: `init-${doc._id}`, text: `Inquiry received via ${sourceLabel}`, timestamp: dateLabel }]
   };
 }
 
 function mapServiceDoc(doc) {
   const companyName = doc.brand?.trim() || doc.contact_person || 'Partner Application';
   const dateLabel = formatDayMonth(doc.createdAt);
+  const sourceLabel = doc.form_name || 'Partner Form';
   return {
     id: `service-${doc._id}`,
     dbKind: 'service',
@@ -142,8 +131,8 @@ function mapServiceDoc(doc) {
     contactName: doc.contact_person || 'Brand Representative',
     country: doc.country || 'Not specified',
     marketInterest: doc.expansion_goals || (doc.country ? `${doc.country} · APAC` : 'APAC Entry'),
-    source: 'Partner Form',
-    sourceUpper: 'PARTNER FORM',
+    source: sourceLabel,
+    sourceUpper: sourceLabel.toUpperCase(),
     website: doc.website || '',
     category: doc.category || '',
     currentMarkets: Array.isArray(doc.current_market) ? doc.current_market.join(', ') : doc.current_market || '',
@@ -156,7 +145,7 @@ function mapServiceDoc(doc) {
     activity:
       Array.isArray(doc.activity) && doc.activity.length > 0
         ? doc.activity
-        : [{ id: `init-${doc._id}`, text: 'Application submitted via Partner Form', timestamp: dateLabel }]
+        : [{ id: `init-${doc._id}`, text: `Application submitted via ${sourceLabel}`, timestamp: dateLabel }]
   };
 }
 
@@ -194,16 +183,15 @@ function authConfig(tokenOverride = '') {
 export function AdminProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [backendConnected, setBackendConnected] = useState(false);
-  const [userEmail, setUserEmail] = useState(() => getStoredUser() || 'studio@lishishi.com');
+  const [userEmail, setUserEmail] = useState(() => getStoredUser() || '');
 
   const [brands, setBrands] = useState(INITIAL_BRANDS);
   const [services, setServices] = useState(INITIAL_SERVICES);
   const [markets, setMarkets] = useState(INITIAL_MARKETS);
   const [newsletters, setNewsletters] = useState(INITIAL_NEWSLETTERS);
   const [forms, setForms] = useState(INITIAL_FORMS);
-  const [inquiries, setInquiries] = useState(INITIAL_INQUIRIES);
-  const [activity, setActivity] = useState(INITIAL_ACTIVITY);
+  const [inquiries, setInquiries] = useState([]);
+  const [activity, setActivity] = useState([]);
 
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [toasts, setToasts] = useState([]);
@@ -222,28 +210,6 @@ export function AdminProvider({ children }) {
     setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
-  const persistLocal = useCallback(
-    (nextSnapshot = {}) => {
-      if (typeof window === 'undefined') return;
-      try {
-        window.localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            brands: nextSnapshot.brands ?? brands,
-            services: nextSnapshot.services ?? services,
-            markets: nextSnapshot.markets ?? markets,
-            newsletters: nextSnapshot.newsletters ?? newsletters,
-            forms: nextSnapshot.forms ?? forms,
-            activity: nextSnapshot.activity ?? activity
-          })
-        );
-      } catch {
-        // Ignore storage quota errors
-      }
-    },
-    [brands, services, markets, newsletters, forms, activity]
-  );
-
   const pushActivity = useCallback((title, detail, to = '/admin/overview') => {
     const entry = {
       id: `ra-${Date.now()}`,
@@ -252,71 +218,52 @@ export function AdminProvider({ children }) {
       time: 'Just now',
       to
     };
-    setActivity((prev) => [entry, ...prev.slice(0, 19)]);
+    setActivity((prev) => [entry, ...prev.slice(0, 29)]);
     return entry;
   }, []);
 
   const syncFromBackend = useCallback(async (tokenOverride = '') => {
     const cfg = authConfig(tokenOverride);
-    try {
-      const [contactsRes, servicesRes, locationsRes, workspaceRes] = await Promise.allSettled([
-        axios.get(`${API_URL}/api/v1/admin/getcontact`, cfg),
-        axios.get(`${API_URL}/api/v1/admin/getservice`, cfg),
-        axios.get(`${API_URL}/api/v1/admin/getlocation`, cfg),
-        axios.get(`${API_URL}/api/v1/admin/workspace`, cfg)
-      ]);
+    const [contactsRes, servicesRes, locationsRes, workspaceRes] = await Promise.allSettled([
+      axios.get(`${API_URL}/api/v1/admin/getcontact`, cfg),
+      axios.get(`${API_URL}/api/v1/admin/getservice`, cfg),
+      axios.get(`${API_URL}/api/v1/admin/getlocation`, cfg),
+      axios.get(`${API_URL}/api/v1/admin/workspace`, cfg)
+    ]);
 
-      const contactsList =
-        contactsRes.status === 'fulfilled' && Array.isArray(contactsRes.value.data?.data)
-          ? contactsRes.value.data.data.map(mapContactDoc)
-          : [];
+    const contactsList =
+      contactsRes.status === 'fulfilled' && Array.isArray(contactsRes.value.data?.data)
+        ? contactsRes.value.data.data.map(mapContactDoc)
+        : [];
 
-      const servicesList =
-        servicesRes.status === 'fulfilled' && Array.isArray(servicesRes.value.data?.data)
-          ? servicesRes.value.data.data.map(mapServiceDoc)
-          : [];
+    const servicesList =
+      servicesRes.status === 'fulfilled' && Array.isArray(servicesRes.value.data?.data)
+        ? servicesRes.value.data.data.map(mapServiceDoc)
+        : [];
 
-      if (contactsRes.status === 'fulfilled' || servicesRes.status === 'fulfilled') {
-        const mergedInquiries = [...contactsList, ...servicesList].sort(
-          (a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)
-        );
-        setInquiries(mergedInquiries);
-        setBackendConnected(true);
-      }
+    if (contactsRes.status === 'fulfilled' || servicesRes.status === 'fulfilled') {
+      const mergedInquiries = [...contactsList, ...servicesList].sort(
+        (a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)
+      );
+      setInquiries(mergedInquiries);
+    }
 
-      if (
-        locationsRes.status === 'fulfilled' &&
-        Array.isArray(locationsRes.value.data?.data) &&
-        locationsRes.value.data.data.length > 0
-      ) {
-        setMarkets(locationsRes.value.data.data.map(mapLocationDoc));
-      }
+    if (locationsRes.status === 'fulfilled' && Array.isArray(locationsRes.value.data?.data)) {
+      setMarkets(locationsRes.value.data.data.map(mapLocationDoc));
+    }
 
-      if (workspaceRes.status === 'fulfilled' && workspaceRes.value.data?.data) {
-        const ws = workspaceRes.value.data.data;
-        if (Array.isArray(ws.brands)) setBrands(ws.brands);
-        if (Array.isArray(ws.services)) setServices(ws.services);
-        if (Array.isArray(ws.newsletters)) setNewsletters(ws.newsletters);
-        if (Array.isArray(ws.forms)) setForms(ws.forms);
-        if (Array.isArray(ws.activity)) setActivity(ws.activity);
-      }
-    } catch {
-      // Non-fatal; individual requests already settled
+    if (workspaceRes.status === 'fulfilled' && workspaceRes.value.data?.data) {
+      const ws = workspaceRes.value.data.data;
+      if (Array.isArray(ws.brands)) setBrands(ws.brands);
+      if (Array.isArray(ws.services)) setServices(ws.services);
+      if (Array.isArray(ws.newsletters)) setNewsletters(ws.newsletters);
+      if (Array.isArray(ws.forms)) setForms(ws.forms);
+      if (Array.isArray(ws.activity)) setActivity(ws.activity);
     }
   }, []);
 
-  // Verify existing backend session cleanly on client mount
   useEffect(() => {
     let cancelled = false;
-    const storedWs = readStoredWorkspace();
-    if (storedWs) {
-      if (Array.isArray(storedWs.brands)) setBrands(storedWs.brands);
-      if (Array.isArray(storedWs.services)) setServices(storedWs.services);
-      if (Array.isArray(storedWs.newsletters)) setNewsletters(storedWs.newsletters);
-      if (Array.isArray(storedWs.forms)) setForms(storedWs.forms);
-      if (Array.isArray(storedWs.activity)) setActivity(storedWs.activity);
-    }
-
     const token = getStoredToken();
     if (!token) {
       setHydrated(true);
@@ -327,7 +274,7 @@ export function AdminProvider({ children }) {
       .get(`${API_URL}/api/v1/admin/me`, authConfig(token))
       .then((res) => {
         if (cancelled) return;
-        const verifiedUser = res.data?.data?.userid || getStoredUser() || 'studio@lishishi.com';
+        const verifiedUser = res.data?.data?.userid || getStoredUser() || 'admin';
         setUserEmail(verifiedUser);
         setIsAuthenticated(true);
         setHydrated(true);
@@ -392,52 +339,43 @@ export function AdminProvider({ children }) {
     }
     clearToken();
     setIsAuthenticated(false);
-    setBackendConnected(false);
+    setInquiries([]);
+    setActivity([]);
     notify('Signed out of workspace', 'info');
   }, [notify]);
 
   const pushWorkspaceToBackend = useCallback(
     async (payload) => {
-      try {
-        await axios.put(`${API_URL}/api/v1/admin/workspace`, payload, authConfig());
-      } catch {
-        // Silent background fallback if server unreachable
-      }
+      const res = await axios.put(`${API_URL}/api/v1/admin/workspace`, payload, authConfig());
+      const ws = res.data?.data;
+      if (ws?.forms) setForms(ws.forms);
+      if (ws?.activity) setActivity(ws.activity);
     },
     []
   );
 
   const saveAllChanges = useCallback(async () => {
-    const snapshot = { brands, services, newsletters, forms, activity };
-    persistLocal(snapshot);
-    await pushWorkspaceToBackend(snapshot);
-    setHasUnsavedChanges(false);
-    pushActivity('Workspace synced', 'Published changes saved to backend workspace', '/admin/overview');
-    notify('All workspace changes saved');
-  }, [brands, services, newsletters, forms, activity, persistLocal, pushWorkspaceToBackend, pushActivity, notify]);
-
-  const resetDemoWorkspace = useCallback(async () => {
-    setBrands(INITIAL_BRANDS);
-    setServices(INITIAL_SERVICES);
-    setMarkets(INITIAL_MARKETS);
-    setNewsletters(INITIAL_NEWSLETTERS);
-    setForms(INITIAL_FORMS);
-    setActivity(INITIAL_ACTIVITY);
-    setHasUnsavedChanges(false);
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem(STORAGE_KEY);
+    try {
+      await pushWorkspaceToBackend({ brands, services, newsletters, forms, activity });
+      setHasUnsavedChanges(false);
+      pushActivity('Workspace saved', 'Published live updates to backend database', '/admin/overview');
+      notify('Workspace changes saved to server');
+    } catch {
+      notify('Failed to sync changes with backend server', 'info');
     }
-    await pushWorkspaceToBackend({
-      brands: INITIAL_BRANDS,
-      services: INITIAL_SERVICES,
-      newsletters: INITIAL_NEWSLETTERS,
-      forms: INITIAL_FORMS,
-      activity: INITIAL_ACTIVITY
-    });
-    notify('CMS workspace content restored to defaults', 'info');
-  }, [pushWorkspaceToBackend, notify]);
+  }, [brands, services, newsletters, forms, activity, pushWorkspaceToBackend, pushActivity, notify]);
 
-  // --- Markets CRUD (synced to MongoDB location collection when authenticated) ---
+  const refreshWorkspace = useCallback(async () => {
+    try {
+      await syncFromBackend();
+      setHasUnsavedChanges(false);
+      notify('Workspace synced with live database');
+    } catch {
+      notify('Failed to refresh data from backend', 'info');
+    }
+  }, [syncFromBackend, notify]);
+
+  // --- Markets CRUD (MongoDB location collection) ---
   const upsertMarket = useCallback(
     async (marketData) => {
       const exists = markets.find((m) => m.id === marketData.id);
@@ -466,43 +404,37 @@ export function AdminProvider({ children }) {
             bodyPayload,
             authConfig()
           );
-          savedItem.dbId = res.data?.data?._id || exists.dbId;
+          if (res.data?.data) {
+            savedItem = mapLocationDoc(res.data.data, 0);
+          }
         } else {
           const res = await axios.post(
             `${API_URL}/api/v1/admin/addlocation`,
             bodyPayload,
             authConfig()
           );
-          if (res.data?.data?._id) {
-            savedItem.dbId = res.data.data._id;
+          if (res.data?.data) {
+            savedItem = mapLocationDoc(res.data.data, 0);
           }
         }
-      } catch {
-        // Keep optimistic local update if backend write fails
+      } catch (err) {
+        notify(err?.response?.data?.message || 'Failed to save market to backend', 'info');
+        return;
       }
 
-      let nextList;
       if (exists) {
-        nextList = markets.map((m) => (m.id === savedItem.id ? { ...m, ...savedItem } : m));
-        pushActivity(`${savedItem.name} market edited`, 'Coverage & opportunities updated', `/admin/markets/${savedItem.id}`);
+        setMarkets((prev) => prev.map((m) => (m.id === exists.id ? { ...m, ...savedItem } : m)));
+        pushActivity(`${savedItem.name} market updated`, 'Coverage & opportunities saved', `/admin/markets/${savedItem.id}`);
         notify(`${savedItem.name} market saved`);
       } else {
-        savedItem.id =
-          savedItem.id ||
-          savedItem.name
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '');
-        nextList = [savedItem, ...markets];
-        pushActivity(`${savedItem.name} location added`, 'APAC network map expanded', `/admin/markets/${savedItem.id}`);
+        setMarkets((prev) => [savedItem, ...prev]);
+        pushActivity(`${savedItem.name} location added`, 'APAC network map updated', `/admin/markets/${savedItem.id}`);
         notify(`${savedItem.name} added to market coverage`);
       }
 
-      setMarkets(nextList);
       setHasUnsavedChanges(false);
-      persistLocal({ markets: nextList });
     },
-    [markets, pushActivity, notify, persistLocal]
+    [markets, pushActivity, notify]
   );
 
   const deleteMarket = useCallback(
@@ -511,70 +443,74 @@ export function AdminProvider({ children }) {
       if (target?.dbId) {
         try {
           await axios.post(`${API_URL}/api/v1/admin/deletelocation/${target.dbId}`, {}, authConfig());
-        } catch {
-          // Proceed cleanly
+        } catch (err) {
+          notify(err?.response?.data?.message || 'Failed to delete location', 'info');
+          return;
         }
       }
-      const nextList = markets.filter((m) => m.id !== marketId);
-      setMarkets(nextList);
-      persistLocal({ markets: nextList });
+      setMarkets((prev) => prev.filter((m) => m.id !== marketId));
       if (target) {
         pushActivity(`${target.name} removed`, 'Removed from active APAC markets', '/admin/markets');
         notify(`${target.name} removed`, 'info');
       }
     },
-    [markets, persistLocal, pushActivity, notify]
+    [markets, pushActivity, notify]
   );
 
   // --- Services CRUD ---
   const upsertService = useCallback(
-    (serviceData) => {
+    async (serviceData) => {
       const exists = services.some((s) => s.id === serviceData.id);
       let nextList;
       if (exists) {
         nextList = services.map((s) => (s.id === serviceData.id ? { ...s, ...serviceData } : s));
-        pushActivity(`${serviceData.serviceName} updated`, 'Service positioning & Q&A saved', `/admin/services/${serviceData.id}`);
-        notify(`${serviceData.serviceName} saved`);
       } else {
         const nextNum = String(services.length + 1).padStart(2, '0');
-        const slug = (serviceData.serviceName || 'new-service')
+        const slug = (serviceData.serviceName || 'service')
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/(^-|-$)/g, '');
         const created = { ...serviceData, id: `${slug}-${services.length + 1}`, num: nextNum };
         nextList = [...services, created];
-        pushActivity(`${created.serviceName} added`, `Added as service ${nextNum}`, `/admin/services/${created.id}`);
-        notify(`${created.serviceName} added to services`);
       }
-      setServices(nextList);
-      setHasUnsavedChanges(false);
-      persistLocal({ services: nextList });
-      pushWorkspaceToBackend({ services: nextList });
+
+      try {
+        await pushWorkspaceToBackend({ services: nextList });
+        setServices(nextList);
+        setHasUnsavedChanges(false);
+        pushActivity(`${serviceData.serviceName} saved`, 'Service catalog synced', `/admin/services/${serviceData.id}`);
+        notify(`${serviceData.serviceName} saved`);
+      } catch {
+        notify('Failed to save service to backend', 'info');
+      }
     },
-    [services, pushActivity, notify, persistLocal, pushWorkspaceToBackend]
+    [services, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const deleteService = useCallback(
-    (serviceId) => {
+    async (serviceId) => {
       const target = services.find((s) => s.id === serviceId);
       const renumbered = services
         .filter((s) => s.id !== serviceId)
         .map((s, idx) => ({ ...s, num: String(idx + 1).padStart(2, '0') }));
-      setServices(renumbered);
-      persistLocal({ services: renumbered });
-      pushWorkspaceToBackend({ services: renumbered });
-      if (target) {
-        pushActivity(`${target.serviceName} deleted`, 'Service catalog updated', '/admin/services');
-        notify(`${target.serviceName} deleted`, 'info');
+      try {
+        await pushWorkspaceToBackend({ services: renumbered });
+        setServices(renumbered);
+        if (target) {
+          pushActivity(`${target.serviceName} deleted`, 'Service catalog updated', '/admin/services');
+          notify(`${target.serviceName} deleted`, 'info');
+        }
+      } catch {
+        notify('Failed to delete service on backend', 'info');
       }
     },
-    [services, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
+    [services, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   // --- Brands CRUD ---
   const createBrand = useCallback(
-    (payload) => {
-      const slugBase = (payload.name || 'new-brand')
+    async (payload) => {
+      const slugBase = (payload.name || 'brand')
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
@@ -588,21 +524,17 @@ export function AdminProvider({ children }) {
         originCategory: payload.originCategory || `GLOBAL · ${(payload.categoryLabel || 'LUXURY').toUpperCase()}`,
         categoryLabel: payload.categoryLabel || 'Contemporary Tailoring',
         status: payload.status || 'Draft',
-        cardSummary: payload.cardSummary || 'New partner house prepared for APAC seasonal representation.',
-        heroSubtitle: payload.heroSubtitle || payload.cardSummary || 'Crafted collection narrative.',
-        storyLead: payload.storyLead || 'Designed with discipline and refined material integrity.',
-        storyParagraphs: payload.storyParagraphs || [
-          'Detailed seasonal positioning and Asia-Pacific showroom placement narrative.'
-        ],
-        collectionHeading: payload.collectionHeading || 'Proportion. Craft. Presence.',
-        collectionBody:
-          payload.collectionBody ||
-          'Curated seasonal edits positioned for premier luxury boutiques and department doors.',
-        positioning: payload.positioning || payload.categoryLabel || 'Contemporary luxury',
-        materials: payload.materials || 'Fine wool, silk organza & Mongolian cashmere',
+        cardSummary: payload.cardSummary || '',
+        heroSubtitle: payload.heroSubtitle || payload.cardSummary || '',
+        storyLead: payload.storyLead || '',
+        storyParagraphs: payload.storyParagraphs || [''],
+        collectionHeading: payload.collectionHeading || '',
+        collectionBody: payload.collectionBody || '',
+        positioning: payload.positioning || payload.categoryLabel || '',
+        materials: payload.materials || '',
         apacPresence: payload.apacPresence || 'Seoul · Tokyo · Singapore',
-        heritage: payload.heritage || 'Independent design house.',
-        lookbookNotes: payload.lookbookNotes || 'Seasonal showroom preview pieces.',
+        heritage: payload.heritage || '',
+        lookbookNotes: payload.lookbookNotes || '',
         cardMediaKey: payload.cardMediaKey || 'brandAtelierNomaCard',
         heroMediaKey: payload.heroMediaKey || 'aboutHero',
         customCardSrc: payload.customCardSrc || '',
@@ -614,17 +546,20 @@ export function AdminProvider({ children }) {
       };
       const next = [newBrand, ...brands];
       setBrands(next);
-      persistLocal({ brands: next });
-      pushWorkspaceToBackend({ brands: next });
-      pushActivity(`${newBrand.name} created`, `Added to portfolio as ${newBrand.status}`, `/admin/brands/${newBrand.slug}`);
-      notify(`${newBrand.name} created`);
+      try {
+        await pushWorkspaceToBackend({ brands: next });
+        pushActivity(`${newBrand.name} created`, `Status: ${newBrand.status}`, `/admin/brands/${newBrand.slug}`);
+        notify(`${newBrand.name} created`);
+      } catch {
+        notify('Saved locally; backend sync failed', 'info');
+      }
       return newBrand;
     },
-    [brands, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
+    [brands, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const updateBrand = useCallback(
-    (slug, updates) => {
+    async (slug, updates) => {
       const next = brands.map((b) =>
         b.slug === slug
           ? {
@@ -637,34 +572,40 @@ export function AdminProvider({ children }) {
       );
       setBrands(next);
       setHasUnsavedChanges(false);
-      persistLocal({ brands: next });
-      pushWorkspaceToBackend({ brands: next });
-      const target = next.find((b) => b.slug === slug);
-      if (target) {
-        pushActivity(`${target.name} updated`, 'Brand details and portfolio assets saved', `/admin/brands/${slug}`);
-        notify(`${target.name} saved`);
+      try {
+        await pushWorkspaceToBackend({ brands: next });
+        const target = next.find((b) => b.slug === slug);
+        if (target) {
+          pushActivity(`${target.name} updated`, 'Portfolio data synced', `/admin/brands/${slug}`);
+          notify(`${target.name} saved`);
+        }
+      } catch {
+        notify('Failed to sync brand with backend', 'info');
       }
     },
-    [brands, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
+    [brands, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const deleteBrands = useCallback(
-    (slugs) => {
+    async (slugs) => {
       const set = new Set(slugs);
       const next = brands.filter((b) => !set.has(b.slug));
       setBrands(next);
-      persistLocal({ brands: next });
-      pushWorkspaceToBackend({ brands: next });
-      pushActivity('Brands removed', `${slugs.length} portfolio item(s) archived`, '/admin/brands');
-      notify(`Deleted ${slugs.length} brand(s)`, 'info');
+      try {
+        await pushWorkspaceToBackend({ brands: next });
+        pushActivity('Brands removed', `${slugs.length} portfolio item(s) removed`, '/admin/brands');
+        notify(`Deleted ${slugs.length} brand(s)`, 'info');
+      } catch {
+        notify('Failed to remove brands on backend', 'info');
+      }
     },
-    [brands, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
+    [brands, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   // --- Newsletters CRUD ---
   const createNewsletter = useCallback(
-    (payload) => {
-      const nextIssueNum = String(newsletters.length + 7).padStart(2, '0');
+    async (payload) => {
+      const nextIssueNum = String(newsletters.length + 1).padStart(2, '0');
       const idBase = (payload.edition || `issue-${nextIssueNum}`)
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
@@ -677,65 +618,75 @@ export function AdminProvider({ children }) {
         status: payload.status || 'Draft',
         publishDate: payload.publishDate || formatShortDate(),
         publishIso: new Date().toISOString().slice(0, 10),
-        subjectLine: payload.subjectLine || 'APAC Showroom Dispatch & Seasonal Edit',
-        preheader: payload.preheader || 'Key buyer shifts and new house highlights across Seoul and Tokyo.',
-        leadEssay: payload.leadEssay || 'Editorial overview for partner houses and luxury stockists.',
-        bodyParagraphs: payload.bodyParagraphs || [
-          'Curated dispatches from our Seoul showroom covering wholesale sell-in timing and retail activations.'
-        ],
-        featuredHighlight: payload.featuredHighlight || 'Selective doors continue to outperform rapid scale.',
+        subjectLine: payload.subjectLine || '',
+        preheader: payload.preheader || '',
+        leadEssay: payload.leadEssay || '',
+        bodyParagraphs: payload.bodyParagraphs || [''],
+        featuredHighlight: payload.featuredHighlight || '',
         mediaKey: payload.mediaKey || 'contactShowroom',
         customSrc: payload.customSrc || ''
       };
       const next = [created, ...newsletters];
       setNewsletters(next);
-      persistLocal({ newsletters: next });
-      pushWorkspaceToBackend({ newsletters: next });
-      pushActivity(`${created.edition} created`, `${created.category} · ${created.status}`, `/admin/newsletters/${created.id}`);
-      notify(`${created.edition} created`);
+      try {
+        await pushWorkspaceToBackend({ newsletters: next });
+        pushActivity(`${created.edition} created`, `${created.category} · ${created.status}`, `/admin/newsletters/${created.id}`);
+        notify(`${created.edition} created`);
+      } catch {
+        notify('Failed to sync edition with backend', 'info');
+      }
       return created;
     },
-    [newsletters, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
+    [newsletters, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const updateNewsletter = useCallback(
-    (id, updates) => {
+    async (id, updates) => {
       const next = newsletters.map((n) => (n.id === id ? { ...n, ...updates } : n));
       setNewsletters(next);
       setHasUnsavedChanges(false);
-      persistLocal({ newsletters: next });
-      pushWorkspaceToBackend({ newsletters: next });
-      const target = next.find((n) => n.id === id);
-      if (target) {
-        pushActivity(`${target.edition} updated`, `${target.status} edition saved`, `/admin/newsletters/${id}`);
-        notify(`${target.edition} saved`);
+      try {
+        await pushWorkspaceToBackend({ newsletters: next });
+        const target = next.find((n) => n.id === id);
+        if (target) {
+          pushActivity(`${target.edition} updated`, `${target.status} edition saved`, `/admin/newsletters/${id}`);
+          notify(`${target.edition} saved`);
+        }
+      } catch {
+        notify('Failed to sync edition with backend', 'info');
       }
     },
-    [newsletters, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
+    [newsletters, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const deleteNewsletters = useCallback(
-    (ids) => {
+    async (ids) => {
       const set = new Set(ids);
       const next = newsletters.filter((n) => !set.has(n.id));
       setNewsletters(next);
-      persistLocal({ newsletters: next });
-      pushWorkspaceToBackend({ newsletters: next });
-      notify(`Removed ${ids.length} edition(s)`, 'info');
+      try {
+        await pushWorkspaceToBackend({ newsletters: next });
+        notify(`Removed ${ids.length} edition(s)`, 'info');
+      } catch {
+        notify('Failed to delete edition on backend', 'info');
+      }
     },
-    [newsletters, persistLocal, pushWorkspaceToBackend, notify]
+    [newsletters, pushWorkspaceToBackend, notify]
   );
 
   // --- Forms Builder ---
   const updateForm = useCallback(
-    (formId, updates) => {
+    async (formId, updates) => {
       const next = forms.map((f) => (f.id === formId ? { ...f, ...updates } : f));
       setForms(next);
-      setHasUnsavedChanges(true);
-      persistLocal({ forms: next });
-      pushWorkspaceToBackend({ forms: next });
+      setHasUnsavedChanges(false);
+      try {
+        await pushWorkspaceToBackend({ forms: next });
+      } catch {
+        setHasUnsavedChanges(true);
+      }
     },
-    [forms, persistLocal, pushWorkspaceToBackend]
+    [forms, pushWorkspaceToBackend]
   );
 
   // --- Inquiries Management (live MongoDB contact & service collections) ---
@@ -764,14 +715,12 @@ export function AdminProvider({ children }) {
             { status: nextStatus },
             authConfig()
           );
+          pushActivity(`${target.company} status updated`, `Moved to ${nextStatus}`, `/admin/inquiries/${inquiryId}`);
+          notify(`Status changed to ${nextStatus}`);
         } catch {
-          notify('Status saved locally (backend update failed)', 'info');
-          return;
+          notify('Failed to update status on server', 'info');
         }
       }
-
-      pushActivity(`${target.company} status updated`, `Moved to ${nextStatus}`, `/admin/inquiries/${inquiryId}`);
-      notify(`Status changed to ${nextStatus}`);
     },
     [inquiries, pushActivity, notify]
   );
@@ -787,7 +736,7 @@ export function AdminProvider({ children }) {
         if (inq.id !== inquiryId) return inq;
         return {
           ...inq,
-          notes: [...(inq.notes || []), { id: `note-${Date.now()}`, author: userEmail || 'Lishishi Studio', text: clean, time: 'Just now' }],
+          notes: [...(inq.notes || []), { id: `note-${Date.now()}`, author: userEmail || 'Admin', text: clean, time: 'Just now' }],
           activity: [
             ...inq.activity,
             { id: `act-${Date.now()}`, text: `Internal note added: "${clean.slice(0, 64)}${clean.length > 64 ? '…' : ''}"`, timestamp: 'Just now' }
@@ -803,13 +752,11 @@ export function AdminProvider({ children }) {
             { text: clean, author: userEmail },
             authConfig()
           );
+          notify('Internal note saved');
         } catch {
-          notify('Note kept locally (backend sync failed)', 'info');
-          return;
+          notify('Failed to save internal note on server', 'info');
         }
       }
-
-      notify('Internal note added');
     },
     [inquiries, userEmail, notify]
   );
@@ -819,38 +766,33 @@ export function AdminProvider({ children }) {
       const target = inquiries.find((i) => i.id === inquiryId);
       if (!target) return;
 
-      const next = inquiries.map((inq) => {
-        if (inq.id !== inquiryId) return inq;
-        return {
-          ...inq,
-          status: markResponded && (inq.status === 'New' || inq.status === 'Under Review') ? 'Responded' : inq.status,
-          activity: [
-            ...inq.activity,
-            {
-              id: `act-${Date.now()}`,
-              text: `Reply dispatched to ${inq.email} (${subject})`,
-              timestamp: 'Just now'
-            }
-          ]
-        };
-      });
-      setInquiries(next);
+      try {
+        const res = await axios.post(
+          `${API_URL}/api/v1/admin/inquiry/${target.dbKind}/${target.dbId}/reply`,
+          { subject, message, markResponded },
+          authConfig()
+        );
+        const updatedDoc = res.data?.data?.inquiry;
+        const emailSent = res.data?.data?.emailSent;
 
-      if (target.dbId && target.dbKind) {
-        try {
-          await axios.post(
-            `${API_URL}/api/v1/admin/inquiry/${target.dbKind}/${target.dbId}/reply`,
-            { subject, message, markResponded },
-            authConfig()
-          );
-        } catch {
-          notify('Reply logged locally (backend sync failed)', 'info');
-          return;
-        }
+        setInquiries((prev) =>
+          prev.map((inq) => {
+            if (inq.id !== inquiryId) return inq;
+            if (!updatedDoc) return inq;
+            return target.dbKind === 'service' ? mapServiceDoc(updatedDoc) : mapContactDoc(updatedDoc);
+          })
+        );
+
+        pushActivity(`Reply to ${target.company}`, `${target.email}`, `/admin/inquiries/${inquiryId}`);
+        notify(
+          emailSent
+            ? `Email reply dispatched to ${target.email}`
+            : 'Reply logged to activity (check Resend key for delivery)',
+          emailSent ? 'success' : 'info'
+        );
+      } catch {
+        notify('Failed to send reply via backend', 'info');
       }
-
-      pushActivity(`Reply sent to ${target.company}`, `${target.contactName} (${target.email})`, `/admin/inquiries/${inquiryId}`);
-      notify('Reply recorded & logged to activity');
     },
     [inquiries, pushActivity, notify]
   );
@@ -866,7 +808,8 @@ export function AdminProvider({ children }) {
             authConfig()
           );
         } catch {
-          // Non-fatal
+          notify('Failed to archive inquiry on server', 'info');
+          return;
         }
       }
       notify('Inquiry archived', 'info');
@@ -874,34 +817,20 @@ export function AdminProvider({ children }) {
     [inquiries, notify]
   );
 
-  const liveNew = inquiries.filter((i) => i.status === 'New').length;
-  const liveUnderReview = inquiries.filter((i) => i.status === 'Under Review').length;
-  const liveResponded = inquiries.filter((i) => i.status === 'Responded').length;
-  const liveActiveDiscussion = inquiries.filter((i) => i.status === 'Active Discussion').length;
-  const liveConverted = inquiries.filter((i) => i.status === 'Converted').length;
-
-  const newCount = backendConnected ? liveNew : liveNew + OVERVIEW_BASELINES.newInquiriesBaselineOffset;
-  const underReviewCount = backendConnected ? liveUnderReview : liveUnderReview + OVERVIEW_BASELINES.underReviewOffset;
-  const respondedCount = backendConnected ? liveResponded : liveResponded + OVERVIEW_BASELINES.respondedOffset;
-  const activeDiscussionCount = backendConnected
-    ? liveActiveDiscussion
-    : liveActiveDiscussion + OVERVIEW_BASELINES.activeDiscussionOffset;
-  const convertedCount = backendConnected ? liveConverted : liveConverted + OVERVIEW_BASELINES.convertedOffset;
-  const totalSubmissionsCount = backendConnected
-    ? inquiries.length
-    : inquiries.length + OVERVIEW_BASELINES.totalSubmissionsOffset;
+  const publishedBrandCount = brands.filter((b) => b.status === 'Published').length;
+  const draftNewsletterCount = newsletters.filter((n) => n.status === 'Draft').length;
+  const publishedInsightsCount = INSIGHTS.length + newsletters.filter((n) => n.status === 'Published').length;
 
   const value = {
     hydrated,
     isAuthenticated,
-    backendConnected,
     userEmail,
     login,
     logout,
     hasUnsavedChanges,
     setHasUnsavedChanges,
     saveAllChanges,
-    resetDemoWorkspace,
+    refreshWorkspace,
     brands,
     createBrand,
     updateBrand,
@@ -928,17 +857,18 @@ export function AdminProvider({ children }) {
     notify,
     dismissToast,
     kpis: {
-      activeBrands: brands.length,
+      activeBrands: publishedBrandCount,
+      totalBrands: brands.length,
       activeMarkets: markets.length,
-      publishedInsights: OVERVIEW_BASELINES.publishedInsights,
-      scheduledInsights: OVERVIEW_BASELINES.scheduledInsights,
+      publishedInsights: publishedInsightsCount,
       newsletterArticles: newsletters.length,
-      newInquiries: newCount,
-      underReview: underReviewCount,
-      responded: respondedCount,
-      activeDiscussions: activeDiscussionCount,
-      converted: convertedCount,
-      totalSubmissions: totalSubmissionsCount
+      draftNewsletters: draftNewsletterCount,
+      newInquiries: inquiries.filter((i) => i.status === 'New').length,
+      underReview: inquiries.filter((i) => i.status === 'Under Review').length,
+      responded: inquiries.filter((i) => i.status === 'Responded').length,
+      activeDiscussions: inquiries.filter((i) => i.status === 'Active Discussion').length,
+      converted: inquiries.filter((i) => i.status === 'Converted').length,
+      totalSubmissions: inquiries.length
     }
   };
 
