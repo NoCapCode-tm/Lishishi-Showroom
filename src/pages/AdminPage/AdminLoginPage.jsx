@@ -10,17 +10,15 @@ import styles from './AdminLoginPage.module.css';
 
 export function AdminLoginPage() {
   const navigate = useNavigate();
-  const { isAuthenticated, login, toasts, dismissToast, notify } = useAdmin();
+  const { isAuthenticated, userEmail, login, toasts, dismissToast } = useAdmin();
 
-  const [email, setEmail] = useState('studio@lishishi.com');
-  const [password, setPassword] = useState('••••••••••');
+  const [userid, setUserid] = useState(() => (userEmail && userEmail !== 'studio@lishishi.com' ? userEmail : ''));
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-
   const [forgotOpen, setForgotOpen] = useState(false);
-  const [resetEmail, setResetEmail] = useState('studio@lishishi.com');
-  const [resetSent, setResetSent] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -30,25 +28,27 @@ export function AdminLoginPage() {
 
   const portrait = resolveAdminMedia('brandLishishiCashmereCard');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (!email.trim() || !email.includes('@')) {
-      setError('Please enter a valid studio email address.');
+    if (!userid.trim()) {
+      setError('Please enter your admin login ID.');
       return;
     }
-    if (!password.trim()) {
+    if (!password) {
       setError('Please enter your workspace password.');
       return;
     }
-    login(email, remember);
-    navigate('/admin/overview', { replace: true });
-  };
 
-  const handleForgotSubmit = (e) => {
-    e.preventDefault();
-    setResetSent(true);
-    notify('Workspace reset instructions displayed');
+    setSubmitting(true);
+    const result = await login(userid, password, remember);
+    setSubmitting(false);
+
+    if (result.ok) {
+      navigate('/admin/overview', { replace: true });
+    } else {
+      setError(result.error || 'Authentication failed.');
+    }
   };
 
   return (
@@ -97,15 +97,15 @@ export function AdminLoginPage() {
 
               <form onSubmit={handleSubmit} className={styles.form} noValidate>
                 <div className={styles.fieldGroup}>
-                  <label htmlFor="admin-email" className={styles.label}>
-                    Email
+                  <label htmlFor="admin-userid" className={styles.label}>
+                    Admin ID / Email
                   </label>
                   <input
-                    id="admin-email"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    id="admin-userid"
+                    type="text"
+                    autoComplete="username"
+                    value={userid}
+                    onChange={(e) => setUserid(e.target.value)}
                     placeholder="studio@lishishi.com"
                     className={styles.input}
                   />
@@ -122,6 +122,7 @@ export function AdminLoginPage() {
                       autoComplete="current-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter workspace password"
                       className={styles.input}
                     />
                     <button
@@ -149,10 +150,7 @@ export function AdminLoginPage() {
                   <button
                     type="button"
                     className={styles.forgotBtn}
-                    onClick={() => {
-                      setResetSent(false);
-                      setForgotOpen(true);
-                    }}
+                    onClick={() => setForgotOpen(true)}
                   >
                     Forgot password?
                   </button>
@@ -160,13 +158,13 @@ export function AdminLoginPage() {
 
                 {error && <p className={styles.errorBanner}>{error}</p>}
 
-                <button type="submit" className={styles.submitBtn}>
-                  <span>Sign In</span>
+                <button type="submit" disabled={submitting} className={styles.submitBtn}>
+                  <span>{submitting ? 'Signing in...' : 'Sign In'}</span>
                   <ArrowRight size={15} />
                 </button>
 
                 <p className={styles.demoNote}>
-                  UI demonstration only. No account data is transmitted.
+                  Authenticated against Lishishi Studio backend service.
                 </p>
               </form>
             </div>
@@ -178,51 +176,22 @@ export function AdminLoginPage() {
         isOpen={forgotOpen}
         onClose={() => setForgotOpen(false)}
         eyebrow="WORKSPACE RECOVERY"
-        title="Reset workspace access"
+        title="Backend credential management"
         maxWidth="28rem"
       >
-        {!resetSent ? (
-          <form onSubmit={handleForgotSubmit} className={styles.modalForm}>
-            <p className={styles.modalDesc}>
-              Enter your studio email address to receive demonstration sign-in guidance.
-            </p>
-            <div className={styles.fieldGroup}>
-              <label htmlFor="reset-email" className={styles.label}>
-                Studio email
-              </label>
-              <input
-                id="reset-email"
-                type="email"
-                required
-                value={resetEmail}
-                onChange={(e) => setResetEmail(e.target.value)}
-                className={styles.input}
-              />
-            </div>
-            <button type="submit" className={styles.submitBtn}>
-              Send recovery note
-            </button>
-          </form>
-        ) : (
-          <div className={styles.recoveryDone}>
-            <p className={styles.modalDesc}>
-              This preview environment runs locally in your browser without a remote identity server. Use{' '}
-              <strong>studio@lishishi.com</strong> with any passphrase to open the studio workspace.
-            </p>
-            <button
-              type="button"
-              className={styles.submitBtn}
-              onClick={() => {
-                setForgotOpen(false);
-                login(resetEmail || 'studio@lishishi.com', true);
-                navigate('/admin/overview');
-              }}
-            >
-              <span>Enter workspace now</span>
-              <ArrowRight size={15} />
-            </button>
-          </div>
-        )}
+        <div className={styles.recoveryDone}>
+          <p className={styles.modalDesc}>
+            Workspace access uses the constant administrator credentials configured in your backend environment variables (<code>ADMIN_LOGIN_ID</code> & <code>ADMIN_PASSWORD</code>). Update those values on your server host to rotate access.
+          </p>
+          <button
+            type="button"
+            className={styles.submitBtn}
+            onClick={() => setForgotOpen(false)}
+          >
+            <span>Return to sign in</span>
+            <ArrowRight size={15} />
+          </button>
+        </div>
       </AdminModal>
 
       <AdminToastList toasts={toasts} onDismiss={dismissToast} />

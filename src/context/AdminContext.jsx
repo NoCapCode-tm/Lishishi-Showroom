@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import axios from 'axios';
+import { API_URL } from '../../config';
 import {
   INITIAL_BRANDS,
   INITIAL_SERVICES,
@@ -11,40 +13,189 @@ import {
 } from '../data/adminSeed';
 
 const STORAGE_KEY = 'lishishi_admin_workspace_v1';
-const AUTH_KEY = 'lishishi_admin_auth_v1';
+const TOKEN_KEY = 'lishishi_admin_token_v1';
+const USER_KEY = 'lishishi_admin_userid_v1';
 
 const AdminContext = createContext(null);
+
+function getStoredToken() {
+  if (typeof window === 'undefined') return '';
+  try {
+    return (
+      window.localStorage.getItem(TOKEN_KEY) ||
+      window.sessionStorage.getItem(TOKEN_KEY) ||
+      ''
+    );
+  } catch {
+    return '';
+  }
+}
+
+function getStoredUser() {
+  if (typeof window === 'undefined') return '';
+  try {
+    return window.localStorage.getItem(USER_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function saveToken(token, userid, remember) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (remember) {
+      window.localStorage.setItem(TOKEN_KEY, token);
+      window.localStorage.setItem(USER_KEY, userid);
+      window.sessionStorage.removeItem(TOKEN_KEY);
+    } else {
+      window.sessionStorage.setItem(TOKEN_KEY, token);
+      window.localStorage.removeItem(TOKEN_KEY);
+    }
+  } catch {
+    // Ignore storage restriction
+  }
+}
+
+function clearToken() {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(TOKEN_KEY);
+    window.sessionStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // Ignore
+  }
+}
 
 function readStoredWorkspace() {
   if (typeof window === 'undefined') return null;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
+    return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
 }
 
-function readStoredAuth() {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(AUTH_KEY) === 'authenticated';
-  } catch {
-    return false;
-  }
-}
-
-function formatShortDate(date = new Date()) {
+function formatShortDate(dateInput = new Date()) {
+  const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (Number.isNaN(date.getTime())) return 'Recent';
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = String(date.getDate()).padStart(2, '0');
   return `${day} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+function formatDayMonth(dateInput) {
+  const date = dateInput ? new Date(dateInput) : new Date();
+  if (Number.isNaN(date.getTime())) return 'Recent';
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${day} ${months[date.getMonth()]}`;
+}
+
+function makeInitials(label = '') {
+  const clean = label.trim();
+  if (!clean) return 'LS';
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return clean.slice(0, 2).toUpperCase();
+}
+
+function mapContactDoc(doc) {
+  const companyName = doc.company?.trim() || doc.name || 'Contact Submission';
+  const dateLabel = formatDayMonth(doc.createdAt);
+  return {
+    id: `contact-${doc._id}`,
+    dbKind: 'contact',
+    dbId: doc._id,
+    company: companyName,
+    initials: makeInitials(companyName),
+    contactName: doc.name || 'Inquiry Contact',
+    country: doc.country || 'Not specified',
+    marketInterest: doc.country ? `${doc.country} · APAC` : 'APAC Showroom',
+    source: 'Contact Form',
+    sourceUpper: 'CONTACT FORM',
+    category: doc.category || '',
+    status: doc.status || 'New',
+    dateLabel,
+    createdAtMs: doc.createdAt ? new Date(doc.createdAt).getTime() : 0,
+    email: doc.email || '',
+    message: doc.message || '',
+    notes: Array.isArray(doc.notes) ? doc.notes : [],
+    activity:
+      Array.isArray(doc.activity) && doc.activity.length > 0
+        ? doc.activity
+        : [{ id: `init-${doc._id}`, text: 'Inquiry received via Contact Form', timestamp: dateLabel }]
+  };
+}
+
+function mapServiceDoc(doc) {
+  const companyName = doc.brand?.trim() || doc.contact_person || 'Partner Application';
+  const dateLabel = formatDayMonth(doc.createdAt);
+  return {
+    id: `service-${doc._id}`,
+    dbKind: 'service',
+    dbId: doc._id,
+    company: companyName,
+    initials: makeInitials(companyName),
+    contactName: doc.contact_person || 'Brand Representative',
+    country: doc.country || 'Not specified',
+    marketInterest: doc.expansion_goals || (doc.country ? `${doc.country} · APAC` : 'APAC Entry'),
+    source: 'Partner Form',
+    sourceUpper: 'PARTNER FORM',
+    website: doc.website || '',
+    category: doc.category || '',
+    currentMarkets: Array.isArray(doc.current_market) ? doc.current_market.join(', ') : doc.current_market || '',
+    status: doc.status || 'New',
+    dateLabel,
+    createdAtMs: doc.createdAt ? new Date(doc.createdAt).getTime() : 0,
+    email: doc.email || '',
+    message: doc.message || '',
+    notes: Array.isArray(doc.notes) ? doc.notes : [],
+    activity:
+      Array.isArray(doc.activity) && doc.activity.length > 0
+        ? doc.activity
+        : [{ id: `init-${doc._id}`, text: 'Application submitted via Partner Form', timestamp: dateLabel }]
+  };
+}
+
+function mapLocationDoc(doc, idx) {
+  const slug = (doc.country || `market-${idx + 1}`)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+  return {
+    id: slug || String(doc._id),
+    dbId: doc._id,
+    name: doc.country,
+    status: doc.market_status || 'Active market',
+    keyCities: doc.key_cities || (Array.isArray(doc.state) ? doc.state.join(' · ') : ''),
+    description:
+      doc.description ||
+      doc.partner_network ||
+      `${doc.country} is an active strategic territory within the Lishishi Asia-Pacific network.`,
+    opportunities: doc.retail_opportunities || '',
+    featuredBrands: doc.featured_brands || doc.portfolio_access || 'Maison Viure · Lishishi Cashmere',
+    ctaLabel: doc.cta_label || 'Discuss this market',
+    mediaKey: 'contactShowroom',
+    customSrc: doc.thumbnail || ''
+  };
+}
+
+function authConfig(tokenOverride = '') {
+  const token = tokenOverride || getStoredToken();
+  return {
+    withCredentials: true,
+    headers: token ? { Authorization: `Bearer ${token}` } : {}
+  };
+}
+
 export function AdminProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [userEmail, setUserEmail] = useState('studio@lishishi.com');
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [userEmail, setUserEmail] = useState(() => getStoredUser() || 'studio@lishishi.com');
 
   const [brands, setBrands] = useState(INITIAL_BRANDS);
   const [services, setServices] = useState(INITIAL_SERVICES);
@@ -56,23 +207,6 @@ export function AdminProvider({ children }) {
 
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [toasts, setToasts] = useState([]);
-
-  // Hydrate persisted state safely on client mount (avoids SSR mismatch)
-  useEffect(() => {
-    setIsAuthenticated(readStoredAuth());
-    const stored = readStoredWorkspace();
-    if (stored) {
-      if (Array.isArray(stored.brands)) setBrands(stored.brands);
-      if (Array.isArray(stored.services)) setServices(stored.services);
-      if (Array.isArray(stored.markets)) setMarkets(stored.markets);
-      if (Array.isArray(stored.newsletters)) setNewsletters(stored.newsletters);
-      if (Array.isArray(stored.forms)) setForms(stored.forms);
-      if (Array.isArray(stored.inquiries)) setInquiries(stored.inquiries);
-      if (Array.isArray(stored.activity)) setActivity(stored.activity);
-      if (stored.userEmail) setUserEmail(stored.userEmail);
-    }
-    setHydrated(true);
-  }, []);
 
   const notify = useCallback((message, tone = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -88,8 +222,8 @@ export function AdminProvider({ children }) {
     setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
-  const persistWorkspace = useCallback(
-    (nextSnapshot) => {
+  const persistLocal = useCallback(
+    (nextSnapshot = {}) => {
       if (typeof window === 'undefined') return;
       try {
         window.localStorage.setItem(
@@ -100,16 +234,14 @@ export function AdminProvider({ children }) {
             markets: nextSnapshot.markets ?? markets,
             newsletters: nextSnapshot.newsletters ?? newsletters,
             forms: nextSnapshot.forms ?? forms,
-            inquiries: nextSnapshot.inquiries ?? inquiries,
-            activity: nextSnapshot.activity ?? activity,
-            userEmail: nextSnapshot.userEmail ?? userEmail
+            activity: nextSnapshot.activity ?? activity
           })
         );
       } catch {
-        // Ignore quota exceeded if large custom data URL uploaded
+        // Ignore storage quota errors
       }
     },
-    [brands, services, markets, newsletters, forms, inquiries, activity, userEmail]
+    [brands, services, markets, newsletters, forms, activity]
   );
 
   const pushActivity = useCallback((title, detail, to = '/admin/overview') => {
@@ -124,88 +256,274 @@ export function AdminProvider({ children }) {
     return entry;
   }, []);
 
-  const login = useCallback((email, remember = true) => {
-    const cleanEmail = (email || 'studio@lishishi.com').trim();
-    setUserEmail(cleanEmail);
-    setIsAuthenticated(true);
-    if (typeof window !== 'undefined' && remember) {
-      window.localStorage.setItem(AUTH_KEY, 'authenticated');
-    }
-    notify('Signed in to Lishishi Studio Workspace');
-  }, [notify]);
+  const syncFromBackend = useCallback(async (tokenOverride = '') => {
+    const cfg = authConfig(tokenOverride);
+    try {
+      const [contactsRes, servicesRes, locationsRes, workspaceRes] = await Promise.allSettled([
+        axios.get(`${API_URL}/api/v1/admin/getcontact`, cfg),
+        axios.get(`${API_URL}/api/v1/admin/getservice`, cfg),
+        axios.get(`${API_URL}/api/v1/admin/getlocation`, cfg),
+        axios.get(`${API_URL}/api/v1/admin/workspace`, cfg)
+      ]);
 
-  const logout = useCallback(() => {
-    setIsAuthenticated(false);
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem(AUTH_KEY);
+      const contactsList =
+        contactsRes.status === 'fulfilled' && Array.isArray(contactsRes.value.data?.data)
+          ? contactsRes.value.data.data.map(mapContactDoc)
+          : [];
+
+      const servicesList =
+        servicesRes.status === 'fulfilled' && Array.isArray(servicesRes.value.data?.data)
+          ? servicesRes.value.data.data.map(mapServiceDoc)
+          : [];
+
+      if (contactsRes.status === 'fulfilled' || servicesRes.status === 'fulfilled') {
+        const mergedInquiries = [...contactsList, ...servicesList].sort(
+          (a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)
+        );
+        setInquiries(mergedInquiries);
+        setBackendConnected(true);
+      }
+
+      if (
+        locationsRes.status === 'fulfilled' &&
+        Array.isArray(locationsRes.value.data?.data) &&
+        locationsRes.value.data.data.length > 0
+      ) {
+        setMarkets(locationsRes.value.data.data.map(mapLocationDoc));
+      }
+
+      if (workspaceRes.status === 'fulfilled' && workspaceRes.value.data?.data) {
+        const ws = workspaceRes.value.data.data;
+        if (Array.isArray(ws.brands)) setBrands(ws.brands);
+        if (Array.isArray(ws.services)) setServices(ws.services);
+        if (Array.isArray(ws.newsletters)) setNewsletters(ws.newsletters);
+        if (Array.isArray(ws.forms)) setForms(ws.forms);
+        if (Array.isArray(ws.activity)) setActivity(ws.activity);
+      }
+    } catch {
+      // Non-fatal; individual requests already settled
     }
+  }, []);
+
+  // Verify existing backend session cleanly on client mount
+  useEffect(() => {
+    let cancelled = false;
+    const storedWs = readStoredWorkspace();
+    if (storedWs) {
+      if (Array.isArray(storedWs.brands)) setBrands(storedWs.brands);
+      if (Array.isArray(storedWs.services)) setServices(storedWs.services);
+      if (Array.isArray(storedWs.newsletters)) setNewsletters(storedWs.newsletters);
+      if (Array.isArray(storedWs.forms)) setForms(storedWs.forms);
+      if (Array.isArray(storedWs.activity)) setActivity(storedWs.activity);
+    }
+
+    const token = getStoredToken();
+    if (!token) {
+      setHydrated(true);
+      return undefined;
+    }
+
+    axios
+      .get(`${API_URL}/api/v1/admin/me`, authConfig(token))
+      .then((res) => {
+        if (cancelled) return;
+        const verifiedUser = res.data?.data?.userid || getStoredUser() || 'studio@lishishi.com';
+        setUserEmail(verifiedUser);
+        setIsAuthenticated(true);
+        setHydrated(true);
+        syncFromBackend(token);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        clearToken();
+        setIsAuthenticated(false);
+        setHydrated(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [syncFromBackend]);
+
+  const login = useCallback(
+    async (userid, password, remember = true) => {
+      const cleanId = String(userid || '').trim();
+      try {
+        const res = await axios.post(
+          `${API_URL}/api/v1/admin/login`,
+          { userid: cleanId, password, remember },
+          { withCredentials: true }
+        );
+        const token =
+          res.data?.data?.token ||
+          res.data?.message?.token ||
+          res.data?.token ||
+          '';
+        const authenticatedUser = res.data?.data?.userid || cleanId;
+
+        if (!token) {
+          return { ok: false, error: 'Authentication token missing from server response.' };
+        }
+
+        saveToken(token, authenticatedUser, remember);
+        setUserEmail(authenticatedUser);
+        setIsAuthenticated(true);
+        await syncFromBackend(token);
+        notify('Signed in to Lishishi Studio Workspace');
+        return { ok: true };
+      } catch (err) {
+        const status = err?.response?.status;
+        const serverMsg = err?.response?.data?.message;
+        const errorMsg =
+          status === 401
+            ? serverMsg || 'Invalid admin user ID or password.'
+            : serverMsg || 'Unable to authenticate with backend server.';
+        return { ok: false, error: errorMsg };
+      }
+    },
+    [notify, syncFromBackend]
+  );
+
+  const logout = useCallback(async () => {
+    try {
+      await axios.post(`${API_URL}/api/v1/admin/logout`, {}, authConfig());
+    } catch {
+      // Clear local session regardless
+    }
+    clearToken();
+    setIsAuthenticated(false);
+    setBackendConnected(false);
     notify('Signed out of workspace', 'info');
   }, [notify]);
 
-  const saveAllChanges = useCallback(() => {
-    persistWorkspace({});
-    setHasUnsavedChanges(false);
-    pushActivity('Workspace synced', 'All pending changes published to local store', '/admin/overview');
-    notify('All workspace changes saved');
-  }, [persistWorkspace, pushActivity, notify]);
+  const pushWorkspaceToBackend = useCallback(
+    async (payload) => {
+      try {
+        await axios.put(`${API_URL}/api/v1/admin/workspace`, payload, authConfig());
+      } catch {
+        // Silent background fallback if server unreachable
+      }
+    },
+    []
+  );
 
-  const resetDemoWorkspace = useCallback(() => {
+  const saveAllChanges = useCallback(async () => {
+    const snapshot = { brands, services, newsletters, forms, activity };
+    persistLocal(snapshot);
+    await pushWorkspaceToBackend(snapshot);
+    setHasUnsavedChanges(false);
+    pushActivity('Workspace synced', 'Published changes saved to backend workspace', '/admin/overview');
+    notify('All workspace changes saved');
+  }, [brands, services, newsletters, forms, activity, persistLocal, pushWorkspaceToBackend, pushActivity, notify]);
+
+  const resetDemoWorkspace = useCallback(async () => {
     setBrands(INITIAL_BRANDS);
     setServices(INITIAL_SERVICES);
     setMarkets(INITIAL_MARKETS);
     setNewsletters(INITIAL_NEWSLETTERS);
     setForms(INITIAL_FORMS);
-    setInquiries(INITIAL_INQUIRIES);
     setActivity(INITIAL_ACTIVITY);
     setHasUnsavedChanges(false);
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem(STORAGE_KEY);
     }
-    notify('Demo workspace restored to baseline', 'info');
-  }, [notify]);
+    await pushWorkspaceToBackend({
+      brands: INITIAL_BRANDS,
+      services: INITIAL_SERVICES,
+      newsletters: INITIAL_NEWSLETTERS,
+      forms: INITIAL_FORMS,
+      activity: INITIAL_ACTIVITY
+    });
+    notify('CMS workspace content restored to defaults', 'info');
+  }, [pushWorkspaceToBackend, notify]);
 
-  // --- Markets CRUD ---
+  // --- Markets CRUD (synced to MongoDB location collection when authenticated) ---
   const upsertMarket = useCallback(
-    (marketData) => {
-      let nextList;
-      const exists = markets.some((m) => m.id === marketData.id);
-      if (exists) {
-        nextList = markets.map((m) => (m.id === marketData.id ? { ...m, ...marketData } : m));
-        pushActivity(`${marketData.name} market edited`, 'Coverage & opportunities updated', `/admin/markets/${marketData.id}`);
-        notify(`${marketData.name} market saved`);
-      } else {
-        const newItem = {
-          ...marketData,
-          id:
-            marketData.id ||
-            marketData.name
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/(^-|-$)/g, '')
-        };
-        nextList = [newItem, ...markets];
-        pushActivity(`${newItem.name} location added`, 'APAC network map expanded', `/admin/markets/${newItem.id}`);
-        notify(`${newItem.name} added to market coverage`);
+    async (marketData) => {
+      const exists = markets.find((m) => m.id === marketData.id);
+      const bodyPayload = {
+        country: marketData.name,
+        state: marketData.keyCities
+          ? marketData.keyCities.split('·').map((s) => s.trim()).filter(Boolean)
+          : [],
+        market_status: marketData.status,
+        partner_network: marketData.description,
+        portfolio_access: marketData.featuredBrands,
+        retail_opportunities: marketData.opportunities,
+        description: marketData.description,
+        featured_brands: marketData.featuredBrands,
+        cta_label: marketData.ctaLabel,
+        key_cities: marketData.keyCities,
+        thumbnail: marketData.customSrc || ''
+      };
+
+      let savedItem = { ...marketData };
+
+      try {
+        if (exists?.dbId) {
+          const res = await axios.post(
+            `${API_URL}/api/v1/admin/updatelocation/${exists.dbId}`,
+            bodyPayload,
+            authConfig()
+          );
+          savedItem.dbId = res.data?.data?._id || exists.dbId;
+        } else {
+          const res = await axios.post(
+            `${API_URL}/api/v1/admin/addlocation`,
+            bodyPayload,
+            authConfig()
+          );
+          if (res.data?.data?._id) {
+            savedItem.dbId = res.data.data._id;
+          }
+        }
+      } catch {
+        // Keep optimistic local update if backend write fails
       }
+
+      let nextList;
+      if (exists) {
+        nextList = markets.map((m) => (m.id === savedItem.id ? { ...m, ...savedItem } : m));
+        pushActivity(`${savedItem.name} market edited`, 'Coverage & opportunities updated', `/admin/markets/${savedItem.id}`);
+        notify(`${savedItem.name} market saved`);
+      } else {
+        savedItem.id =
+          savedItem.id ||
+          savedItem.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '');
+        nextList = [savedItem, ...markets];
+        pushActivity(`${savedItem.name} location added`, 'APAC network map expanded', `/admin/markets/${savedItem.id}`);
+        notify(`${savedItem.name} added to market coverage`);
+      }
+
       setMarkets(nextList);
       setHasUnsavedChanges(false);
-      persistWorkspace({ markets: nextList });
+      persistLocal({ markets: nextList });
     },
-    [markets, pushActivity, notify, persistWorkspace]
+    [markets, pushActivity, notify, persistLocal]
   );
 
   const deleteMarket = useCallback(
-    (marketId) => {
+    async (marketId) => {
       const target = markets.find((m) => m.id === marketId);
+      if (target?.dbId) {
+        try {
+          await axios.post(`${API_URL}/api/v1/admin/deletelocation/${target.dbId}`, {}, authConfig());
+        } catch {
+          // Proceed cleanly
+        }
+      }
       const nextList = markets.filter((m) => m.id !== marketId);
       setMarkets(nextList);
-      persistWorkspace({ markets: nextList });
+      persistLocal({ markets: nextList });
       if (target) {
         pushActivity(`${target.name} removed`, 'Removed from active APAC markets', '/admin/markets');
         notify(`${target.name} removed`, 'info');
       }
     },
-    [markets, persistWorkspace, pushActivity, notify]
+    [markets, persistLocal, pushActivity, notify]
   );
 
   // --- Services CRUD ---
@@ -230,9 +548,10 @@ export function AdminProvider({ children }) {
       }
       setServices(nextList);
       setHasUnsavedChanges(false);
-      persistWorkspace({ services: nextList });
+      persistLocal({ services: nextList });
+      pushWorkspaceToBackend({ services: nextList });
     },
-    [services, pushActivity, notify, persistWorkspace]
+    [services, pushActivity, notify, persistLocal, pushWorkspaceToBackend]
   );
 
   const deleteService = useCallback(
@@ -242,13 +561,14 @@ export function AdminProvider({ children }) {
         .filter((s) => s.id !== serviceId)
         .map((s, idx) => ({ ...s, num: String(idx + 1).padStart(2, '0') }));
       setServices(renumbered);
-      persistWorkspace({ services: renumbered });
+      persistLocal({ services: renumbered });
+      pushWorkspaceToBackend({ services: renumbered });
       if (target) {
         pushActivity(`${target.serviceName} deleted`, 'Service catalog updated', '/admin/services');
         notify(`${target.serviceName} deleted`, 'info');
       }
     },
-    [services, persistWorkspace, pushActivity, notify]
+    [services, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   // --- Brands CRUD ---
@@ -258,7 +578,9 @@ export function AdminProvider({ children }) {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
-      const uniqueSlug = brands.some((b) => b.slug === slugBase) ? `${slugBase}-${Date.now().toString().slice(-3)}` : slugBase;
+      const uniqueSlug = brands.some((b) => b.slug === slugBase)
+        ? `${slugBase}-${Date.now().toString().slice(-3)}`
+        : slugBase;
       const newBrand = {
         slug: uniqueSlug,
         index: String(brands.length + 1).padStart(2, '0'),
@@ -292,12 +614,13 @@ export function AdminProvider({ children }) {
       };
       const next = [newBrand, ...brands];
       setBrands(next);
-      persistWorkspace({ brands: next });
+      persistLocal({ brands: next });
+      pushWorkspaceToBackend({ brands: next });
       pushActivity(`${newBrand.name} created`, `Added to portfolio as ${newBrand.status}`, `/admin/brands/${newBrand.slug}`);
       notify(`${newBrand.name} created`);
       return newBrand;
     },
-    [brands, persistWorkspace, pushActivity, notify]
+    [brands, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const updateBrand = useCallback(
@@ -314,14 +637,15 @@ export function AdminProvider({ children }) {
       );
       setBrands(next);
       setHasUnsavedChanges(false);
-      persistWorkspace({ brands: next });
+      persistLocal({ brands: next });
+      pushWorkspaceToBackend({ brands: next });
       const target = next.find((b) => b.slug === slug);
       if (target) {
         pushActivity(`${target.name} updated`, 'Brand details and portfolio assets saved', `/admin/brands/${slug}`);
         notify(`${target.name} saved`);
       }
     },
-    [brands, persistWorkspace, pushActivity, notify]
+    [brands, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const deleteBrands = useCallback(
@@ -329,11 +653,12 @@ export function AdminProvider({ children }) {
       const set = new Set(slugs);
       const next = brands.filter((b) => !set.has(b.slug));
       setBrands(next);
-      persistWorkspace({ brands: next });
+      persistLocal({ brands: next });
+      pushWorkspaceToBackend({ brands: next });
       pushActivity('Brands removed', `${slugs.length} portfolio item(s) archived`, '/admin/brands');
       notify(`Deleted ${slugs.length} brand(s)`, 'info');
     },
-    [brands, persistWorkspace, pushActivity, notify]
+    [brands, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   // --- Newsletters CRUD ---
@@ -364,12 +689,13 @@ export function AdminProvider({ children }) {
       };
       const next = [created, ...newsletters];
       setNewsletters(next);
-      persistWorkspace({ newsletters: next });
+      persistLocal({ newsletters: next });
+      pushWorkspaceToBackend({ newsletters: next });
       pushActivity(`${created.edition} created`, `${created.category} · ${created.status}`, `/admin/newsletters/${created.id}`);
       notify(`${created.edition} created`);
       return created;
     },
-    [newsletters, persistWorkspace, pushActivity, notify]
+    [newsletters, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const updateNewsletter = useCallback(
@@ -377,14 +703,15 @@ export function AdminProvider({ children }) {
       const next = newsletters.map((n) => (n.id === id ? { ...n, ...updates } : n));
       setNewsletters(next);
       setHasUnsavedChanges(false);
-      persistWorkspace({ newsletters: next });
+      persistLocal({ newsletters: next });
+      pushWorkspaceToBackend({ newsletters: next });
       const target = next.find((n) => n.id === id);
       if (target) {
         pushActivity(`${target.edition} updated`, `${target.status} edition saved`, `/admin/newsletters/${id}`);
         notify(`${target.edition} saved`);
       }
     },
-    [newsletters, persistWorkspace, pushActivity, notify]
+    [newsletters, persistLocal, pushWorkspaceToBackend, pushActivity, notify]
   );
 
   const deleteNewsletters = useCallback(
@@ -392,10 +719,11 @@ export function AdminProvider({ children }) {
       const set = new Set(ids);
       const next = newsletters.filter((n) => !set.has(n.id));
       setNewsletters(next);
-      persistWorkspace({ newsletters: next });
+      persistLocal({ newsletters: next });
+      pushWorkspaceToBackend({ newsletters: next });
       notify(`Removed ${ids.length} edition(s)`, 'info');
     },
-    [newsletters, persistWorkspace, notify]
+    [newsletters, persistLocal, pushWorkspaceToBackend, notify]
   );
 
   // --- Forms Builder ---
@@ -404,14 +732,18 @@ export function AdminProvider({ children }) {
       const next = forms.map((f) => (f.id === formId ? { ...f, ...updates } : f));
       setForms(next);
       setHasUnsavedChanges(true);
-      persistWorkspace({ forms: next });
+      persistLocal({ forms: next });
+      pushWorkspaceToBackend({ forms: next });
     },
-    [forms, persistWorkspace]
+    [forms, persistLocal, pushWorkspaceToBackend]
   );
 
-  // --- Inquiries Management ---
+  // --- Inquiries Management (live MongoDB contact & service collections) ---
   const updateInquiryStatus = useCallback(
-    (inquiryId, nextStatus) => {
+    async (inquiryId, nextStatus) => {
+      const target = inquiries.find((i) => i.id === inquiryId);
+      if (!target) return;
+
       const next = inquiries.map((inq) => {
         if (inq.id !== inquiryId) return inq;
         return {
@@ -424,25 +756,38 @@ export function AdminProvider({ children }) {
         };
       });
       setInquiries(next);
-      persistWorkspace({ inquiries: next });
-      const target = next.find((i) => i.id === inquiryId);
-      if (target) {
-        pushActivity(`${target.company} status updated`, `Moved to ${nextStatus}`, `/admin/inquiries/${inquiryId}`);
-        notify(`Status changed to ${nextStatus}`);
+
+      if (target.dbId && target.dbKind) {
+        try {
+          await axios.patch(
+            `${API_URL}/api/v1/admin/inquiry/${target.dbKind}/${target.dbId}`,
+            { status: nextStatus },
+            authConfig()
+          );
+        } catch {
+          notify('Status saved locally (backend update failed)', 'info');
+          return;
+        }
       }
+
+      pushActivity(`${target.company} status updated`, `Moved to ${nextStatus}`, `/admin/inquiries/${inquiryId}`);
+      notify(`Status changed to ${nextStatus}`);
     },
-    [inquiries, persistWorkspace, pushActivity, notify]
+    [inquiries, pushActivity, notify]
   );
 
   const addInquiryNote = useCallback(
-    (inquiryId, text) => {
+    async (inquiryId, text) => {
       if (!text || !text.trim()) return;
       const clean = text.trim();
+      const target = inquiries.find((i) => i.id === inquiryId);
+      if (!target) return;
+
       const next = inquiries.map((inq) => {
         if (inq.id !== inquiryId) return inq;
         return {
           ...inq,
-          notes: [...(inq.notes || []), { id: `note-${Date.now()}`, author: 'Lishishi Studio', text: clean, time: 'Just now' }],
+          notes: [...(inq.notes || []), { id: `note-${Date.now()}`, author: userEmail || 'Lishishi Studio', text: clean, time: 'Just now' }],
           activity: [
             ...inq.activity,
             { id: `act-${Date.now()}`, text: `Internal note added: "${clean.slice(0, 64)}${clean.length > 64 ? '…' : ''}"`, timestamp: 'Just now' }
@@ -450,14 +795,30 @@ export function AdminProvider({ children }) {
         };
       });
       setInquiries(next);
-      persistWorkspace({ inquiries: next });
+
+      if (target.dbId && target.dbKind) {
+        try {
+          await axios.post(
+            `${API_URL}/api/v1/admin/inquiry/${target.dbKind}/${target.dbId}/note`,
+            { text: clean, author: userEmail },
+            authConfig()
+          );
+        } catch {
+          notify('Note kept locally (backend sync failed)', 'info');
+          return;
+        }
+      }
+
       notify('Internal note added');
     },
-    [inquiries, persistWorkspace, notify]
+    [inquiries, userEmail, notify]
   );
 
   const sendInquiryReply = useCallback(
-    (inquiryId, { subject, message, markResponded = true }) => {
+    async (inquiryId, { subject, message, markResponded = true }) => {
+      const target = inquiries.find((i) => i.id === inquiryId);
+      if (!target) return;
+
       const next = inquiries.map((inq) => {
         if (inq.id !== inquiryId) return inq;
         return {
@@ -474,37 +835,66 @@ export function AdminProvider({ children }) {
         };
       });
       setInquiries(next);
-      persistWorkspace({ inquiries: next });
-      const target = next.find((i) => i.id === inquiryId);
-      if (target) {
-        pushActivity(`Reply sent to ${target.company}`, `${target.contactName} (${target.email})`, `/admin/inquiries/${inquiryId}`);
+
+      if (target.dbId && target.dbKind) {
+        try {
+          await axios.post(
+            `${API_URL}/api/v1/admin/inquiry/${target.dbKind}/${target.dbId}/reply`,
+            { subject, message, markResponded },
+            authConfig()
+          );
+        } catch {
+          notify('Reply logged locally (backend sync failed)', 'info');
+          return;
+        }
       }
+
+      pushActivity(`Reply sent to ${target.company}`, `${target.contactName} (${target.email})`, `/admin/inquiries/${inquiryId}`);
       notify('Reply recorded & logged to activity');
     },
-    [inquiries, persistWorkspace, pushActivity, notify]
+    [inquiries, pushActivity, notify]
   );
 
   const deleteInquiry = useCallback(
-    (inquiryId) => {
-      const next = inquiries.filter((i) => i.id !== inquiryId);
-      setInquiries(next);
-      persistWorkspace({ inquiries: next });
+    async (inquiryId) => {
+      const target = inquiries.find((i) => i.id === inquiryId);
+      setInquiries((prev) => prev.filter((i) => i.id !== inquiryId));
+      if (target?.dbId && target?.dbKind) {
+        try {
+          await axios.delete(
+            `${API_URL}/api/v1/admin/inquiry/${target.dbKind}/${target.dbId}`,
+            authConfig()
+          );
+        } catch {
+          // Non-fatal
+        }
+      }
       notify('Inquiry archived', 'info');
     },
-    [inquiries, persistWorkspace, notify]
+    [inquiries, notify]
   );
 
-  // Derived KPI counts matching executive numbers + live mutations
-  const newCount = inquiries.filter((i) => i.status === 'New').length + OVERVIEW_BASELINES.newInquiriesBaselineOffset;
-  const underReviewCount = inquiries.filter((i) => i.status === 'Under Review').length + OVERVIEW_BASELINES.underReviewOffset;
-  const respondedCount = inquiries.filter((i) => i.status === 'Responded').length + OVERVIEW_BASELINES.respondedOffset;
-  const activeDiscussionCount = inquiries.filter((i) => i.status === 'Active Discussion').length + OVERVIEW_BASELINES.activeDiscussionOffset;
-  const convertedCount = inquiries.filter((i) => i.status === 'Converted').length + OVERVIEW_BASELINES.convertedOffset;
-  const totalSubmissionsCount = inquiries.length + OVERVIEW_BASELINES.totalSubmissionsOffset;
+  const liveNew = inquiries.filter((i) => i.status === 'New').length;
+  const liveUnderReview = inquiries.filter((i) => i.status === 'Under Review').length;
+  const liveResponded = inquiries.filter((i) => i.status === 'Responded').length;
+  const liveActiveDiscussion = inquiries.filter((i) => i.status === 'Active Discussion').length;
+  const liveConverted = inquiries.filter((i) => i.status === 'Converted').length;
+
+  const newCount = backendConnected ? liveNew : liveNew + OVERVIEW_BASELINES.newInquiriesBaselineOffset;
+  const underReviewCount = backendConnected ? liveUnderReview : liveUnderReview + OVERVIEW_BASELINES.underReviewOffset;
+  const respondedCount = backendConnected ? liveResponded : liveResponded + OVERVIEW_BASELINES.respondedOffset;
+  const activeDiscussionCount = backendConnected
+    ? liveActiveDiscussion
+    : liveActiveDiscussion + OVERVIEW_BASELINES.activeDiscussionOffset;
+  const convertedCount = backendConnected ? liveConverted : liveConverted + OVERVIEW_BASELINES.convertedOffset;
+  const totalSubmissionsCount = backendConnected
+    ? inquiries.length
+    : inquiries.length + OVERVIEW_BASELINES.totalSubmissionsOffset;
 
   const value = {
     hydrated,
     isAuthenticated,
+    backendConnected,
     userEmail,
     login,
     logout,
@@ -542,7 +932,7 @@ export function AdminProvider({ children }) {
       activeMarkets: markets.length,
       publishedInsights: OVERVIEW_BASELINES.publishedInsights,
       scheduledInsights: OVERVIEW_BASELINES.scheduledInsights,
-      newsletterArticles: newsletters.length + (OVERVIEW_BASELINES.newsletterCountBaseline - INITIAL_NEWSLETTERS.length),
+      newsletterArticles: newsletters.length,
       newInquiries: newCount,
       underReview: underReviewCount,
       responded: respondedCount,

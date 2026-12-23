@@ -332,7 +332,7 @@ export function AdminInquiriesPage() {
                 <p className={styles.messageCopy}>{selectedInquiry.message}</p>
               </div>
 
-              {/* 3 Metadata Boxes */}
+              {/* 3+ Metadata Boxes */}
               <div className={styles.metaBoxesGrid}>
                 <div className={styles.metaBox}>
                   <p className={styles.metaLabel}>EMAIL</p>
@@ -346,6 +346,24 @@ export function AdminInquiriesPage() {
                   <p className={styles.metaLabel}>SOURCE</p>
                   <p className={styles.metaValue}>{selectedInquiry.source}</p>
                 </div>
+                {selectedInquiry.category && (
+                  <div className={styles.metaBox}>
+                    <p className={styles.metaLabel}>CATEGORY</p>
+                    <p className={styles.metaValue}>{selectedInquiry.category}</p>
+                  </div>
+                )}
+                {selectedInquiry.website && (
+                  <div className={styles.metaBox}>
+                    <p className={styles.metaLabel}>WEBSITE</p>
+                    <p className={styles.metaValue}>{selectedInquiry.website}</p>
+                  </div>
+                )}
+                {selectedInquiry.currentMarkets && (
+                  <div className={styles.metaBox}>
+                    <p className={styles.metaLabel}>CURRENT MARKETS</p>
+                    <p className={styles.metaValue}>{selectedInquiry.currentMarkets}</p>
+                  </div>
+                )}
               </div>
 
               {/* Internal Notes if present */}
