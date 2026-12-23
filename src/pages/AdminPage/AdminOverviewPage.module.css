@@ -1,0 +1,183 @@
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.25vw, 1.15rem);
+  margin-bottom: clamp(1rem, 1.5vw, 1.4rem);
+}
+
+.kpiCard {
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 1rem;
+  padding: clamp(1rem, 1.5vw, 1.35rem) clamp(1.05rem, 1.6vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.kpiCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 20, 20, 0.22);
+}
+
+.kpiCardDark {
+  background: #0d0d0c;
+  border-color: #0d0d0c;
+  color: #ffffff;
+}
+
+.kpiCardDark:hover {
+  border-color: #30302d;
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kpiLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1f1f1d;
+}
+
+.kpiCardDark .kpiLabel {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.kpiIndexBadge {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid #ecece8;
+  background: #f5f5f3;
+  color: #70706b;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpiIndexDark {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.kpiValue {
+  margin-top: clamp(0.75rem, 1.1vw, 1rem);
+  font-size: clamp(2.1rem, 2.7vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiCardDark .kpiValue {
+  color: #ffffff;
+}
+
+.kpiMeta {
+  margin-top: 0.7rem;
+  font-size: 0.78125rem;
+  color: #787872;
+}
+
+.kpiCardDark .kpiMeta {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Recent Activity Card */
+.activityCard {
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 1rem;
+  padding: clamp(1rem, 1.6vw, 1.45rem) clamp(1.1rem, 1.8vw, 1.6rem);
+}
+
+.activityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.activityHeading {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #141414;
+}
+
+.viewAllBtn {
+  font-size: 0.78125rem;
+  color: #6b6b66;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.35rem;
+}
+
+.viewAllBtn:hover {
+  background: #f5f5f2;
+  color: #141414;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityRow {
+  border-top: 1px solid #f0efec;
+}
+
+.activityLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.35rem;
+  border-radius: 0.5rem;
+  transition: background-color 140ms ease;
+}
+
+.activityLink:hover {
+  background: #fafaf8;
+}
+
+.activityCopy {
+  min-width: 0;
+}
+
+.activityTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #141414;
+}
+
+.activityDetail {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: #777771;
+}
+
+.activityTime {
+  font-size: 0.75rem;
+  color: #82827c;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .kpiGrid {
+    grid-template-columns: 1fr;
+  }
+}

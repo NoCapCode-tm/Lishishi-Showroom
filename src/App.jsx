@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useI18n } from './i18n/I18nContext';
 import { Layout } from './components/layout/Layout';
@@ -19,6 +20,10 @@ import { ContactPage } from './pages/ContactPage/ContactPage';
 import { SecondaryPage } from './pages/SecondaryPage/SecondaryPage';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 
+const AdminRouter = lazy(() =>
+  import('./pages/AdminPage/AdminRouter').then((mod) => ({ default: mod.AdminRouter }))
+);
+
 export default function App() {
   const location = useLocation();
   const { basePath } = useI18n();
@@ -27,6 +32,14 @@ export default function App() {
     ...location,
     pathname: basePath
   };
+
+  if (basePath === '/admin' || basePath.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={null}>
+        <AdminRouter />
+      </Suspense>
+    );
+  }
 
   return (
     <Layout>

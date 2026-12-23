@@ -1,0 +1,199 @@
+.backBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #52524f;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.45rem;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+}
+
+.backLink:hover {
+  color: #141414;
+  border-color: rgba(20, 20, 20, 0.2);
+}
+
+.sectionHeading {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #141414;
+  margin-bottom: 1rem;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(0.85rem, 1.4vw, 1.35rem);
+  align-items: start;
+}
+
+.detailMain,
+.detailSide {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Newsletter Composer & Email Preview */
+.composerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.4vw, 1.35rem);
+  align-items: start;
+}
+
+.mobileTabToggle {
+  display: none;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.tabPill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  background: #ffffff;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: #555552;
+}
+
+.tabPillActive {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.previewToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.previewToolbar .sectionHeading {
+  margin-bottom: 0;
+}
+
+.viewportSwitch {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.emailPreviewShell {
+  background: #f5f5f3;
+  border: 1px solid #e7e6e2;
+  border-radius: 0.85rem;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-inline: auto;
+  width: 100%;
+  transition: max-width 200ms ease;
+}
+
+.emailPreviewNarrow {
+  max-width: 24rem;
+}
+
+.emailPreviewHeader {
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #e2e1dc;
+}
+
+.emailSubject {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #141414;
+}
+
+.emailPreheader {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #70706b;
+}
+
+.emailPaper {
+  background: #ffffff;
+  border-radius: 0.65rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+}
+
+.emailLogoHeader {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #767672;
+  margin-bottom: 0.75rem;
+}
+
+.emailHeadline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 400;
+  color: #141414;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.emailHeroImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.emailLead {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #141414;
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
+}
+
+.emailPara {
+  font-size: 0.84375rem;
+  color: #4b4b48;
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
+}
+
+.emailQuote {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid #141414;
+  background: #f9f9f7;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #20201e;
+}
+
+@media (max-width: 1024px) {
+  .detailGrid,
+  .composerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobileTabToggle {
+    display: flex;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+}

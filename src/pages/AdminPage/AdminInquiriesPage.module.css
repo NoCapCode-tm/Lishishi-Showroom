@@ -1,0 +1,482 @@
+/* 5 KPI Stage Summary Row */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1vw, 0.9rem);
+  margin-bottom: clamp(1rem, 1.5vw, 1.35rem);
+}
+
+.kpiSummaryCard {
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 0.9rem;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.kpiSummaryCard:hover {
+  border-color: rgba(20, 20, 20, 0.22);
+}
+
+.kpiSummaryActive {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.kpiNumber {
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiCaption {
+  font-size: 0.78125rem;
+  color: #6b6b66;
+}
+
+.kpiSummaryActive .kpiCaption {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* Filter Bar */
+.filterToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tabsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  height: 2.15rem;
+  padding: 0 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: #666661;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.tabBtn:hover {
+  background: rgba(20, 20, 20, 0.06);
+  color: #141414;
+}
+
+.tabBtnActive {
+  background: #111111;
+  color: #ffffff;
+}
+
+.tabBtnActive:hover {
+  background: #1f1f1d;
+  color: #ffffff;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 15.5rem);
+}
+
+/* Master-Detail Grid */
+.crmGrid {
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 0.92fr) minmax(0, 1.38fr);
+  gap: clamp(0.85rem, 1.3vw, 1.25rem);
+  align-items: start;
+}
+
+.queueCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.inquiryItemCard {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 0.85rem;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.inquiryItemCard:hover {
+  border-color: rgba(20, 20, 20, 0.22);
+}
+
+.inquiryItemActive {
+  background: #0d0d0c;
+  border-color: #0d0d0c;
+  color: #ffffff;
+}
+
+.inquiryItemMain {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.avatarCircle {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatarDark {
+  background: #141414;
+  color: #ffffff;
+}
+
+.avatarLight {
+  background: #ffffff;
+  color: #141414;
+}
+
+.inquiryItemCopy {
+  min-width: 0;
+}
+
+.inquiryCompany {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inquirySubtitle {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #777771;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inquiryItemActive .inquirySubtitle {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.inquiryItemRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.inquiryDate {
+  font-size: 0.71875rem;
+  color: #82827c;
+}
+
+.inquiryItemActive .inquiryDate {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Detail Panel */
+.detailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.detailIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.detailAvatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: #eae7df;
+  color: #4f4a40;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detailCompany {
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #141414;
+  line-height: 1.15;
+}
+
+.detailPerson {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: #70706b;
+}
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid #efeeec;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.statusSelect {
+  height: 2.4rem;
+  min-width: 10.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  border-radius: 0.55rem;
+  background: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #141414;
+  cursor: pointer;
+}
+
+.messageBlock {
+  margin-bottom: 1.15rem;
+}
+
+.originalMeta {
+  font-size: 0.6875rem;
+  color: #8b8b84;
+  margin-bottom: 0.45rem;
+}
+
+.messageCopy {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #1c1c1a;
+}
+
+/* 3 Metadata Boxes */
+.metaBoxesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.metaBox {
+  background: #f4f4f1;
+  border-radius: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  min-width: 0;
+}
+
+.metaLabel {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #7e7e77;
+  margin-bottom: 0.3rem;
+}
+
+.metaValue {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #141414;
+  word-break: break-word;
+}
+
+/* Internal Notes & Activity */
+.notesSection {
+  margin-bottom: 1.25rem;
+}
+
+.sectionSubhead {
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: #141414;
+  margin-bottom: 0.75rem;
+}
+
+.notesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.noteBubble {
+  background: #faf9f6;
+  border: 1px solid #ecebe6;
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.noteMetaRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: #767670;
+  margin-bottom: 0.25rem;
+}
+
+.noteBody {
+  font-size: 0.8125rem;
+  color: #20201e;
+}
+
+.activitySection {
+  margin-bottom: 1.25rem;
+}
+
+.activityTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.activityLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.activityLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.activityBullet {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #8a6d1b;
+  flex-shrink: 0;
+}
+
+.activityText {
+  font-size: 0.8125rem;
+  color: #20201e;
+}
+
+.activityTimestamp {
+  font-size: 0.6875rem;
+  color: #82827c;
+  white-space: nowrap;
+}
+
+/* Note Composer */
+.noteComposerForm {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.noteTextarea {
+  flex: 1;
+  min-height: 4.5rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(20, 20, 20, 0.1);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  font-size: 0.84375rem;
+  color: #141414;
+  resize: vertical;
+}
+
+.noteTextarea:focus {
+  outline: none;
+  border-color: #141414;
+}
+
+.noteSubmitWrap {
+  flex-shrink: 0;
+}
+
+.replyCheckboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #454542;
+  cursor: pointer;
+}
+
+@media (max-width: 1180px) {
+  .kpiRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .crmGrid {
+    grid-template-columns: minmax(15.5rem, 0.9fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .crmGrid {
+    grid-template-columns: 1fr;
+  }
+  .kpiRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .searchWrap {
+    width: 100%;
+  }
+}
+
+@media (max-width: 580px) {
+  .kpiRow {
+    grid-template-columns: 1fr;
+  }
+  .metaBoxesGrid {
+    grid-template-columns: 1fr;
+  }
+  .statusSelect {
+    width: 100%;
+  }
+  .noteComposerForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .noteSubmitWrap {
+    align-self: flex-end;
+  }
+}
